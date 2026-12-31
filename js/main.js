@@ -600,4 +600,37 @@
       });
     });
   });
+  /* Geser (drag) baris Popular Skill Paths sampai kartu terakhir */
+  var track = $(".paths-track");
+  if (track) {
+    var dragging = false, startX = 0, startScroll = 0, moved = false;
+    track.addEventListener("pointerdown", function (e) {
+      dragging = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+      track.classList.add("dragging");
+    });
+    track.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startScroll - dx;
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      track.addEventListener(ev, function () {
+        dragging = false; track.classList.remove("dragging");
+      });
+    });
+    track.addEventListener("click", function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    track.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        var max = track.scrollWidth - track.clientWidth;
+        var next = track.scrollLeft + e.deltaY;
+        if ((e.deltaY > 0 && track.scrollLeft < max) || (e.deltaY < 0 && track.scrollLeft > 0)) {
+          e.preventDefault();
+          track.scrollLeft = Math.max(0, Math.min(max, next));
+        }
+      }
+    }, { passive: false });
+  }
 })();
