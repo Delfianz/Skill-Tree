@@ -829,3 +829,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .dash-row>span{font-weight:600;letter-spacing:0;font-size:.8125rem;color:#334155}
 .dash-goal b{font-weight:700;letter-spacing:0}
 .pill-xp-total,.pill-level{font-weight:700}
+
+/* Mini card 15 Days digeser keluar kartu agar tidak menutupi +120 XP */
+.landing .chip-streak{left:calc(50% - 300px);bottom:-8px}
+@media(max-width:900px){.landing .chip-streak{left:0;bottom:-18px}}
