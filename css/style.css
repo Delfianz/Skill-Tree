@@ -702,3 +702,32 @@ html,body{overflow-x:hidden}
 .star-3d{width:48px;height:48px;filter:drop-shadow(0 6px 8px rgba(251,133,0,.45));
   transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .star-3d:hover{transform:translateY(-4px) rotate(-8deg) scale(1.08)}
+
+/* Badge hero lebih kecil + kartu Welcome gamifikasi 3D (permintaan Erlangga) */
+.landing .hero .hero-badge{font-size:.72rem;padding:5px 12px;gap:5px}
+.dash-card{background:linear-gradient(160deg,#FFFFFF 55%,#EEF4FF);
+  border:1px solid #D9E6FF;box-shadow:0 28px 60px rgba(37,99,235,.18),inset 0 1px 0 #fff}
+.dash-avatar{background:radial-gradient(circle at 32% 28%,#A9C8FF,#6EA6FF 55%,#2563EB);
+  box-shadow:0 8px 18px rgba(37,99,235,.45),inset 0 2px 4px rgba(255,255,255,.7),0 0 0 3px #DBEAFE}
+.dash-path{background:linear-gradient(145deg,#F3F4F6,#E0E7FF);
+  box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(37,99,235,.12)}
+.dash-card .progress{background:rgba(148,163,184,.28);border-radius:999px;overflow:hidden;
+  box-shadow:inset 0 2px 4px rgba(15,23,42,.18)}
+.dash-card .progress span{position:relative;border-radius:999px;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 8px,rgba(255,255,255,0) 8px 16px);
+  background-blend-mode:overlay;box-shadow:0 2px 6px rgba(15,23,42,.25);
+  animation:bar-shine 1.6s linear infinite}
+.dash-path .progress span{background-color:#2563EB}
+.dash-row .bar-html{background-color:#15803D}
+.dash-row .bar-css{background-color:#22C55E}
+.dash-row .bar-js{background-color:#F59E0B}
+@keyframes bar-shine{from{background-position:0 0,0 0}to{background-position:0 0,22px 0}}
+.pill-xp-total{background:linear-gradient(145deg,#4B5563,#1F2937);color:#4ADE80;
+  box-shadow:0 10px 20px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.pill-level{background:linear-gradient(145deg,#FEF3C7,#FDE68A);color:#D97706;
+  box-shadow:0 10px 20px rgba(245,158,11,.30),inset 0 1px 0 #fff}
+.dash-goal{background:linear-gradient(145deg,#FFF7ED,#FFEDD5);
+  box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(245,158,11,.16)}
+.landing .float-chip{box-shadow:0 18px 34px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.8)}
+@media (prefers-reduced-motion:reduce){.dash-card .progress span{animation:none}}
