@@ -592,12 +592,29 @@
   });
   /* Filter chip Popular Skill Paths di landing */
   $$(".path-filter").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
     btn.addEventListener("click", function () {
-      $$(".path-filter").forEach(function (b) { b.classList.toggle("active", b === btn); });
-      var f = btn.dataset.filter;
-      $$(".path-card").forEach(function (card) {
-        card.hidden = f !== "All" && card.dataset.category !== f;
+      if (btn.classList.contains("active")) return;
+      $$(".path-filter").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
+      var f = btn.dataset.filter, cards = $$(".path-card");
+      cards.forEach(function (card) { card.classList.add("card-leaving"); });
+      setTimeout(function () {
+        var shown = 0;
+        cards.forEach(function (card) {
+          card.classList.remove("card-leaving", "card-entering");
+          card.hidden = f !== "All" && card.dataset.category !== f;
+          if (!card.hidden) {
+            card.style.animationDelay = (shown++ * 70) + "ms";
+            void card.offsetWidth;
+            card.classList.add("card-entering");
+          }
+        });
+        var t = $(".paths-track");
+        if (t) t.scrollTo({ left: 0, behavior: "smooth" });
+      }, 180);
     });
   });
   /* Geser (drag) baris Popular Skill Paths sampai kartu terakhir */

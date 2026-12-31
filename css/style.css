@@ -856,3 +856,34 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .dash-card:hover{transform:translateY(-4px);
   box-shadow:0 34px 70px rgba(37,99,235,.22),inset 0 1px 0 #fff}
 @media(max-width:900px){.landing .hero-rating{flex-wrap:wrap}}
+
+/* Polish Popular Skill Paths: chip, kartu, animasi filter */
+.path-filter{font-family:var(--font-body);font-weight:600;font-size:.875rem;color:#475569;
+  background:#F1F5F9;border:1px solid #E2E8F0;border-radius:999px;padding:10px 20px;cursor:pointer;
+  transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+.path-filter:hover{background:#EFF6FF;color:#1D4ED8;border-color:#A9C8FF;transform:translateY(-2px)}
+.path-filter:active{transform:scale(.96)}
+.path-filter.active{background:linear-gradient(135deg,#2563EB,#7C3AED);color:#fff;border-color:transparent;
+  box-shadow:0 10px 22px rgba(37,99,235,.35)}
+.path-card{border-radius:20px;position:relative;overflow:hidden;
+  transition:transform .35s ease,box-shadow .35s ease,opacity .18s ease}
+.path-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s ease}
+.path-card:hover{transform:translateY(-10px);
+  box-shadow:0 28px 50px rgba(1,47,200,.38),0 8px 16px rgba(15,23,42,.18)}
+.path-card:hover::after{transform:translateX(120%)}
+.path-logo{transition:transform .35s ease}
+.path-card:hover .path-logo{transform:translateY(-4px) scale(1.12) rotate(-3deg)}
+.path-card h3{font-family:var(--font-body);font-weight:800;letter-spacing:0}
+.path-pill{font-family:var(--font-body);font-weight:800;letter-spacing:.06em;
+  transition:transform .25s ease,background .25s ease}
+.path-pill:hover{transform:scale(1.06);background:#fff}
+.path-card.card-leaving{opacity:0;transform:scale(.94) translateY(8px)}
+@keyframes card-enter{from{opacity:0;transform:translateY(26px) scale(.95)}
+  to{opacity:1;transform:none}}
+.path-card.card-entering{animation:card-enter .45s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){
+  .path-card,.path-filter,.path-logo{transition:none}
+  .path-card.card-entering{animation:none}
+  .path-card::after{display:none}}
