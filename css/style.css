@@ -473,11 +473,11 @@ body.landing{background:#fff}
 .chip-master svg{color:var(--warning)}
 .chip-xp{top:-44px;left:calc(50% - 285px);transform:rotate(-8deg);border-radius:12px;color:var(--success)}
 .chip-xp svg{color:var(--warning);fill:#F59E0B}
-.chip-streak,.chip-next{bottom:16px;flex-direction:column;gap:3px;border-radius:16px;color:#fff;
+.landing .chip-streak,.landing .chip-next{bottom:16px;flex-direction:column;gap:3px;border-radius:16px;color:#fff;
   background:linear-gradient(140deg,#60A5FA,#2563EB);text-align:center}
-.chip-streak{left:calc(50% - 205px);transform:rotate(-10deg);padding-inline:20px}
+.landing .chip-streak{left:calc(50% - 205px);transform:rotate(-10deg);padding-inline:20px}
 .chip-streak svg{color:#FDBA74}
-.chip-next{right:calc(50% - 215px);transform:rotate(-5deg)}
+.landing .chip-next{right:calc(50% - 215px);transform:rotate(-5deg)}
 .chip-next svg{color:#BFDBFE}
 
 /* Section umum landing */
