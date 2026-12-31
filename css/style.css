@@ -1016,3 +1016,9 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .landing-footer .footer-social-icons img{filter:none;width:18px;height:18px}
 .landing-footer .footer-bottom{color:#64748B;font-size:.8125rem}
 .landing-footer .footer-glow{opacity:.18}
+
+/* Hilangkan garis batas hero -> Popular: gradien hero memudar ke putih */
+.landing .hero{background:
+  linear-gradient(to bottom,rgba(255,255,255,0) 62%,#FFFFFF 100%),
+  linear-gradient(135deg,#FFFFFF 55%,#EEF4FF 82%,#F3EFFF)}
+.paths-section{background:#FFFFFF}
