@@ -1171,3 +1171,15 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   padding:14px 0;border-bottom:1px solid #EEF2F7}
 .toggle-row p{color:#64748B;font-size:.875rem}
 @media(max-width:900px){.account-layout{grid-template-columns:1fr}.account-side{position:static}}
+
+/* About */
+.inner-page .eyebrow{font-family:var(--font-body);font-weight:800;font-size:.75rem;
+  letter-spacing:.08em;text-transform:uppercase;color:#1D4ED8}
+.inner-page h1,.inner-page h2{font-family:var(--font-display);color:#0F172A;letter-spacing:0}
+.inner-page .grad-text{background:linear-gradient(90deg,#2563EB,#7C3AED);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.inner-page .card-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+  margin-bottom:14px}
+.inner-page .widget{display:flex;align-items:center;gap:16px}
+.inner-page .widget b{font-size:1.375rem;color:#1D4ED8;display:block}
+.inner-page .widget span{color:#64748B;font-size:.875rem}
