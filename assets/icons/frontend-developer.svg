@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 88" role="img">
+  <polygon points="40,4 72,22 72,66 40,84 8,66 8,22" fill="rgba(15,23,42,0.38)" stroke="#F472B6" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="19" y="26" width="42" height="34" rx="4" fill="none" stroke="#F9A8D4" stroke-width="3"/>
+  <line x1="19" y1="35" x2="61" y2="35" stroke="#F9A8D4" stroke-width="3"/>
+  <circle cx="25" cy="30.5" r="1.8" fill="#fff"/><circle cx="32" cy="30.5" r="1.8" fill="#fff"/>
+  <text x="40" y="54" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#fff">&lt;/&gt;</text>
+</svg>

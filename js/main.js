@@ -590,4 +590,14 @@
     toast("Data lokal direset. Halaman akan dimuat ulang.");
     setTimeout(function () { location.reload(); }, 700);
   });
+  /* Filter chip Popular Skill Paths di landing */
+  $$(".path-filter").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      $$(".path-filter").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      var f = btn.dataset.filter;
+      $$(".path-card").forEach(function (card) {
+        card.hidden = f !== "All" && card.dataset.category !== f;
+      });
+    });
+  });
 })();

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 88" role="img">
+  <polygon points="40,4 72,22 72,66 40,84 8,66 8,22" fill="rgba(15,23,42,0.38)" stroke="#2DD4BF" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="17" y="24" width="46" height="34" rx="4" fill="none" stroke="#F472B6" stroke-width="3"/>
+  <text x="40" y="46" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#F9A8D4">UI/UX</text>
+  <line x1="40" y1="58" x2="40" y2="65" stroke="#F472B6" stroke-width="3"/>
+  <line x1="29" y1="66" x2="51" y2="66" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+</svg>
