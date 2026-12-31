@@ -78,12 +78,12 @@ window.SKILLTREE_DATA = {
 
   /* Konten Explore */
   projects: [
-    { title:"Landing Page", category:"HTML, CSS, Javascript", level:"Beginners", duration:"7 days", icon:"code", tone:"tone-blue" },
-    { title:"Portfolio Website", category:"HTML, CSS, Javascript", level:"Beginners", duration:"7 days", icon:"palette", tone:"tone-pink" },
-    { title:"Task Manager", category:"HTML, CSS, Javascript", level:"Intermediate", duration:"14 days", icon:"chart", tone:"tone-purple" },
-    { title:"AI Chatbot", category:"HTML, CSS, Javascript", level:"Intermediate", duration:"14 days", icon:"database", tone:"tone-cyan" },
-    { title:"Movie App", category:"HTML, CSS, Javascript", level:"Advanced", duration:"30 days", icon:"play", tone:"tone-pink" },
-    { title:"E-commerce", category:"React, Node.js, MySQL", level:"Advanced", duration:"30 days", icon:"database", tone:"tone-green" }
+    { title:"Landing Page", desc:"Build a responsive marketing page with semantic HTML and modern CSS layout.", category:"HTML, CSS, Javascript", level:"Beginners", duration:"7 days", icon:"code", tone:"tone-blue" },
+    { title:"Portfolio Website", desc:"Showcase your work with a personal site, project gallery, and contact section.", category:"HTML, CSS, Javascript", level:"Beginners", duration:"7 days", icon:"palette", tone:"tone-pink" },
+    { title:"Task Manager", desc:"Create a to-do app with filters, local storage, and keyboard-friendly controls.", category:"HTML, CSS, Javascript", level:"Intermediate", duration:"14 days", icon:"chart", tone:"tone-purple" },
+    { title:"AI Chatbot", desc:"Connect a chat interface to an AI API with streaming replies and history.", category:"HTML, CSS, Javascript", level:"Intermediate", duration:"14 days", icon:"database", tone:"tone-cyan" },
+    { title:"Movie App", desc:"Browse and search movies from a public API with detail pages and favorites.", category:"HTML, CSS, Javascript", level:"Advanced", duration:"30 days", icon:"play", tone:"tone-pink" },
+    { title:"E-commerce", desc:"Build a storefront with cart, checkout flow, and product management.", category:"React, Node.js, MySQL", level:"Advanced", duration:"30 days", icon:"database", tone:"tone-green" }
   ],
   challenges: [
     { title:"Weekly Challenge", desc:"Build a Responsive Landing Page", reward:"7 Days", participants:"30 Participants", icon:"fire", tone:"tone-orange" },

@@ -10,96 +10,151 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="landing inner-page">
+<body class="landing inner-page explore-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header">
   <div class="game-bar"><div class="container">
-    <a href="index.html">◄ BACK TO HOME</a><span>NODE STATUS : <b>ACTIVE</b></span>
-    <span class="spacer"></span><span>PLAYER LV <b data-stat-level>12</b></span><span><b data-stat-xp>1240</b> XP</span>
+    <a href="index.html"><span aria-hidden="true">◄</span> BACK TO HOME</a>
+    <span>NODE STATUS: <b>ACTIVE</b></span>
+    <span class="spacer"></span>
+    <span>PLAYER LV <b data-stat-level>12</b></span>
+    <span><b data-stat-xp>1.248</b> XP</span>
   </div></div>
   <div class="nav landing-nav">
     <a class="logo" href="index.html" aria-label="SkillTree home">SKILLTREE</a>
-    <button class="icon-btn hamburger" type="button" aria-label="Open menu" aria-expanded="false"></button>
-    <nav aria-label="Main navigation"><ul class="nav-links"><li><a href="explore.html" class="active" aria-current="page">Explore</a></li><li><a href="roadmap.html">Roadmaps</a></li><li><a href="community.html">Community</a></li><li><a href="about.html">About</a></li></ul></nav>
+    <button class="icon-btn hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"></button>
+    <nav aria-label="Main navigation" id="main-nav"><ul class="nav-links">
+      <li><a href="explore.html" class="active" aria-current="page">Explore</a></li>
+      <li><a href="roadmap.html">Roadmaps</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="about.html">About</a></li></ul></nav>
     <div class="nav-actions"><a class="nav-login" href="login.html">Login</a>
     <a class="btn btn-primary btn-signup" href="register.html">Signup</a></div>
   </div>
 </header>
-<main class="page-wrap">
-  <p class="crumb">PATH: <a href="index.html">Home</a> &gt; <b>Explore</b></p>
+
+<main class="page-wrap" id="main-content" tabindex="-1">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <span aria-hidden="true">PATH:</span>
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Explore</li>
+    </ol>
+  </nav>
+
   <div class="explore-hero">
     <div>
-      <span class="hero-badge">🌳 About <span class="text-blue">SkillTree</span></span>
+      <span class="hero-badge">About <span class="text-blue">SkillTree</span></span>
       <h1 class="page-title mt-1">Discover Roadmaps,<br>Projects &amp; <span class="text-blue">Learning Resources</span></h1>
       <p class="page-lead">Explore curated learning roadmaps, practical projects, and communities designed to help you grow.</p>
     </div>
-    <div class="tech-cloud" aria-hidden="true">
-      <span>HTML</span><span>CSS</span><span>React</span><span>Python</span>
-      <span>Flutter</span><span>AI</span><span>Cloud</span>
+    <div class="tech-panel">
+      <p class="tech-panel-title" id="tech-title">Popular technologies</p>
+      <div class="tech-cloud" role="group" aria-labelledby="tech-title">
+        <button type="button" class="tech-chip" data-tech="HTML">HTML</button>
+        <button type="button" class="tech-chip" data-tech="CSS">CSS</button>
+        <button type="button" class="tech-chip" data-tech="React">React</button>
+        <button type="button" class="tech-chip" data-tech="Python">Python</button>
+        <button type="button" class="tech-chip" data-tech="Flutter">Flutter</button>
+        <button type="button" class="tech-chip" data-tech="AI">AI</button>
+        <button type="button" class="tech-chip" data-tech="Cloud">Cloud</button>
+      </div>
+      <p class="tech-hint">Select a technology to filter the recommendations below.</p>
     </div>
   </div>
-  <div class="chips mt-2" id="explore-chips" role="group" aria-label="Filter kategori"></div>
-  <div class="search-bar mt-1">
-    <label class="hidden" for="explore-search">Search roadmap, project or technology</label>
-    <input id="explore-search" type="search" placeholder="🔍 Search roadmap, project or technology...">
-  </div>
+
+  <section class="explore-tools" aria-labelledby="filter-title">
+    <h2 class="visually-hidden" id="filter-title">Filter and search learning resources</h2>
+    <div class="chips" id="explore-chips" role="group" aria-label="Filter by category"></div>
+    <form class="search-form" role="search" id="explore-search-form">
+      <label for="explore-search">Search roadmap, project or technology</label>
+      <div class="search-bar">
+        <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+        <input id="explore-search" type="search" name="q" autocomplete="off"
+               placeholder="Try “React”, “Figma” or “Docker”"
+               aria-describedby="explore-result-status">
+        <button type="button" class="search-clear" id="explore-search-clear" hidden>Clear</button>
+      </div>
+    </form>
+    <p class="result-status" id="explore-result-status" role="status" aria-live="polite"></p>
+  </section>
 
   <div class="explore-split">
     <section aria-labelledby="trending-title">
-      <h2 class="sec-title" id="trending-title">🔥 Trending This Week</h2>
-      <div class="grid grid-3 trend-grid"><article class="card hoverable trend-card"><h3>🔥 React</h3>
-<p class="trend-meta">12K Learners<br><span class="trend-growth">+25% Growth</span></p>
-<button type="button" class="btn btn-primary btn-sm" data-connect="React">[Connect]</button></article><article class="card hoverable trend-card"><h3>🔥 Next.js</h3>
-<p class="trend-meta">12K Learners<br><span class="trend-growth">+25% Growth</span></p>
-<button type="button" class="btn btn-primary btn-sm" data-connect="Next.js">[Connect]</button></article><article class="card hoverable trend-card"><h3>🔥 Flutter</h3>
-<p class="trend-meta">12K Learners<br><span class="trend-growth">+25% Growth</span></p>
-<button type="button" class="btn btn-primary btn-sm" data-connect="Flutter">[Connect]</button></article><article class="card hoverable trend-card"><h3>🔥 Docker</h3>
-<p class="trend-meta">12K Learners<br><span class="trend-growth">+25% Growth</span></p>
-<button type="button" class="btn btn-primary btn-sm" data-connect="Docker">[Connect]</button></article><article class="card hoverable trend-card"><h3>🔥 AI Agent</h3>
-<p class="trend-meta">12K Learners<br><span class="trend-growth">+25% Growth</span></p>
-<button type="button" class="btn btn-primary btn-sm" data-connect="AI Agent">[Connect]</button></article><article class="card hoverable trend-card"><h3>🔥 AWS</h3>
-<p class="trend-meta">12K Learners<br><span class="trend-growth">+25% Growth</span></p>
-<button type="button" class="btn btn-primary btn-sm" data-connect="AWS">[Connect]</button></article></div>
+      <div class="sec-head">
+        <h2 class="sec-title" id="trending-title"><span aria-hidden="true">🔥</span> Trending This Week</h2>
+        <p class="sec-sub">Technologies with the fastest-growing learner communities.</p>
+      </div>
+      <ul class="grid grid-3 trend-grid" id="trend-list"></ul>
     </section>
-    <aside class="card featured-path" aria-label="Featured roadmap">
-      <h3>▦ Frontend Development</h3>
+
+    <aside class="card featured-path" aria-labelledby="featured-title">
+      <span class="featured-badge">Featured roadmap</span>
+      <h2 id="featured-title">Frontend Development</h2>
+      <p class="featured-desc">Build modern web interfaces step by step, from semantic HTML to interactive React applications.</p>
       <ol class="node-line">
-        <li class="done">HTML</li><li class="done">CSS</li>
-        <li class="done">Javascript</li><li class="current">React</li>
+        <li class="done"><span class="node-name">HTML</span><span class="node-status">Completed</span></li>
+        <li class="done"><span class="node-name">CSS</span><span class="node-status">Completed</span></li>
+        <li class="done"><span class="node-name">Javascript</span><span class="node-status">Completed</span></li>
+        <li class="current"><span class="node-name">React</span><span class="node-status">Current</span></li>
       </ol>
-      <p class="text-muted">15 Modules</p>
-      <div class="progress"><span style="width:78%"></span></div>
-      <p class="featured-pct">78%</p>
-      <a class="btn btn-primary btn-sm" href="roadmap.html">[View Roadmap]</a>
+      <ul class="meta-row featured-meta">
+        <li><span data-icon="book" aria-hidden="true"></span>15 Modules</li>
+        <li><span data-icon="users" aria-hidden="true"></span>12K Learners</li>
+        <li><span data-icon="target" aria-hidden="true"></span>Beginner</li>
+      </ul>
+      <div class="progress-label"><span id="featured-progress-label">Your progress</span><b>78%</b></div>
+      <div class="progress" role="progressbar" aria-labelledby="featured-progress-label"
+           aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-valuetext="78 percent complete">
+        <span style="width:78%"></span>
+      </div>
+      <a class="btn btn-primary featured-btn" href="roadmap.html">View Roadmap</a>
     </aside>
   </div>
 
-  <h2 class="sec-title">Popular Projects</h2>
-  <div class="grid grid-3" id="explore-projects"></div>
+  <section aria-labelledby="projects-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="projects-title">Popular Projects</h2>
+      <p class="sec-sub">Hands-on projects to turn roadmap lessons into a portfolio.</p>
+    </div>
+    <div class="grid grid-3" id="explore-projects"></div>
+  </section>
 
-  <h2 class="sec-title">Popular Recommendations</h2>
-  <div class="grid grid-3" id="explore-grid"></div>
+  <section aria-labelledby="recommendations-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="recommendations-title">Popular Recommendations</h2>
+      <p class="sec-sub">Roadmaps matched to the category and search filters above.</p>
+    </div>
+    <div class="grid grid-3" id="explore-grid"></div>
+  </section>
 
-  <h2 class="sec-title">Learning Challenge ⭐</h2>
-  <div class="grid grid-3" id="explore-challenges"></div>
+  <section aria-labelledby="challenge-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="challenge-title">Learning Challenge <span aria-hidden="true">⭐</span></h2>
+      <p class="sec-sub">Time-boxed challenges to keep your streak alive with other learners.</p>
+    </div>
+    <div class="grid grid-3" id="explore-challenges"></div>
+  </section>
 </main>
+
 <footer class="site-footer landing-footer">
   <div class="footer-inner footer-main">
     <div class="footer-brand-block">
       <p class="footer-brand">SKILLTREE</p>
       <p class="footer-desc">Empowering learners through structured roadmaps, hands-on projects, and collaborative learning.</p>
-      <a class="footer-start" href="register.html">Start Learning →</a>
+      <a class="footer-start" href="register.html">Start Learning <span aria-hidden="true">→</span></a>
     </div>
     <div class="footer-links">
-      <nav aria-label="Explore"><h4>Explore</h4>
+      <nav aria-label="Explore"><h3>Explore</h3>
         <a href="roadmap.html">Roadmaps</a><a href="explore.html">Projects</a>
         <a href="explore.html">Challenges</a><a href="explore.html">Explore</a></nav>
-      <nav aria-label="Resources"><h4>Resources</h4>
+      <nav aria-label="Resources"><h3>Resources</h3>
         <a href="about.html">Documentation</a><a href="community.html">Blog</a>
         <a href="about.html">FAQ</a><a href="about.html">Support</a></nav>
-      <nav aria-label="Community"><h4>Community</h4>
+      <nav aria-label="Community"><h3>Community</h3>
         <a href="community.html">Discussion</a><a href="community.html">Events</a>
         <a href="community.html">Discord</a><a href="community.html">Leaderboard</a></nav>
-      <nav aria-label="Company"><h4>Company</h4>
+      <nav aria-label="Company"><h3>Company</h3>
         <a href="about.html">About</a><a href="about.html">Contact</a>
         <a href="about.html">Privacy</a><a href="about.html">Terms</a></nav>
     </div>
@@ -107,10 +162,10 @@
   <div class="footer-inner footer-bottom">
     <p>© 2026 SkillTree · All rights reserved. · Designed &amp; Developed by Delfianz</p>
     <div class="footer-social-icons">
-      <a href="community.html" aria-label="GitHub"><img src="../assets/figma/social-1.svg" alt=""></a>
-      <a href="community.html" aria-label="Instagram"><img src="../assets/figma/social-4.svg" alt=""></a>
-      <a href="community.html" aria-label="Discord"><img src="../assets/figma/social-3.svg" alt=""></a>
-      <a href="community.html" aria-label="LinkedIn"><img src="../assets/figma/social-2.svg" alt=""></a>
+      <a href="community.html" aria-label="SkillTree on GitHub"><img src="../assets/figma/social-1.svg" alt="" aria-hidden="true"></a>
+      <a href="community.html" aria-label="SkillTree on Instagram"><img src="../assets/figma/social-4.svg" alt="" aria-hidden="true"></a>
+      <a href="community.html" aria-label="SkillTree on Discord"><img src="../assets/figma/social-3.svg" alt="" aria-hidden="true"></a>
+      <a href="community.html" aria-label="SkillTree on LinkedIn"><img src="../assets/figma/social-2.svg" alt="" aria-hidden="true"></a>
     </div>
   </div>
 </footer>

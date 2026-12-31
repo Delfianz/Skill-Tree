@@ -142,14 +142,19 @@
         '<div class="card-icon ' + r.tone + '">' + icon(r.icon) + "</div>" +
         '<span class="badge badge-' + r.level.toLowerCase() + '">' + esc(r.level) + "</span></div>" +
       "<h3>" + esc(r.title) + "</h3><p>" + esc(r.desc) + "</p>" +
-      '<div class="meta-row"><span>' + icon("book") + r.lessons + ' lesson</span><span>' +
-        icon("clock") + esc(r.duration) + "</span><span>" + icon("users") + esc(r.learners) + " pembelajar</span></div>" +
+      '<div class="meta-row"><span>' + icon("book") + r.lessons + ' lessons</span><span>' +
+        icon("clock") + esc(r.duration) + "</span><span>" + icon("users") + esc(r.learners) + " learners</span></div>" +
+      '<ul class="skill-tags" aria-label="Skills covered">' +
+        r.skills.slice(0, 4).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
       (done > 0
-        ? '<div><div class="progress-label"><span>Progress kamu</span><b>' + done + '%</b></div>' +
-          '<div class="progress"><span style="width:' + done + '%"></span></div></div>'
+        ? '<div><div class="progress-label"><span>Your progress</span><b>' + done + '%</b></div>' +
+          '<div class="progress" role="progressbar" aria-label="Progress on ' + esc(r.title) +
+          '" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="100" aria-valuetext="' +
+          done + ' percent complete"><span style="width:' + done + '%"></span></div></div>'
         : "") +
-      '<a class="btn ' + (done > 0 ? "btn-primary" : "btn-outline") + ' btn-sm" href="detail-skill.html">' +
-        (done > 0 ? "Lanjutkan Roadmap" : "Lihat Roadmap") + icon("arrow") + "</a></article>";
+      '<a class="btn ' + (done > 0 ? "btn-primary" : "btn-outline") + ' btn-sm card-btn" href="detail-skill.html" aria-label="' +
+        (done > 0 ? "Continue" : "View") + " the " + esc(r.title) + ' roadmap">' +
+        (done > 0 ? "Continue Roadmap" : "View Roadmap") + icon("arrow") + "</a></article>";
   }
   function reactProgress() {
     var total = (DATA.modules || []).length || 1;
@@ -235,10 +240,19 @@
   if (exploreGrid) {
     var activeCat = "All", keyword = "";
     var chipsBox = $("#explore-chips");
+    var statusEl = $("#explore-result-status");
+    var searchInput = $("#explore-search");
+    var clearBtn = $("#explore-search-clear");
     chipsBox.innerHTML = DATA.categories.map(function (c) {
       return '<button type="button" class="chip' + (c === activeCat ? " selected" : "") +
-        '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+        '" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + "</button>";
     }).join("");
+    function announce(count) {
+      if (!statusEl) return;
+      var scope = activeCat === "All" ? "all categories" : "the " + activeCat + " category";
+      statusEl.textContent = count + (count === 1 ? " roadmap" : " roadmaps") + " found in " + scope +
+        (keyword ? ' matching "' + keyword + '"' : "") + ".";
+    }
     function renderExplore() {
       var list = DATA.roadmaps.filter(function (r) {
         var inCat = activeCat === "All" || r.category === activeCat;
@@ -246,40 +260,101 @@
         return inCat && hay.indexOf(keyword) !== -1;
       });
       exploreGrid.innerHTML = list.length ? list.map(roadmapCard).join("")
-        : '<div class="empty-state" style="grid-column:1/-1"><h3>Tidak ada hasil</h3>' +
-          "<p>Coba kata kunci atau kategori lain, misalnya “React” atau “Design”.</p></div>";
+        : '<div class="empty-state" style="grid-column:1/-1"><h3>No results found</h3>' +
+          "<p>Try another keyword or category, for example \u201CReact\u201D or \u201CDesign\u201D.</p>" +
+          '<button type="button" class="btn btn-outline btn-sm mt-2" id="explore-reset">Reset filters</button></div>';
+      var reset = $("#explore-reset");
+      if (reset) reset.addEventListener("click", function () { setCategory("All"); setKeyword(""); });
+      announce(list.length);
+    }
+    function setCategory(cat) {
+      activeCat = cat;
+      $$(".chip", chipsBox).forEach(function (c) {
+        var on = c.dataset.cat === cat;
+        c.classList.toggle("selected", on);
+        c.setAttribute("aria-pressed", on);
+      });
+      renderExplore();
+    }
+    function setKeyword(value) {
+      keyword = value.trim().toLowerCase();
+      if (searchInput.value !== value) searchInput.value = value;
+      if (clearBtn) clearBtn.hidden = !value;
+      $$(".tech-chip").forEach(function (t) {
+        var on = t.dataset.tech.toLowerCase() === keyword;
+        t.classList.toggle("selected", on);
+        t.setAttribute("aria-pressed", on);
+      });
+      renderExplore();
     }
     chipsBox.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-cat]"); if (!btn) return;
-      activeCat = btn.dataset.cat;
-      $$(".chip", chipsBox).forEach(function (c) { c.classList.toggle("selected", c === btn); });
-      renderExplore();
+      setCategory(btn.dataset.cat);
     });
-    var searchInput = $("#explore-search");
-    searchInput.addEventListener("input", function () {
-      keyword = searchInput.value.trim().toLowerCase(); renderExplore();
+    $$(".tech-chip").forEach(function (t) {
+      t.setAttribute("aria-pressed", "false");
+      t.addEventListener("click", function () {
+        setKeyword(keyword === t.dataset.tech.toLowerCase() ? "" : t.dataset.tech);
+        var target = $("#recommendations-title");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    searchInput.addEventListener("input", function () { setKeyword(searchInput.value); });
+    var searchForm = $("#explore-search-form");
+    if (searchForm) searchForm.addEventListener("submit", function (e) { e.preventDefault(); });
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      setKeyword(""); searchInput.focus();
     });
     renderExplore();
+
+    var trendBox = $("#trend-list");
+    if (trendBox) trendBox.innerHTML = ["React", "Next.js", "Flutter", "Docker", "AI Agent", "AWS"]
+      .map(function (name, i) {
+        return '<li><article class="card hoverable trend-card">' +
+          '<span class="trend-rank" aria-hidden="true">#' + (i + 1) + "</span>" +
+          '<h3><span aria-hidden="true">\uD83D\uDD25</span> ' + esc(name) + "</h3>" +
+          '<p class="trend-meta">12K Learners<br><span class="trend-growth">+25% Growth</span> ' +
+          '<span class="visually-hidden">in learners this week</span></p>' +
+          '<button type="button" class="btn btn-outline btn-sm card-btn" data-connect="' + esc(name) +
+          '" aria-pressed="false" aria-label="Connect with the ' + esc(name) + ' community">Connect</button>' +
+          "</article></li>";
+      }).join("");
+
     var projBox = $("#explore-projects");
     if (projBox) projBox.innerHTML = DATA.projects.map(function (p) {
-      return '<article class="card hoverable"><div style="display:flex;justify-content:space-between;align-items:flex-start">' +
-        '<div class="card-icon ' + p.tone + '">' + icon(p.icon) + '</div><span class="badge badge-' +
-        p.level.toLowerCase() + '">' + p.level + "</span></div><h3>" + esc(p.title) + "</h3>" +
-        '<p class="text-muted mt-1">' + esc(p.category) + " &middot; " + esc(p.duration) + "</p>" +
-        '<button type="button" class="btn btn-outline btn-sm mt-2" data-project="' + esc(p.title) + '">Mulai Project</button></article>';
+      return '<article class="card hoverable project-card"><div class="card-top">' +
+        '<div class="card-icon ' + p.tone + '" aria-hidden="true">' + icon(p.icon) + '</div>' +
+        '<span class="badge badge-' + p.level.toLowerCase() + '">' + esc(p.level) + "</span></div>" +
+        "<h3>" + esc(p.title) + "</h3>" +
+        '<p class="card-desc">' + esc(p.desc || "") + "</p>" +
+        '<ul class="meta-row"><li>' + icon("code") + esc(p.category) + "</li>" +
+        "<li>" + icon("clock") + esc(p.duration) + "</li></ul>" +
+        '<button type="button" class="btn btn-outline btn-sm card-btn" data-project="' + esc(p.title) +
+        '" aria-label="Start the ' + esc(p.title) + ' project">Start Project</button></article>';
     }).join("");
     var chalBox = $("#explore-challenges");
     if (chalBox) chalBox.innerHTML = DATA.challenges.map(function (c) {
-      return '<article class="card hoverable"><div class="card-icon ' + c.tone + '">' + icon(c.icon) + "</div>" +
-        "<h3>" + esc(c.title) + '</h3><p class="text-muted mt-1">' + esc(c.desc || "") + '<br><b style="color:var(--ink)">' + esc(c.reward) +
-        "</b><br>" + esc(c.participants) + "</p>" +
-        '<button type="button" class="btn btn-outline btn-sm mt-2" data-challenge="' + esc(c.title) + '">Ikut Challenge</button></article>';
+      return '<article class="card hoverable challenge-card"><div class="card-icon ' + c.tone +
+        '" aria-hidden="true">' + icon(c.icon) + "</div>" +
+        "<h3>" + esc(c.title) + '</h3><p class="card-desc">' + esc(c.desc || "") + "</p>" +
+        '<ul class="meta-row"><li>' + icon("clock") + esc(c.reward) + "</li>" +
+        "<li>" + icon("users") + esc(c.participants) + "</li></ul>" +
+        '<button type="button" class="btn btn-outline btn-sm card-btn" data-challenge="' + esc(c.title) +
+        '" aria-label="Join the challenge: ' + esc(c.desc || c.title) + '">Join Challenge</button></article>';
     }).join("");
     document.addEventListener("click", function (e) {
       var p = e.target.closest("[data-project]"), c = e.target.closest("[data-challenge]"), cn = e.target.closest("[data-connect]");
-      if (cn) toast("Terhubung dengan komunitas " + cn.dataset.connect + ".");
-      if (p) toast("Project “" + p.dataset.project + "” ditambahkan ke daftar belajarmu.");
-      if (c) toast("Kamu terdaftar di challenge “" + c.dataset.challenge + "”. Semangat!");
+      if (cn) {
+        var on = cn.getAttribute("aria-pressed") !== "true";
+        cn.setAttribute("aria-pressed", on);
+        cn.textContent = on ? "Connected" : "Connect";
+        cn.classList.toggle("btn-primary", on);
+        cn.classList.toggle("btn-outline", !on);
+        toast(on ? "Connected with the " + cn.dataset.connect + " community."
+                 : "Disconnected from the " + cn.dataset.connect + " community.");
+      }
+      if (p) toast('Project "' + p.dataset.project + '" was added to your learning list.');
+      if (c) toast('You joined the "' + c.dataset.challenge + '" challenge. Good luck!');
     });
   }
 
