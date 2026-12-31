@@ -817,3 +817,15 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   opacity:.06;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:240px 240px}
+
+/* Font kartu Welcome: Inter bersih, Orbitron tidak dipakai semua (permintaan Erlangga) */
+.dash-card,.dash-card h2,.dash-card h3,.dash-name,.dash-row>span,.dash-goal b{
+  font-family:var(--font-body)}
+.dash-head h2{font-weight:600;letter-spacing:.02em;font-size:.8125rem;text-transform:none}
+.dash-name{font-weight:800;font-size:1.0625rem;letter-spacing:0}
+.dash-level-text{font-weight:600}
+.dash-path h3{font-weight:700;letter-spacing:0;font-size:.9375rem}
+.dash-today h3{font-weight:800;letter-spacing:0;font-size:.9375rem}
+.dash-row>span{font-weight:600;letter-spacing:0;font-size:.8125rem;color:#334155}
+.dash-goal b{font-weight:700;letter-spacing:0}
+.pill-xp-total,.pill-level{font-weight:700}
