@@ -1022,3 +1022,14 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   linear-gradient(to bottom,rgba(255,255,255,0) 62%,#FFFFFF 100%),
   linear-gradient(135deg,#FFFFFF 55%,#EEF4FF 82%,#F3EFFF)}
 .paths-section{background:#FFFFFF}
+
+/* Footer satu blok ringkas: brand + tautan sebaris, bawah copyright + sosial */
+.landing-footer{padding:36px 0 20px}
+.footer-main{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:48px}
+.landing-footer .footer-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.landing-footer .footer-bottom{margin-top:28px;padding-top:18px;
+  border-top:1px solid #C7D2FE;align-items:center}
+.landing-footer .footer-bottom p{margin:0}
+@media(max-width:900px){
+  .footer-main{grid-template-columns:1fr;gap:28px}
+  .landing-footer .footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
