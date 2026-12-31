@@ -683,3 +683,5 @@ body.landing{background:#fff}
 .footer-bottom{display:flex;gap:50px;flex-wrap:wrap;font-size:.875rem;color:#000}
 .footer-bottom p{margin:0;line-height:1.5}
 .footer-bottom span{display:inline-block;margin-top:14px}
+
+html,body{overflow-x:hidden}
