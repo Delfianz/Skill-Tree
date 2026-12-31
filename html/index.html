@@ -1,174 +1,264 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Belajar Terarah Berbasis Skill Tree — SkillTree</title>
-<meta name="description" content="SkillTree adalah platform pembelajaran interaktif berbasis skill tree dan roadmap kemampuan.">
+<title>SkillTree — Master New Skills with Your Personalized Roadmap</title>
+<meta name="description" content="Build your skills through personalized learning paths and track every milestone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="landing">
 <header class="site-header">
-  <div class="container nav">
-    <a class="logo" href="index.html"><span class="logo-mark" data-icon="logo"></span>SkillTree</a>
-    <button class="icon-btn hamburger" type="button" aria-label="Buka menu" aria-expanded="false"></button>
-    <nav aria-label="Navigasi utama"><ul class="nav-links"><li><a href="index.html">Beranda</a></li><li><a href="explore.html">Explore</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="community.html">Community</a></li><li><a href="about.html">About</a></li></ul></nav>
-    <div class="nav-actions"><a class="btn btn-ghost btn-sm" href="login.html">Masuk</a><a class="btn btn-primary btn-sm" href="register.html">Daftar Gratis</a></div>
+  <div class="nav landing-nav">
+    <a class="logo" href="index.html" aria-label="SkillTree home"><span class="logo-mark" data-icon="leaf"></span>SKILLTREE</a>
+    <button class="icon-btn hamburger" type="button" aria-label="Open menu" aria-expanded="false"></button>
+    <nav aria-label="Main navigation"><ul class="nav-links">
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="roadmap.html">Roadmaps</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul></nav>
+    <div class="nav-actions">
+      <a class="nav-login" href="login.html">Login</a>
+      <a class="btn btn-primary btn-signup" href="register.html">Signup</a>
+    </div>
   </div>
 </header>
 <main>
-<section class="hero"><div class="container hero-grid">
-  <div>
-    <span class="eyebrow">Personalized Learning Roadmaps</span>
-    <h1>Master New Skills with Your <span class="grad-text">Personalized Roadmap</span></h1>
-    <p class="lead">SkillTree memvisualisasikan perjalanan belajarmu sebagai roadmap kemampuan.
-      Ketahui harus mulai dari mana, skill apa yang menjadi prerequisite, dan seberapa jauh progressmu.</p>
+<!-- ============ HERO ============ -->
+<section class="hero"><div class="landing-container hero-grid">
+  <div class="hero-copy">
+    <span class="hero-badge"><span data-icon="sparkle"></span>Personalized Learning Roadmaps</span>
+    <h1>Master New Skills<br>with Your<br>Personalized <span class="text-blue">Roadmap</span></h1>
+    <p class="lead">Build your skills through personalized learning paths and track every milestone.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="register.html">Get Started <span data-icon="arrow"></span></a>
+      <a class="btn btn-primary" href="register.html">Get Started</a>
       <a class="btn btn-outline" href="roadmap.html">Explore Roadmap</a>
     </div>
+    <div class="hero-rating">
+      <span class="stars" aria-hidden="true">
+        <span data-icon="star"></span><span data-icon="star"></span><span data-icon="star"></span><span data-icon="star"></span><span data-icon="star"></span>
+      </span>
+      <span>Loved by Early Beta Users</span>
+    </div>
     <div class="hero-stats">
-      <div><b>15K+</b><span>Early beta users</span></div>
-      <div><b>250+</b><span>Roadmap &amp; lesson</span></div>
-      <div><b>98%</b><span>Kepuasan pembelajar</span></div>
+      <div><b>15K+</b><span>Active Learners</span></div>
+      <div><b>250+</b><span>Skill Paths</span></div>
+      <div><b>98%</b><span>Satisfaction Rate</span></div>
     </div>
   </div>
-  <div class="tree-visual" aria-label="Ilustrasi skill tree Frontend">
-    <div class="float-chip xp"><span data-icon="bolt"></span>+120 XP</div>
-    <h3>Skill Tree: Frontend <span class="badge badge-current">Level <span data-stat-level>12</span></span></h3>
-    <p class="sub">Node terbuka setelah prerequisite selesai — persis seperti di game.</p>
-    <svg class="tree-svg" viewBox="0 0 520 340" role="img" aria-label="Diagram node HTML, CSS, JavaScript, React, dan Deployment">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#4F7CFF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
-      <g stroke="#C7D5F5" stroke-width="3" stroke-linecap="round">
-        <path d="M110 70 L110 150 M110 150 L260 215 M260 215 L410 150 M260 215 L410 285 M110 70 L260 70" fill="none"/>
-      </g>
-      <g font-family="Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
-        <circle cx="110" cy="70" r="34" fill="#22C55E"/><text x="110" y="76" fill="#fff">HTML</text>
-        <circle cx="260" cy="70" r="34" fill="#22C55E"/><text x="260" y="76" fill="#fff">CSS</text>
-        <circle cx="110" cy="185" r="38" fill="#22C55E"/><text x="110" y="191" fill="#fff">JS</text>
-        <circle cx="260" cy="250" r="42" fill="url(#lg)"/><text x="260" y="256" fill="#fff">React</text>
-        <circle cx="410" cy="150" r="36" fill="#EEF2F7" stroke="#CBD5E1" stroke-width="3"/><text x="410" y="156" fill="#64748B">TS</text>
-        <circle cx="410" cy="285" r="36" fill="#EEF2F7" stroke="#CBD5E1" stroke-width="3"/><text x="410" y="291" fill="#64748B">Deploy</text>
-      </g>
-    </svg>
-    <div class="progress-label"><span>Frontend Roadmap</span><b>78%</b></div>
-    <div class="progress"><span style="width:78%"></span></div>
-    <div class="float-chip streak"><span data-icon="fire"></span>15 Day Streak</div>
-  </div>
-</div></section>
 
-<section><div class="container">
-  <div class="section-head">
-    <span class="eyebrow">Popular Skill Path</span>
-    <h2 class="mt-1">POPULAR SKILL PATHS</h2>
-    <p class="lead">Setiap roadmap tersusun dari node skill dengan prerequisite yang jelas,
-      sehingga kamu tidak lagi bingung harus mulai dari mana.</p>
-  </div>
-  <div class="grid grid-3" id="popular-roadmaps"></div>
-  <p class="text-center mt-3"><a class="btn btn-outline" href="explore.html">Jelajahi Semua Skill</a></p>
-</div></section>
-
-<section style="background:#fff;border-block:1px solid var(--border)"><div class="container">
-  <div class="section-head center">
-    <span class="eyebrow">Features</span>
-    <h2 class="mt-1">Study Smarter Every Day</h2>
-  </div>
-  <div class="grid grid-3">
-    <article class="card hoverable"><div class="card-icon tone-blue" data-icon="map"></div>
-      <h3>Roadmap Visual</h3><p class="text-muted mt-1">Hubungan antar-skill dan prerequisite digambarkan sebagai pohon,
-      bukan daftar materi yang membingungkan.</p></article>
-    <article class="card hoverable"><div class="card-icon tone-purple" data-icon="chart"></div>
-      <h3>Progress yang Terlihat</h3><p class="text-muted mt-1">Dashboard menampilkan XP, streak, dan progress tiap skill
-      agar perkembanganmu mudah diukur.</p></article>
-    <article class="card hoverable"><div class="card-icon tone-orange" data-icon="trophy"></div>
-      <h3>Gamifikasi</h3><p class="text-muted mt-1">Achievement, badge, dan challenge memberi alasan untuk kembali belajar setiap hari.</p></article>
-    <article class="card hoverable"><div class="card-icon tone-cyan" data-icon="compass"></div>
-      <h3>Explore &amp; Rekomendasi</h3><p class="text-muted mt-1">Temukan roadmap, project, dan resource yang relevan
-      lewat pencarian dan filter kategori.</p></article>
-    <article class="card hoverable"><div class="card-icon tone-pink" data-icon="users"></div>
-      <h3>Komunitas &amp; Study Buddy</h3><p class="text-muted mt-1">Diskusi, event, dan teman belajar agar kamu tidak belajar sendirian.</p></article>
-    <article class="card hoverable"><div class="card-icon tone-green" data-icon="target"></div>
-      <h3>Belajar Bertahap</h3><p class="text-muted mt-1">Modul pendek dengan lesson, resource, dan practice yang bisa diselesaikan satu per satu.</p></article>
-  </div>
-</div></section>
-
-<section><div class="container">
-  <div class="layout-2col">
-    <div class="card">
-      <span class="eyebrow">Your Learning Status</span>
-      <h2 class="mt-1" style="font-size:1.6rem">Halo, <span data-user-name>Erlangga</span> — lanjutkan perjalananmu</h2>
-      <p class="text-muted mt-1">Kamu sedang mempelajari <b style="color:var(--ink)">React</b> di roadmap Frontend Web Development.</p>
-      <div class="mt-2"><div class="progress-label"><span>Progress skill React</span><b data-react-progress-text>40%</b></div>
-      <div class="progress"><span data-react-progress style="width:40%"></span></div></div>
-      <div class="meta-row mt-2">
-        <span data-icon="bolt"></span><span><b style="color:var(--ink)" data-stat-xp>1.248</b>&nbsp;XP</span>
-        <span data-icon="fire"></span><span><b style="color:var(--ink)" data-stat-streak>15</b>&nbsp;hari streak</span>
-        <span data-icon="trophy"></span><span>Level&nbsp;<b style="color:var(--ink)" data-stat-level>12</b></span>
+  <div class="hero-visual">
+    <div class="dash-card" aria-label="Preview of the SkillTree learning dashboard">
+      <div class="dash-head">
+        <div>
+          <h2>Welcome Back, Deffanz</h2>
+          <p>Continue your learning journey</p>
+        </div>
+        <span class="xp-pill"><span data-icon="bolt"></span>150 XP</span>
       </div>
-      <a class="btn btn-primary mt-3" href="dashboard.html">Buka Dashboard</a>
+      <div class="dash-path">
+        <div class="progress-label"><span>Frontend Developer</span><b>80%</b></div>
+        <div class="progress"><span style="width:80%"></span></div>
+        <div class="dash-level"><span data-icon="trophy"></span>Level 8</div>
+      </div>
+      <div class="dash-today">
+        <h3>Today Learning</h3>
+        <div class="dash-row"><span>HTML</span><div class="progress"><span style="width:100%"></span></div><b>100%</b></div>
+        <div class="dash-row"><span>CSS</span><div class="progress"><span style="width:80%"></span></div><b>80%</b></div>
+        <div class="dash-row"><span>JavaScript</span><div class="progress"><span style="width:60%"></span></div><b>60%</b></div>
+      </div>
+      <div class="dash-goal">
+        <span><b>Daily Goal</b> · 2/3 Lessons</span>
+        <span class="dash-goal-xp">+120 XP Today</span>
+      </div>
     </div>
-    <div class="card">
-      <h3>Study Tips</h3>
-      <div id="study-tips" class="mt-1"></div>
-    </div>
+    <div class="float-chip chip-master"><span data-icon="trophy"></span>Frontend Master</div>
+    <div class="float-chip chip-xp"><span data-icon="bolt"></span>150 XP</div>
+    <div class="float-chip chip-streak"><span data-icon="fire"></span>15 Days</div>
+    <div class="float-chip chip-next"><span data-icon="play"></span>Learn React Next</div>
   </div>
 </div></section>
 
-<section id="faq" style="padding-top:8px"><div class="container" style="max-width:820px">
-  <div class="section-head center"><span class="eyebrow">FAQ</span>
-    <h2 class="mt-1">Pertanyaan yang sering diajukan</h2></div>
-  <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Apa itu skill tree di SkillTree?<span data-icon="chevron"></span></button>
-    <div class="faq-a"><p>Skill tree adalah peta visual kemampuan: setiap node adalah skill, dan garis penghubungnya menunjukkan prerequisite. Node lanjutan terbuka setelah skill dasarnya selesai.</p></div></div>
-  <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Apakah SkillTree gratis?<span data-icon="chevron"></span></button>
-    <div class="faq-a"><p>Prototype ini menampilkan pengalaman belajar inti secara gratis: roadmap, modul, progress, dan komunitas. Fitur premium dapat ditambahkan pada pengembangan berikutnya.</p></div></div>
-  <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Bagaimana progress dan XP dihitung?<span data-icon="chevron"></span></button>
-    <div class="faq-a"><p>Setiap modul yang selesai menambah XP dan memperbarui progress skill terkait. Streak bertambah bila kamu belajar pada hari yang berurutan.</p></div></div>
-  <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Bisakah belajar bersama teman?<span data-icon="chevron"></span></button>
-    <div class="faq-a"><p>Bisa. Halaman Community menyediakan diskusi, trending topic, event, dan study buddy untuk belajar bersama.</p></div></div>
-</div></section>
-<section><div class="container"><div class="cta-band">
-  <h2>Siap menumbuhkan skill tree-mu?</h2>
-  <p>Mulai dari satu node hari ini. Roadmap yang jelas, progress yang terlihat,
-     dan komunitas yang mendukungmu sampai tujuan tercapai.</p>
-  <a class="btn" href="register.html">Mulai Belajar Gratis</a>
-</div></div></section>
+<!-- ============ POPULAR SKILL PATHS ============ -->
+<section class="landing-section paths-section">
+  <div class="landing-container">
+    <div class="section-head">
+      <h2>POPULAR <span class="text-blue">SKILL PATHS</span></h2>
+      <p class="lead">Choose a structured path and grow your skills step by step, from your first node to mastery.</p>
+    </div>
+  </div>
+  <div class="paths-track" aria-label="Popular skill paths, scroll horizontally">
+    <article class="path-card">
+      <div class="path-icon" data-icon="chart"></div>
+      <h3>Data Analyst</h3>
+      <p>Excel · SQL · Statistik</p>
+      <p class="path-xp">XP Reward · 2400</p>
+      <a class="path-pill" href="roadmap.html">BEGINNERS</a>
+    </article>
+    <article class="path-card">
+      <div class="path-icon" data-icon="code"></div>
+      <h3>Frontend Developer</h3>
+      <p>HTML · CSS · React</p>
+      <p class="path-xp">XP Reward · 2400</p>
+      <a class="path-pill" href="roadmap.html">BEGINNERS</a>
+    </article>
+    <article class="path-card">
+      <div class="path-icon" data-icon="palette"></div>
+      <h3>UI/UX</h3>
+      <p>Figma · Wireframing · Design</p>
+      <p class="path-xp">XP Reward · 2400</p>
+      <a class="path-pill" href="roadmap.html">BEGINNERS</a>
+    </article>
+    <article class="path-card">
+      <div class="path-icon" data-icon="phone"></div>
+      <h3>Mobile Developer</h3>
+      <p>Swift · Kotlin · UI</p>
+      <p class="path-xp">XP Reward · 2400</p>
+      <a class="path-pill" href="roadmap.html">BEGINNERS</a>
+    </article>
+    <article class="path-card">
+      <div class="path-icon" data-icon="cloud"></div>
+      <h3>Cloud</h3>
+      <p>Linux · Jaringan Komputer · AWS</p>
+      <p class="path-xp">XP Reward · 2400</p>
+      <a class="path-pill" href="roadmap.html">BEGINNERS</a>
+    </article>
+    <article class="path-card">
+      <div class="path-icon" data-icon="sparkle"></div>
+      <h3>AI</h3>
+      <p>Python · SQL · Framework AI</p>
+      <p class="path-xp">XP Reward · 2400</p>
+      <a class="path-pill" href="roadmap.html">BEGINNERS</a>
+    </article>
+    <article class="path-card">
+      <div class="path-icon" data-icon="database"></div>
+      <h3>Backend</h3>
+      <p>Node.js · Java · PHP</p>
+      <p class="path-xp">XP Reward · 2400</p>
+      <a class="path-pill" href="roadmap.html">BEGINNERS</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ YOUR LEARNING STATUS ============ -->
+<section class="landing-section">
+  <div class="landing-container">
+    <div class="section-head">
+      <span class="hero-badge"><span data-icon="chart"></span>Learning Analytics</span>
+      <h2 class="mt-1">Your <span class="text-blue">Learning</span> Status</h2>
+      <p class="lead">Monitor your progress, build consistent learning habits, and celebrate every milestone.</p>
+    </div>
+    <div class="status-grid">
+      <article class="status-card">
+        <h3>Learning Progress</h3>
+        <p class="status-big">78%</p>
+        <div class="progress"><span style="width:78%"></span></div>
+        <p class="status-sub">Frontend Developer · 18 of 23 modules completed</p>
+        <a class="btn btn-primary btn-mini" href="roadmap.html">View Roadmap</a>
+      </article>
+      <article class="status-card">
+        <h3>XP Earned</h3>
+        <p class="status-big text-green">2,350 XP</p>
+        <svg class="xp-chart" viewBox="0 0 260 56" role="img" aria-label="XP growth chart trending upward">
+          <polyline points="4,48 44,42 84,44 124,30 164,32 204,18 256,6" fill="none"
+            stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="256" cy="6" r="4" fill="#2563EB"/>
+        </svg>
+        <span class="mini-chip">+120 XP Today</span>
+        <a class="btn btn-primary btn-mini" href="account.html">View Rewards</a>
+      </article>
+      <article class="status-card">
+        <h3>Daily Goal</h3>
+        <ul class="goal-list">
+          <li class="done"><span data-icon="check"></span>HTML Basics</li>
+          <li class="done"><span data-icon="check"></span>CSS Layout</li>
+          <li><span class="goal-box"></span>React Components</li>
+        </ul>
+        <p class="status-sub">2/3 Lessons Completed</p>
+        <div class="progress"><span style="width:67%"></span></div>
+        <a class="btn btn-primary btn-mini" href="learning-module.html">Continue Learning</a>
+      </article>
+      <article class="status-card">
+        <h3>Learning Streak</h3>
+        <p class="status-big">15 Days</p>
+        <div class="streak-days" aria-label="Active every day this week">
+          <span class="on">M</span><span class="on">T</span><span class="on">W</span><span class="on">T</span><span class="on">F</span><span class="on">S</span><span class="on">S</span>
+        </div>
+        <p class="status-sub">Keep it up — consistency beats intensity.</p>
+        <a class="btn btn-primary btn-mini" href="dashboard.html">View Activity</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDY SMARTER ============ -->
+<section class="landing-section study-section">
+  <div class="landing-container">
+    <div class="section-head center">
+      <span class="hero-badge"><span data-icon="sparkle"></span>Smart Learning Tips</span>
+      <h2 class="mt-1"><span class="text-blue">Study</span> Smarter Every Day</h2>
+      <p class="lead">Learn practical techniques to boost focus, memory, and consistency.</p>
+    </div>
+    <div class="study-grid">
+      <article class="study-card study-yellow">
+        <div class="study-icon" data-icon="tomato"></div>
+        <h3>Pomodoro Technique</h3>
+        <p>Focus for 25 minutes, then rest for 5. Short, timed sprints keep your energy and attention high.</p>
+        <div class="study-foot"><span class="study-label">Focus</span><a href="explore.html">Read More →</a></div>
+      </article>
+      <article class="study-card study-lavender">
+        <div class="study-icon" data-icon="brain"></div>
+        <h3>Active Recall</h3>
+        <p>Test yourself instead of re-reading. Retrieving answers from memory makes them stick far longer.</p>
+        <div class="study-foot"><span class="study-label">Memory</span><a href="explore.html">Read More →</a></div>
+      </article>
+      <article class="study-card study-mint">
+        <div class="study-icon" data-icon="calendar"></div>
+        <h3>Spaced Repetition</h3>
+        <p>Review material at growing intervals so you revisit each skill right before you would forget it.</p>
+        <div class="study-foot"><span class="study-label">Retention</span><a href="explore.html">Read More →</a></div>
+      </article>
+    </div>
+    <p class="text-center mt-3"><a class="more-tips" href="explore.html">Explore More Study Tips →</a></p>
+  </div>
+</section>
 </main>
+
 <footer class="site-footer">
-  <div class="container">
+  <div class="landing-container">
     <div class="footer-grid">
-      <div>
-        <a class="logo" href="index.html"><span class="logo-mark" data-icon="logo"></span>SkillTree</a>
-        <p>Platform pembelajaran berbasis skill tree: temukan roadmap, belajar bertahap,
-           pantau progress, dan tumbuh bersama komunitas.</p>
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><span class="logo-mark" data-icon="leaf"></span>SkillTree</a>
+        <p>Empowering learners through structured roadmaps, visual progress tracking, and a supportive community.</p>
+        <div class="social-row-icons">
+          <a href="community.html" aria-label="GitHub"><span data-icon="github"></span></a>
+          <a href="community.html" aria-label="Twitter"><span data-icon="twitter"></span></a>
+          <a href="community.html" aria-label="Instagram"><span data-icon="instagram"></span></a>
+          <a href="community.html" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+        </div>
       </div>
-      <nav aria-label="Explore"><h4>Explore</h4><ul>
-        <li><a href="explore.html">Explore Skill</a></li>
-        <li><a href="roadmap.html">Roadmap</a></li>
-        <li><a href="detail-skill.html">Detail Skill</a></li>
-        <li><a href="dashboard.html">Dashboard</a></li></ul></nav>
-      <nav aria-label="Resources"><h4>Resources</h4><ul>
-        <li><a href="learning-module.html">Learning Module</a></li>
-        <li><a href="explore.html#projects">Projects</a></li>
-        <li><a href="explore.html#challenges">Challenges</a></li>
-        <li><a href="index.html#faq">FAQ</a></li></ul></nav>
-      <nav aria-label="Community"><h4>Community</h4><ul>
-        <li><a href="community.html">Community Feed</a></li>
-        <li><a href="community.html#events">Upcoming Events</a></li>
-        <li><a href="community.html#contributors">Top Contributors</a></li>
-        <li><a href="account.html">Account</a></li></ul></nav>
+      <nav aria-label="Product"><h4>Product</h4><ul>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="roadmap.html">Roadmaps</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="register.html">Pricing</a></li></ul></nav>
       <nav aria-label="Company"><h4>Company</h4><ul>
-        <li><a href="about.html">About SkillTree</a></li>
-        <li><a href="about.html#mission">Our Mission</a></li>
-        <li><a href="about.html#values">Our Values</a></li>
-        <li><a href="register.html">Mulai Belajar</a></li></ul></nav>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html">Blog</a></li>
+        <li><a href="about.html">Careers</a></li>
+        <li><a href="about.html">Contact</a></li></ul></nav>
+      <nav aria-label="Support"><h4>Support</h4><ul>
+        <li><a href="about.html">Help Center</a></li>
+        <li><a href="about.html">FAQ</a></li>
+        <li><a href="about.html">Privacy Policy</a></li>
+        <li><a href="about.html">Terms</a></li></ul></nav>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> SkillTree. Dibuat untuk tugas UI/UX.</span>
-      <span>Belajar terstruktur, satu node dalam satu waktu.</span>
+      <span>&copy; <span data-year>2026</span> SkillTree. All rights reserved.</span>
     </div>
   </div>
 </footer>
