@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 47 46" role="img">
-
+<g transform="translate(-22 -25)">
 <g id="Group 14">
 <g id="Polygon 1">
 <g filter="url(#filter0_i_0_36)">
@@ -48,8 +48,8 @@
 <stop offset="1" stop-color="#57E2F2"/>
 </linearGradient>
 </defs>
-
-  <svg x="10" y="9" width="27" height="27" viewBox="0 0 27 27">
+</g>
+  <svg x="11.5" y="11" width="24" height="24" viewBox="0 0 27 27">
 <g id="Frame 3">
 <path id="Vector" d="M25.9175 10.5689L26.8648 11.1076V11.5117L26.5941 12.4544L15.0918 15.1481L14.0103 12.4735L25.9175 10.5689Z" fill="#D97757" fill-opacity="0.8"/>
 <path id="Vector_2" d="M21.6151 2.64705L22.9395 2.92363L23.2911 3.35482L23.6264 4.38812L23.4874 5.04717L15.7684 15.5521L13.1973 12.9932L20.3154 3.69675L21.6151 2.64705Z" fill="#D97757" fill-opacity="0.8"/>
