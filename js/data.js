@@ -34,7 +34,7 @@ window.SKILLTREE_DATA = {
       skills:["Linux","Docker","CI/CD","AWS","Kubernetes"] }
   ],
 
-  categories: ["All","Frontend","Backend","AI","Mobile","Cloud","Cyber Security","UI/UX"],
+  categories: ["All","Frontend","Backend","AI","Mobile","Cloud","Cyber Security","UI/UX","Game Dev"],
 
   /* Node skill tree untuk roadmap Frontend (halaman Roadmap & Detail Skill).
      status: completed | current | locked. prerequisites = id node syarat. */
@@ -78,17 +78,18 @@ window.SKILLTREE_DATA = {
 
   /* Konten Explore */
   projects: [
-    { title:"Landing Page", category:"Frontend", level:"Beginner", duration:"1 minggu", icon:"code", tone:"tone-blue" },
-    { title:"Redesign Aplikasi Kantin Kampus", category:"UI/UX", level:"Intermediate", duration:"2 minggu", icon:"palette", tone:"tone-pink" },
-    { title:"Dashboard Analisis Penjualan", category:"AI", level:"Intermediate", duration:"2 minggu", icon:"chart", tone:"tone-purple" },
-    { title:"AI Chatbot", category:"AI", level:"Advanced", duration:"3 minggu", icon:"database", tone:"tone-cyan" },
-    { title:"Movie App", category:"Frontend", level:"Intermediate", duration:"2 minggu", icon:"play", tone:"tone-pink" },
-    { title:"E-commerce", category:"Backend", level:"Advanced", duration:"4 minggu", icon:"database", tone:"tone-green" }
+    { title:"Landing Page", category:"HTML, CSS, Javascript", level:"Beginners", duration:"7 days", icon:"code", tone:"tone-blue" },
+    { title:"Portfolio Website", category:"HTML, CSS, Javascript", level:"Beginners", duration:"7 days", icon:"palette", tone:"tone-pink" },
+    { title:"Task Manager", category:"HTML, CSS, Javascript", level:"Intermediate", duration:"14 days", icon:"chart", tone:"tone-purple" },
+    { title:"AI Chatbot", category:"HTML, CSS, Javascript", level:"Intermediate", duration:"14 days", icon:"database", tone:"tone-cyan" },
+    { title:"Movie App", category:"HTML, CSS, Javascript", level:"Advanced", duration:"30 days", icon:"play", tone:"tone-pink" },
+    { title:"E-commerce", category:"React, Node.js, MySQL", level:"Advanced", duration:"30 days", icon:"database", tone:"tone-green" }
   ],
   challenges: [
-    { title:"Weekly Challenge: 7 Hari Konsisten Coding", reward:"+300 XP", participants:"2.140 peserta", icon:"fire", tone:"tone-orange" },
-    { title:"Monthly Challenge: Selesaikan 12 Modul", reward:"+200 XP", participants:"1.486 peserta", icon:"target", tone:"tone-green" },
-    { title:"Bantu 5 Diskusi Komunitas", reward:"Badge Helper", participants:"932 peserta", icon:"users", tone:"tone-purple" }
+    { title:"Weekly Challenge", desc:"Build a Responsive Landing Page", reward:"7 Days", participants:"30 Participants", icon:"fire", tone:"tone-orange" },
+    { title:"Weekly Challenge", desc:"Build a Portfolio Page", reward:"7 Days", participants:"32 Participants", icon:"target", tone:"tone-green" },
+    { title:"Weekly Challenge", desc:"Make a static responsive website", reward:"7 Days", participants:"30 Participants", icon:"users", tone:"tone-purple" },
+    { title:"Monthly Challenge", desc:"Build a marketplace website", reward:"30 Days", participants:"10 Participants", icon:"fire", tone:"tone-blue" }
   ],
 
   /* Dashboard */
