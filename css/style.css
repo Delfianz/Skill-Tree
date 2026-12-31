@@ -62,8 +62,8 @@ h3{font-size:1.12rem;line-height:1.35}
 .btn svg{width:18px;height:18px}
 .btn:hover{text-decoration:none;transform:translateY(-2px)}
 .btn:active{transform:translateY(0)}
-.btn-primary{background:var(--gradient);color:#fff;box-shadow:var(--shadow-glow)}
-.btn-primary:hover{box-shadow:0 16px 40px rgba(139,92,246,.4)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
 .btn-secondary{background:var(--ink);color:#fff}
 .btn-outline{background:#fff;border-color:var(--border);color:var(--ink)}
 .btn-outline:hover{border-color:var(--primary);color:var(--primary-dark)}
@@ -74,15 +74,13 @@ h3{font-size:1.12rem;line-height:1.35}
 .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
 
 /* ---------- Navbar ---------- */
-.site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border)}
+.site-header{position:sticky;top:0;z-index:60;background:#fff}
 .nav{display:flex;align-items:center;gap:28px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;
   letter-spacing:.04em;font-size:1.18rem;color:var(--ink)}
 .logo:hover{text-decoration:none}
-.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--gradient);display:grid;place-items:center;
-  color:#fff;box-shadow:var(--shadow-glow)}
-.logo-mark svg{width:23px;height:23px}
+.logo-mark{width:30px;height:30px;display:grid;place-items:center;color:var(--success)}
+.logo-mark svg{width:27px;height:27px}
 .nav-links{display:flex;gap:6px;margin-left:auto;list-style:none}
 .nav-links a{color:var(--ink-2);font-weight:600;padding:9px 14px;border-radius:999px;transition:.2s}
 .nav-links a:hover{background:var(--primary-soft);color:var(--primary-dark);text-decoration:none}
@@ -148,7 +146,7 @@ h3{font-size:1.12rem;line-height:1.35}
 .meta-row span{display:inline-flex;align-items:center;gap:6px}
 .meta-row svg{width:16px;height:16px}
 .progress{height:10px;background:#E8EDF5;border-radius:999px;overflow:hidden}
-.progress>span{display:block;height:100%;border-radius:999px;background:var(--gradient);transition:width .6s ease}
+.progress>span{display:block;height:100%;border-radius:999px;background:var(--primary);transition:width .6s ease}
 .progress.green>span{background:linear-gradient(90deg,#16A34A,#0EA5E9)}
 .progress-label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);margin-bottom:7px}
 .progress-label b{color:var(--ink)}
@@ -156,7 +154,7 @@ h3{font-size:1.12rem;line-height:1.35}
 .chip{font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:999px;cursor:pointer;
   border:1.5px solid var(--border);background:#fff;color:var(--ink-2);transition:.2s}
 .chip:hover{border-color:var(--primary);color:var(--primary-dark)}
-.chip.selected{background:var(--gradient);border-color:transparent;color:#fff;box-shadow:var(--shadow-glow)}
+.chip.selected{background:var(--primary);border-color:transparent;color:#fff}
 
 /* ---------- Form & autentikasi ---------- */
 .auth-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 72px)}
@@ -323,14 +321,14 @@ button.node.selected .node-circle{outline:4px solid rgba(37,99,235,.3);outline-o
              radial-gradient(520px 320px at 5% 100%,rgba(6,182,212,.5),transparent 60%),linear-gradient(120deg,#1D4ED8,#7C3AED)}
 .cta-band p{color:rgba(255,255,255,.87);max-width:560px;margin:14px auto 30px}
 .cta-band .btn{background:#fff;color:var(--primary-dark)}
-.site-footer{background:#0B1226;color:#C7D2E8;margin-top:88px}
+.site-footer{background:#fff;color:var(--muted);margin-top:88px;border-top:1px solid #EEF2F7}
 .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px;padding:64px 0 44px}
-.site-footer .logo{color:#fff;margin-bottom:14px}
-.site-footer h4{color:#fff;margin-bottom:16px;font-size:1rem}
+.site-footer .logo{color:var(--ink);margin-bottom:14px}
+.site-footer h4{color:var(--ink);margin-bottom:16px;font-size:.9rem;font-family:var(--font-display);letter-spacing:.03em}
 .site-footer ul{list-style:none;display:grid;gap:10px}
-.site-footer a{color:#C7D2E8}
-.site-footer a:hover{color:#fff}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.13);padding:22px 0;display:flex;justify-content:space-between;
+.site-footer a{color:var(--muted);font-size:.85rem}
+.site-footer a:hover{color:var(--primary-dark)}
+.footer-bottom{border-top:1px solid #EEF2F7;padding:22px 0;display:flex;justify-content:space-between;
   gap:14px;flex-wrap:wrap;font-size:.9rem}
 
 /* ---------- Toast ---------- */
@@ -391,3 +389,817 @@ button.node.selected .node-circle{outline:4px solid rgba(37,99,235,.3);outline-o
 .btn-dark:hover{background:#1E293B}
 .auth-divider{display:flex;align-items:center;gap:14px;color:var(--muted);margin:22px 0 4px;font-size:.88rem}
 .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+
+/* ============================================================
+   Landing "Home Page Sebelum Login" — mengikuti frame Figma
+   1440px: latar putih, dekorasi minim, konten ±1260px.
+   Semua aturan di-scope ke body.landing agar halaman lain aman.
+   ============================================================ */
+body.landing{background:#fff}
+.landing-container{width:min(1262px,87.6%);margin-inline:auto}
+.text-blue{color:var(--primary)}
+.text-green{color:var(--success)}
+
+/* Navbar landing persis Figma: tinggi 80, logo 30px di x14, menu 20px gap 40
+   mulai x420 pada frame 1440, Login 20px, Signup 84x29 radius 30, semua #1D4ED8 */
+.landing .site-header{background:#fff;border-bottom:1px solid rgba(28,45,124,.2);
+  filter:drop-shadow(0 0 12.5px rgba(28,45,124,.35))}
+.landing-nav{max-width:none;margin-inline:auto;padding:22px 81px 21px 14px;height:80px;gap:0}
+.landing .logo{font-size:30px;letter-spacing:0;color:#1D4ED8;line-height:1.2}
+.landing-nav nav{margin-left:clamp(40px,14.5vw,209px)}
+.landing .nav-links{margin-inline:0;gap:40px}
+.landing .nav-links a{font-family:var(--font-display);font-weight:700;color:#1D4ED8;
+  font-size:20px;line-height:1;padding:0;border-radius:0}
+.landing .nav-links a:hover{background:none;color:#2563EB}
+.landing .nav-actions{gap:15px;margin-left:auto}
+.nav-login{font-family:var(--font-display);font-size:20px;font-weight:700;color:#1D4ED8;line-height:1}
+.nav-login:hover{color:#2563EB;text-decoration:none}
+.landing .btn-signup{width:84px;height:29px;min-height:29px;padding:0;display:grid;place-items:center;
+  background:#1D4ED8;border-radius:30px;font-size:20px;line-height:1}
+.landing .btn-signup:hover{background:#2563EB}
+@media(max-width:1180px){
+  .landing-nav{padding-right:32px}
+  .landing-nav nav{margin-left:36px}
+  .landing .nav-links{gap:26px}
+  .landing .nav-links a,.nav-login{font-size:17px}
+  .landing .logo{font-size:25px}
+  .landing .btn-signup{font-size:17px;width:76px}
+}
+
+/* Hero: gradien sangat pudar putih ke biru/lavender muda */
+.landing .hero{background:linear-gradient(135deg,#fff 55%,#EEF4FF 82%,#F3EFFF);
+  padding:72px 0 90px;overflow:visible}
+.landing .hero-grid{grid-template-columns:1.45fr 1fr;gap:48px;align-items:start}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:#F3F4F6;color:var(--ink);
+  border:1px solid #D9E6FF;font-family:var(--font-display);font-weight:400;font-size:.875rem;
+  letter-spacing:.08em;text-transform:none;padding:8px 14px;border-radius:999px}
+.landing .hero h1{font-size:clamp(2rem,3.34vw,3rem);line-height:1.25;letter-spacing:0;margin:42px 0 26px}
+.landing .hero .lead{font-size:1rem;color:#9CA3AF;max-width:560px}
+.landing .hero-cta{margin:52px 0 0;gap:clamp(22px,6.5vw,100px)}
+.landing .hero-cta .btn{padding:10px 22px;font-size:.875rem;font-weight:400;letter-spacing:.08em;min-height:40px;border-width:1px;border-radius:14px}
+.landing .hero-cta .btn-outline{border-color:#E7ECF6;color:var(--primary);background:#fff;padding-inline:30px}
+.hero-rating{display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  color:var(--ink);font-size:1rem;margin-top:42px}
+.hero-rating .stars{display:inline-flex;gap:7px;color:#F59E0B}
+.hero-rating .stars svg{width:48px;height:48px;fill:#F59E0B}
+.landing .hero-stats{gap:40px;margin-top:34px}
+.landing .hero-stats b{font-size:1.5rem;color:#A9C8FF;line-height:1.2}
+.landing .hero-stats span{font-size:1rem;color:#A9C8FF}
+
+/* Kartu dashboard melayang: posisinya rendah di Figma, chip di sekelilingnya */
+/* Kartu dinaikkan sejajar tulisan hero atas permintaan Erlangga (menyimpang dari posisi rendah Figma) */
+.hero-visual{position:relative;padding:0 0 72px;margin-top:104px}
+/* Aset pohon node skill glow di belakang kartu, menjorok ke atas dan kanan */
+/* Posisi persis Figma relatif kartu Dashboard (834,554):
+   Group 9 pohon glow di (694,459) 688x684, blob Group 50 di (556,387) 900x900,
+   jadi lingkaran node glow tepat berada di belakang kartu. */
+.glow-blob{position:absolute;width:900px;max-width:none;top:-167px;
+  left:calc(50% - 470px);pointer-events:none}
+.skill-tree-glow{position:absolute;width:688px;max-width:none;top:-95px;
+  left:calc(50% - 332px);pointer-events:none}
+.tech-icon{position:absolute;width:26px;height:26px;opacity:.55;pointer-events:none}
+.tech-python{top:55px;left:calc(50% - 303px);transform:rotate(5deg)}
+.tech-css{top:-45px;left:calc(50% + 145px);transform:rotate(9deg)}
+.tech-js{top:111px;left:calc(50% + 272px);transform:rotate(-8deg)}
+.tech-html{top:337px;left:calc(50% - 284px);transform:rotate(-4deg)}
+.tech-git{top:210px;left:calc(50% - 60px);transform:rotate(6deg)}
+.dash-card{position:relative;background:#fff;border:1px solid #EEF2F7;border-radius:20px;
+  box-shadow:0 24px 60px rgba(15,23,42,.13);padding:16px 22px;max-width:385px;margin-inline:auto}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+.dash-head h2{font-size:1rem;letter-spacing:.1em;line-height:1.5;color:#6B7280}
+.dash-name{font-size:.875rem;color:#000}
+.dash-level-text{color:var(--primary);font-size:.75rem;margin-top:2px}
+.dash-avatar{flex:0 0 53px;width:53px;height:53px;border-radius:50%;background:#6EA6FF;
+  display:grid;place-items:center;box-shadow:0 0 15px rgba(0,136,255,.55)}
+.dash-avatar img{width:33px;height:33px;object-fit:cover;opacity:.4}
+.dash-path{background:#E5E7EB;border-radius:20px;padding:8px 18px;margin-bottom:10px}
+.dash-path h3{font-size:1rem;letter-spacing:.1em}
+.dash-path-pct{display:block;color:var(--primary);font-size:.875rem;margin:2px 0 6px}
+.dash-path .progress{height:8px;background:transparent;width:242px;max-width:100%}
+.dash-pills{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pill-xp-total{background:#6B7280;color:#22C55E;font-size:.875rem;line-height:1.45;
+  padding:6px 14px;border-radius:16px}
+.pill-level{background:#D1D5DB;color:#F59E0B;font-size:.875rem;line-height:1.45;
+  padding:6px 14px;border-radius:16px}
+.pill-level svg{width:15px;height:15px}
+.dash-today h3{font-size:.9375rem;letter-spacing:.1em;color:#1D4ED8;margin-bottom:5px}
+.dash-row{margin-bottom:5px}
+.dash-row>span{display:block;font-family:var(--font-display);font-weight:700;font-size:.875rem;
+  letter-spacing:.1em;margin-bottom:2px}
+.dash-row .progress{height:8px;background:transparent}
+.dash-row .bar-html{background:#15803D}
+.dash-row .bar-css{background:#22C55E}
+.dash-row .bar-js{background:#F59E0B}
+.dash-row b{display:block;font-size:.875rem;font-weight:400;color:#04187C;margin-top:2px}
+.dash-goal{display:flex;flex-direction:column;gap:1px;margin-top:9px;background:#E5E7EB;
+  border-radius:14px;padding:8px 14px;font-size:.8125rem}
+.dash-goal b{font-family:var(--font-display);letter-spacing:.1em}
+.dash-goal-xp{color:#22C55E;font-size:.75rem}
+.landing .float-chip{display:block;border-color:transparent;border-radius:20px;
+  box-shadow:0 16px 40px rgba(15,23,42,.08);padding:10px 16px;font-size:.875rem;
+  line-height:1.5;z-index:2;background:#fff}
+.landing .float-chip svg{width:16px;height:16px}
+.chip-master{top:-72px;left:50%;transform:translateX(-30%) rotate(7deg);background:#E0F2FE;color:#7DD3FC}
+.chip-master svg{color:var(--warning)}
+.chip-xp{top:-34px;left:calc(50% - 285px);transform:rotate(-5deg);background:#F3F4F6;color:#22C55E}
+.chip-xp svg{color:var(--warning);fill:#F59E0B}
+.landing .chip-streak{bottom:10px;left:calc(50% - 205px);transform:rotate(-8deg);
+  background:#A9C8FF;color:#0369A1}
+.landing .chip-next{bottom:4px;right:calc(50% - 225px);transform:rotate(4deg);
+  background:#6EA6FF;color:#04187C}
+
+/* Section umum landing */
+.landing-section{padding:72px 0}
+.landing .section-head{max-width:640px;margin-bottom:48px}
+.landing .section-head h2{font-size:clamp(1.7rem,2.7vw,2.45rem);letter-spacing:0;line-height:1.2}
+.landing .section-head .lead{font-size:.98rem;margin-top:14px}
+.landing .section-head.center{margin-inline:auto}
+
+/* Popular skill paths: chip filter + baris kartu yang bisa digeser/scroll
+   sampai kartu terakhir (Backend Developer) */
+.paths-section{overflow:hidden}
+.paths-section .section-head{margin-bottom:10px;max-width:600px}
+.paths-section .section-head h2{font-size:clamp(1.8rem,2.78vw,2.5rem)}
+.paths-section .section-head .lead{max-width:600px;font-size:1.25rem;font-weight:500;color:#6B7280}
+.path-filters{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 34px}
+.path-filter{font-family:var(--font-body);font-size:.875rem;font-weight:500;color:#6B7280;
+  background:#E5E7EB;border:1px solid #E5EAF5;border-radius:999px;height:44px;
+  padding:10px 18px;cursor:pointer;transition:.2s}
+.path-filter:hover{background:#DDE3EA}
+.path-filter.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.paths-track{display:flex;gap:39px;overflow-x:auto;overflow-y:hidden;
+  padding:14px 0 30px max(6.2%,calc((100% - 1262px)/2));
+  scroll-padding-left:max(6.2%,calc((100% - 1262px)/2));
+  scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.paths-track::-webkit-scrollbar{display:none}
+.paths-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+/* spacer kanan: memastikan kartu terakhir bisa digeser sampai ujung
+   dengan margin kanan yang sama seperti margin kiri judul */
+.paths-track::after{content:"";flex:0 0 max(6.2%,calc((100% - 1262px)/2))}
+.path-card{flex:0 0 276px;height:303px;scroll-snap-align:start;border-radius:6px;color:#fff;text-align:center;
+  background:radial-gradient(ellipse at center,rgba(1,47,200,.92) 23%,rgba(3,36,162,.92) 62%,rgba(4,24,124,.95) 100%);
+  padding:20px 19px;display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 0 20px rgba(28,45,124,.25),0 4px 2px rgba(0,0,0,.25)}
+.path-card[hidden]{display:none}
+.path-logo{width:47px;height:46px;margin-bottom:16px;pointer-events:none}
+.path-card h3{font-size:1.25rem;font-weight:600;line-height:30px;margin-bottom:30px}
+.path-card p{font-size:.875rem;font-weight:500;color:rgba(255,255,255,.8);line-height:30px}
+.path-card .path-xp{margin-top:auto;padding-top:14px;font-size:.75rem;line-height:25px;color:rgba(255,255,255,.8)}
+.path-pill{margin-top:12px;width:152px;height:31px;display:grid;place-items:center;
+  background:rgba(255,255,255,.8);color:#012FC8;font-family:var(--font-display);
+  font-weight:400;font-size:.875rem;letter-spacing:.08em;border-radius:999px}
+.path-pill:hover{text-decoration:none;background:#fff}
+
+/* Your Learning Status persis Figma: kartu 380x220 radius 24 border #E7ECF6,
+   grid bergeser 80px dari judul, gap 80px, tombol 152x31 #2563EB */
+.status-section .section-head{max-width:626px;margin-bottom:10px}
+.status-section .section-head h2{font-size:clamp(1.8rem,2.78vw,2.5rem)}
+.status-section .lead{font-size:1.25rem;font-weight:500;color:#6B7280;max-width:626px}
+.badge-blue{color:#012FC8}
+.status-grid{display:grid;grid-template-columns:repeat(2,380px);gap:60px 80px;
+  margin-left:80px;padding:30px 0}
+.status-card{background:#fff;border:1px solid #E7ECF6;border-radius:24px;height:220px;
+  box-shadow:0 12px 40px rgba(0,0,0,.08);padding:10px 24px;display:flex;flex-direction:column;
+  align-items:flex-start;gap:8px;overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+.status-card:hover,.status-card:focus-within{transform:translateY(-8px) scale(1.02);
+  border-color:#A9C8FF;box-shadow:0 24px 48px rgba(37,99,235,.18)}
+.status-card h3{font-size:1.5rem;line-height:1.2;color:#000}
+.status-row{display:flex;align-items:center;gap:60px}
+.status-row h3{font-size:1rem;letter-spacing:.1em;white-space:nowrap}
+.status-pct{font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.1em}
+.status-card .progress{width:100%;background:rgba(209,213,219,.65)}
+.status-card .progress span{background:linear-gradient(180deg,#012FC8,rgba(1,47,200,.7));
+  transition:width .6s cubic-bezier(.22,1,.36,1)}
+.progress-tall{height:20px}
+.progress-small{height:10px;width:122px!important}
+.status-name{font-family:var(--font-display);font-weight:700;font-size:.875rem;color:#374151;margin-top:6px}
+.status-sub{color:#6B7280;font-size:.625rem;line-height:1.5}
+.status-xp{font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.1em;color:#22C55E}
+.xp-chart{width:332px;max-width:100%;height:54px}
+.status-xp-today{font-family:var(--font-display);font-weight:700;font-size:.75rem;
+  letter-spacing:.1em;color:#22C55E}
+.goal-list{list-style:none;display:grid;gap:2px;font-size:.75rem;color:#000}
+.status-streak{font-family:var(--font-display);font-weight:600;font-size:2rem;color:#2563EB;line-height:1.15}
+.streak-days{display:flex;gap:5px;font-family:var(--font-display);font-weight:700;
+  font-size:1.5rem;line-height:1.2;color:#000}
+.streak-days span.on{color:#22C55E}
+.status-btn{margin:auto auto 0;width:152px;height:31px;display:grid;place-items:center;
+  background:#2563EB;color:#F5F9FF;border-radius:999px;font-family:var(--font-display);
+  font-weight:700;font-size:.625rem;letter-spacing:.06em;
+  transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.status-btn:hover{background:#1D4ED8;text-decoration:none;transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(37,99,235,.35)}
+.status-btn:active{transform:translateY(0) scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  .status-card,.status-btn,.status-card .progress span{transition:none}
+  .status-card:hover{transform:none}
+}
+
+/* Study Smarter persis Figma: kartu 360x250 radius 24, emoji 48px tanpa lingkaran,
+   tag dan Read More rata kiri bertumpuk */
+.study-section{position:relative;overflow:hidden;padding-bottom:90px}
+.study-glow{position:absolute;width:600px;max-width:none;top:-40px;left:50%;
+  transform:translateX(-50%);pointer-events:none}
+.study-section .landing-container{position:relative}
+.study-section .section-head h2{font-size:clamp(1.8rem,2.78vw,2.5rem)}
+.study-section .lead{font-size:1.25rem;font-weight:500;color:#9CA3AF;max-width:437px;margin-inline:auto}
+.study-grid{display:grid;grid-template-columns:repeat(3,minmax(0,360px));gap:39px;justify-content:center;width:100%}
+.study-card{min-height:250px;height:100%;border-radius:24px;padding:10px 24px;display:flex;flex-direction:column;
+  align-items:flex-start;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.08);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.study-card:hover,.study-card:focus-within{transform:translateY(-8px) scale(1.02);
+  box-shadow:0 24px 48px rgba(37,99,235,.16)}
+.study-pomodoro{background:#FFFBEB}
+.study-recall{background:#F3F4F6}
+.study-spaced{background:#F0FDF4}
+.study-emoji{font-size:48px;line-height:1.15;padding:6px 10px 0}
+.study-card h3{font-size:1.5rem;line-height:1.2;color:#000}
+.study-card p{color:#6B7280;font-size:.875rem;line-height:1.45}
+.study-label{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:#000;margin-top:auto}
+.study-read{font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.1em;color:#4B5563}
+.study-read:hover{color:#1D4ED8;text-decoration:none}
+.more-tips-wrap{text-align:center;margin-top:42px}
+.more-tips{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:#000}
+.more-tips:hover{color:#1D4ED8;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.study-card{transition:none}.study-card:hover{transform:none}}
+
+/* Footer landing: putih, 4 kolom */
+.landing .site-footer{margin-top:0}
+.landing .footer-grid{grid-template-columns:1.7fr 1fr 1fr 1fr;gap:44px;padding:64px 0 44px}
+.footer-brand p{font-size:.88rem;max-width:320px}
+.social-row-icons{display:flex;gap:12px;margin-top:22px}
+.social-row-icons a{width:38px;height:38px;border:1px solid #E2E8F0;border-radius:50%;
+  display:grid;place-items:center;color:var(--ink-2)}
+.social-row-icons a:hover{border-color:var(--primary);color:var(--primary-dark)}
+.social-row-icons svg{width:17px;height:17px}
+.landing .footer-bottom{justify-content:flex-start;font-size:.85rem}
+
+/* Responsif landing */
+@media(max-width:1024px){
+  .landing .hero-grid{grid-template-columns:1fr;gap:110px}
+  .hero-visual{max-width:560px;margin-inline:auto;width:100%;margin-top:0}
+  .landing-nav nav{margin-left:clamp(24px,5vw,60px)}
+  .study-grid{gap:28px}
+  .landing .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .landing-nav{padding-inline:14px 22px;height:68px}
+  .landing .nav-actions{display:none}
+  .landing .nav-links{margin-inline:0}
+  .landing .hero{padding-top:64px}
+  .status-grid{grid-template-columns:minmax(0,380px);margin-left:0}
+  .study-grid{grid-template-columns:minmax(0,360px)}
+  .chip-xp{right:0}.chip-streak{left:0}
+}
+@media(max-width:560px){
+  .landing-container{width:calc(100% - 40px)}
+  .landing .hero-stats{gap:28px}
+  .paths-track{padding-left:20px;scroll-padding-left:20px;gap:22px}
+  .paths-track::after{flex-basis:20px}
+  .path-card{flex-basis:248px}
+  .landing .footer-grid{grid-template-columns:1fr}
+  .dash-card{padding:22px}
+  .chip-master{left:8px;transform:none}
+}
+
+@media(max-width:900px){.study-grid{grid-template-columns:minmax(0,420px)}}
+
+/* Footer landing persis Figma: rata kiri x20, divider penuh, kolom kecil hitam */
+.landing-footer{position:relative;overflow:hidden;background:#fff;padding:10px 0 28px}
+.footer-glow{position:absolute;width:433px;max-width:none;pointer-events:none;opacity:.8}
+.footer-glow-left{left:-220px;top:-190px;transform:rotate(-132deg)}
+.footer-glow-right{right:-180px;top:-160px;transform:rotate(26deg)}
+.footer-inner{position:relative;padding-inline:20px}
+.footer-brand-block{width:320px;max-width:100%;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.footer-brand{font-family:var(--font-display);font-weight:700;font-size:1.5rem;line-height:1.2;color:#000}
+.footer-desc{color:#6B7280;font-size:.875rem;line-height:1.45}
+.footer-start{width:126px;height:21px;display:grid;place-items:center;background:#2563EB;
+  color:#F5F9FF;border-radius:999px;font-family:var(--font-display);font-weight:700;
+  font-size:.625rem;letter-spacing:.06em;transition:background .25s ease,transform .25s ease}
+.footer-start:hover{background:#1D4ED8;text-decoration:none;transform:translateY(-1px)}
+.footer-divider{height:1px;background:#E2E8F0;margin:18px 0 5px;position:relative}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;color:#000}
+.footer-links nav{display:flex;flex-direction:column;gap:6px;min-width:81px}
+.footer-links h4,.footer-social h4{font-family:var(--font-display);font-weight:700;
+  font-size:.875rem;letter-spacing:.1em;color:#000;margin:0}
+.footer-links a{color:#000;font-size:.75rem}
+.footer-links h4 a{font-size:.875rem}
+.footer-links a:hover{color:#1D4ED8;text-decoration:none}
+.footer-social{display:flex;flex-direction:column;gap:8px}
+.footer-social-icons{display:flex;gap:18px}
+.footer-social-icons img{width:32px;height:32px;display:block;transition:transform .25s ease}
+.footer-social-icons a:hover img{transform:translateY(-3px)}
+.footer-bottom{display:flex;gap:50px;flex-wrap:wrap;font-size:.875rem;color:#000}
+.footer-bottom p{margin:0;line-height:1.5}
+.footer-bottom span{display:inline-block;margin-top:14px}
+
+html,body{overflow-x:hidden}
+
+/* Bintang 3D hero atas permintaan Erlangga */
+.stars{display:inline-flex;gap:7px;align-items:center}
+.star-3d{width:48px;height:48px;filter:drop-shadow(0 6px 8px rgba(251,133,0,.45));
+  transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.star-3d:hover{transform:translateY(-4px) rotate(-8deg) scale(1.08)}
+
+/* Badge hero lebih kecil + kartu Welcome gamifikasi 3D (permintaan Erlangga) */
+.landing .hero .hero-badge{font-size:.72rem;padding:5px 12px;gap:5px}
+.dash-card{background:linear-gradient(160deg,#FFFFFF 55%,#EEF4FF);
+  border:1px solid #D9E6FF;box-shadow:0 28px 60px rgba(37,99,235,.18),inset 0 1px 0 #fff}
+.dash-avatar{background:radial-gradient(circle at 32% 28%,#A9C8FF,#6EA6FF 55%,#2563EB);
+  box-shadow:0 8px 18px rgba(37,99,235,.45),inset 0 2px 4px rgba(255,255,255,.7),0 0 0 3px #DBEAFE}
+.dash-path{background:linear-gradient(145deg,#F3F4F6,#E0E7FF);
+  box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(37,99,235,.12)}
+.dash-card .progress{background:rgba(148,163,184,.28);border-radius:999px;overflow:hidden;
+  box-shadow:inset 0 2px 4px rgba(15,23,42,.18)}
+.dash-card .progress span{position:relative;border-radius:999px;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 8px,rgba(255,255,255,0) 8px 16px);
+  background-blend-mode:overlay;box-shadow:0 2px 6px rgba(15,23,42,.25);
+  animation:bar-shine 1.6s linear infinite}
+.dash-path .progress span{background-color:#2563EB}
+.dash-row .bar-html{background-color:#15803D}
+.dash-row .bar-css{background-color:#22C55E}
+.dash-row .bar-js{background-color:#F59E0B}
+@keyframes bar-shine{from{background-position:0 0,0 0}to{background-position:0 0,22px 0}}
+.pill-xp-total{background:linear-gradient(145deg,#4B5563,#1F2937);color:#4ADE80;
+  box-shadow:0 10px 20px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.pill-level{background:linear-gradient(145deg,#FEF3C7,#FDE68A);color:#D97706;
+  box-shadow:0 10px 20px rgba(245,158,11,.30),inset 0 1px 0 #fff}
+.dash-goal{background:linear-gradient(145deg,#FFF7ED,#FFEDD5);
+  box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(245,158,11,.16)}
+.landing .float-chip{box-shadow:0 18px 34px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.8)}
+@media (prefers-reduced-motion:reduce){.dash-card .progress span{animation:none}}
+
+/* Rekomendasi navbar: floating glass pill menyatu dengan gaya gamifikasi web
+   (menggantikan navbar persis Figma atas permintaan Erlangga) */
+.landing .site-header{position:sticky;top:14px;z-index:50;background:transparent;
+  border-bottom:0;filter:none;padding-inline:18px}
+.landing-nav{max-width:1240px;margin-inline:auto;height:64px;padding:8px 10px 8px 20px;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid rgba(169,200,255,.65);border-radius:999px;
+  box-shadow:0 18px 40px rgba(37,99,235,.14),inset 0 1px 0 #fff}
+.landing .logo{font-size:21px;color:#0F172A;display:flex;align-items:center;gap:9px}
+.landing .logo::before{content:"🌳";font-size:24px;line-height:1;
+  filter:drop-shadow(0 4px 6px rgba(34,197,94,.4))}
+.landing .logo:hover{text-decoration:none}
+.landing-nav nav{margin-left:auto}
+.landing .nav-links{gap:4px}
+.landing .nav-links a{font-family:var(--font-body);font-weight:600;font-size:15px;
+  color:#334155;padding:9px 16px;border-radius:999px;transition:.25s}
+.landing .nav-links a:hover{background:#EFF6FF;color:#1D4ED8;transform:translateY(-1px)}
+.landing .nav-actions{gap:8px;margin-left:18px}
+.nav-login{font-family:var(--font-body);font-weight:600;font-size:15px;color:#334155;
+  padding:9px 14px;border-radius:999px;transition:.25s}
+.nav-login:hover{color:#1D4ED8;background:#EFF6FF;text-decoration:none}
+.landing .btn-signup{width:auto;height:42px;min-height:42px;padding:0 22px;border-radius:999px;
+  font-family:var(--font-body);font-weight:700;font-size:15px;color:#fff;
+  background:linear-gradient(135deg,#2563EB,#7C3AED);
+  box-shadow:0 10px 22px rgba(37,99,235,.35),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .25s ease,box-shadow .25s ease}
+.landing .btn-signup:hover{transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(124,58,237,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+@media(max-width:1180px){
+  .landing .nav-links a,.nav-login{font-size:14px;padding-inline:11px}
+  .landing .logo{font-size:19px}
+}
+@media(max-width:820px){
+  .landing .site-header{top:10px;padding-inline:12px}
+  .landing-nav{height:58px;padding-left:16px}
+}
+
+/* Logo navbar biru tanpa pohon + CTA hero selaras navbar (permintaan Erlangga) */
+.landing .logo{color:#1D4ED8}
+.landing .logo::before{content:none}
+.landing .hero-cta{gap:16px;margin-top:44px}
+.landing .hero-cta .btn{min-height:52px;padding:0 30px;border-radius:999px;
+  font-family:var(--font-body);font-weight:700;font-size:16px;letter-spacing:0;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.landing .hero-cta .btn-primary{background:linear-gradient(135deg,#2563EB,#7C3AED);border:0;color:#fff;
+  box-shadow:0 14px 28px rgba(37,99,235,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.landing .hero-cta .btn-primary:hover{transform:translateY(-2px);
+  box-shadow:0 18px 34px rgba(124,58,237,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.landing .hero-cta .btn-outline{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  border:1px solid #A9C8FF;color:#1D4ED8;box-shadow:0 10px 24px rgba(37,99,235,.12)}
+.landing .hero-cta .btn-outline:hover{background:#EFF6FF;transform:translateY(-2px)}
+
+/* Hero + kartu Welcome dinaikkan sejajar, kartu jauh lebih ringkas (permintaan Erlangga) */
+.landing .hero{padding-top:34px}
+.landing .hero h1{margin-top:30px}
+.hero-visual{margin-top:58px;padding-bottom:44px}
+.dash-card{padding:14px 18px;border-radius:22px}
+.dash-head{margin-bottom:8px;align-items:center}
+.dash-head h2{font-size:.875rem;line-height:1.35}
+.dash-avatar{flex-basis:44px;width:44px;height:44px}
+.dash-avatar img{width:27px;height:27px}
+.dash-path{padding:8px 14px;margin-bottom:8px;border-radius:16px;
+  display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+.dash-path h3{font-size:.875rem}
+.dash-path-pct{margin:0;font-weight:700}
+.dash-path .progress{grid-column:1/-1;width:100%;margin-top:6px}
+.dash-pills{flex-wrap:nowrap;gap:8px;margin-bottom:10px}
+.pill-xp-total,.pill-level{flex:1;text-align:center;padding:6px 8px;border-radius:14px;
+  font-size:.8125rem;line-height:1.35}
+.dash-today h3{font-size:.875rem;margin-bottom:6px}
+.dash-row{display:grid;grid-template-columns:88px 1fr 40px;align-items:center;
+  column-gap:10px;margin-bottom:7px}
+.dash-row>span{font-size:.75rem;margin:0}
+.dash-row b{font-size:.8125rem;margin:0;text-align:right;font-weight:600}
+.dash-goal{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;
+  margin-top:8px;padding:8px 12px;font-size:.75rem}
+.chip-master{top:-52px}
+.chip-xp{top:-20px}
+@media(max-width:900px){.hero-visual{margin-top:64px}}
+
+/* Tekstur noise Figma "7-noise-texture-overlays-5" opacity 6% di semua laman */
+body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
+  opacity:.06;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:240px 240px}
+
+/* Font kartu Welcome: Inter bersih, Orbitron tidak dipakai semua (permintaan Erlangga) */
+.dash-card,.dash-card h2,.dash-card h3,.dash-name,.dash-row>span,.dash-goal b{
+  font-family:var(--font-body)}
+.dash-head h2{font-weight:600;letter-spacing:.02em;font-size:.8125rem;text-transform:none}
+.dash-name{font-weight:800;font-size:1.0625rem;letter-spacing:0}
+.dash-level-text{font-weight:600}
+.dash-path h3{font-weight:700;letter-spacing:0;font-size:.9375rem}
+.dash-today h3{font-weight:800;letter-spacing:0;font-size:.9375rem}
+.dash-row>span{font-weight:600;letter-spacing:0;font-size:.8125rem;color:#334155}
+.dash-goal b{font-weight:700;letter-spacing:0}
+.pill-xp-total,.pill-level{font-weight:700}
+
+/* Mini card 15 Days digeser keluar kartu agar tidak menutupi +120 XP */
+.landing .chip-streak{left:calc(50% - 300px);bottom:-8px}
+@media(max-width:900px){.landing .chip-streak{left:0;bottom:-18px}}
+
+/* Polish UI/UX profesional hero: kontras, hierarki, ritme spasi, fokus keyboard */
+.landing .hero{padding-bottom:56px}
+.landing .hero .hero-badge{font-family:var(--font-body);font-weight:600;letter-spacing:0;
+  background:rgba(255,255,255,.85);color:#334155;box-shadow:0 6px 18px rgba(37,99,235,.08)}
+.landing .hero h1{color:#0F172A;letter-spacing:-.01em}
+.landing .hero .lead{color:#475569;font-size:1.0625rem;line-height:1.65;max-width:520px}
+.landing .hero-rating{margin-top:34px;flex-direction:row;align-items:center;gap:14px}
+.landing .hero-rating .stars{gap:3px}
+.landing .hero-rating .star-3d{width:30px;height:30px}
+.landing .hero-rating>span:last-child{font-size:.875rem;font-weight:600;color:#475569}
+.landing .hero-stats{margin-top:26px;padding-top:22px;border-top:1px solid #E2E8F0;gap:44px}
+.landing .hero-stats b{color:#1D4ED8;font-size:1.375rem}
+.landing .hero-stats span{color:#64748B;font-size:.875rem;font-weight:500}
+.landing .chip-master{color:#0369A1;font-weight:700}
+.landing .float-chip{font-weight:700}
+.dash-goal-xp{font-weight:700;color:#16A34A}
+.landing a:focus-visible,.landing button:focus-visible{
+  outline:3px solid rgba(37,99,235,.45);outline-offset:3px;border-radius:999px}
+.dash-card{transition:transform .35s ease,box-shadow .35s ease}
+.dash-card:hover{transform:translateY(-4px);
+  box-shadow:0 34px 70px rgba(37,99,235,.22),inset 0 1px 0 #fff}
+@media(max-width:900px){.landing .hero-rating{flex-wrap:wrap}}
+
+/* Polish Popular Skill Paths: chip, kartu, animasi filter */
+.path-filter{font-family:var(--font-body);font-weight:600;font-size:.875rem;color:#475569;
+  background:#F1F5F9;border:1px solid #E2E8F0;border-radius:999px;padding:10px 20px;cursor:pointer;
+  transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+.path-filter:hover{background:#EFF6FF;color:#1D4ED8;border-color:#A9C8FF;transform:translateY(-2px)}
+.path-filter:active{transform:scale(.96)}
+.path-filter.active{background:linear-gradient(135deg,#2563EB,#7C3AED);color:#fff;border-color:transparent;
+  box-shadow:0 10px 22px rgba(37,99,235,.35)}
+.path-card{border-radius:20px;position:relative;overflow:hidden;
+  transition:transform .35s ease,box-shadow .35s ease,opacity .18s ease}
+.path-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s ease}
+.path-card:hover{transform:translateY(-10px);
+  box-shadow:0 28px 50px rgba(1,47,200,.38),0 8px 16px rgba(15,23,42,.18)}
+.path-card:hover::after{transform:translateX(120%)}
+.path-logo{transition:transform .35s ease}
+.path-card:hover .path-logo{transform:translateY(-4px) scale(1.12) rotate(-3deg)}
+.path-card h3{font-family:var(--font-body);font-weight:800;letter-spacing:0}
+.path-pill{font-family:var(--font-body);font-weight:800;letter-spacing:.06em;
+  transition:transform .25s ease,background .25s ease}
+.path-pill:hover{transform:scale(1.06);background:#fff}
+.path-card.card-leaving{opacity:0;transform:scale(.94) translateY(8px)}
+@keyframes card-enter{from{opacity:0;transform:translateY(26px) scale(.95)}
+  to{opacity:1;transform:none}}
+.path-card.card-entering{animation:card-enter .45s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){
+  .path-card,.path-filter,.path-logo{transition:none}
+  .path-card.card-entering{animation:none}
+  .path-card::after{display:none}}
+
+/* Polish Your Learning Status */
+.status-grid{margin-left:0;gap:28px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+.status-card{width:auto;height:auto;min-height:240px;padding:22px 24px;border-radius:24px;
+  display:flex;flex-direction:column;background:linear-gradient(160deg,#fff 55%,#EFF6FF);
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.status-card:nth-child(2){background:linear-gradient(160deg,#fff 55%,#FFFBEB)}
+.status-card:nth-child(3){background:linear-gradient(160deg,#fff 55%,#F0FDF4)}
+.status-card:nth-child(4){background:linear-gradient(160deg,#fff 55%,#FFF7ED)}
+.status-card:hover{transform:translateY(-8px);border-color:#A9C8FF;
+  box-shadow:0 26px 50px rgba(37,99,235,.16)}
+.status-card h3,.status-name,.status-xp,.status-streak,.status-pct,.streak-days span{
+  font-family:var(--font-body);letter-spacing:0}
+.status-card h3{font-size:1.0625rem;font-weight:800;color:#0F172A}
+.status-pct{font-weight:800;color:#1D4ED8;font-size:1.0625rem}
+.status-name{font-weight:700;color:#1E293B;margin-top:14px}
+.status-sub{color:#64748B;font-size:.8125rem}
+.status-xp{font-size:1.5rem;font-weight:800;color:#16A34A}
+.status-xp-today{font-weight:700;color:#16A34A;font-size:.8125rem}
+.status-streak{font-size:2rem;font-weight:800;color:#EA580C;line-height:1.15}
+.status-card .progress{background:#E2E8F0;border-radius:999px;overflow:hidden;
+  box-shadow:inset 0 2px 4px rgba(15,23,42,.12)}
+.status-card .progress span{border-radius:999px;
+  background:linear-gradient(90deg,#2563EB,#7C3AED);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.status-card:nth-child(3) .progress span{background:linear-gradient(90deg,#22C55E,#16A34A)}
+.goal-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:7px;
+  font-size:.875rem;color:#334155;font-weight:500}
+.streak-days{display:flex;gap:8px;margin:10px 0}
+.streak-days span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;
+  background:#F1F5F9;color:#94A3B8;font-weight:700;font-size:.8125rem}
+.streak-days span.on{background:linear-gradient(145deg,#22C55E,#16A34A);color:#fff;
+  box-shadow:0 6px 14px rgba(34,197,94,.35)}
+.status-btn{margin-top:auto;align-self:flex-start;width:auto;height:40px;padding:0 22px;
+  display:inline-flex;align-items:center;border-radius:999px;
+  font-family:var(--font-body);font-weight:700;font-size:.875rem;letter-spacing:0;color:#fff;
+  background:linear-gradient(135deg,#2563EB,#7C3AED);
+  box-shadow:0 10px 22px rgba(37,99,235,.30);
+  transition:transform .25s ease,box-shadow .25s ease}
+.status-btn:hover{transform:translateY(-2px);color:#fff;text-decoration:none;
+  box-shadow:0 14px 28px rgba(124,58,237,.35)}
+.status-btn:active{transform:scale(.97)}
+.xp-chart{width:100%;height:auto}
+@media(max-width:900px){.status-grid{grid-template-columns:1fr;max-width:480px}}
+
+/* Polish Study Smarter Every Day */
+.study-card{display:flex;flex-direction:column;padding:24px;border:1px solid rgba(15,23,42,.05);
+  transition:transform .35s ease,box-shadow .35s ease}
+.study-card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(15,23,42,.14)}
+.study-emoji{width:64px;height:64px;display:grid;place-items:center;font-size:34px;
+  background:rgba(255,255,255,.85);border-radius:20px;margin-bottom:16px;
+  box-shadow:0 10px 24px rgba(15,23,42,.10),inset 0 1px 0 #fff;
+  transition:transform .35s ease}
+.study-card:hover .study-emoji{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
+.study-card h3{font-family:var(--font-body);font-weight:800;font-size:1.375rem;
+  letter-spacing:0;color:#0F172A;line-height:1.25}
+.study-card p{color:#475569;font-size:.9375rem;line-height:1.65}
+.study-label{align-self:flex-start;margin-top:auto;padding:5px 14px;border-radius:999px;
+  font-family:var(--font-body);font-weight:700;font-size:.75rem;letter-spacing:.06em;
+  text-transform:uppercase;background:#FEF3C7;color:#92400E}
+.study-recall .study-label{background:#E0E7FF;color:#3730A3}
+.study-spaced .study-label{background:#DCFCE7;color:#166534}
+.study-read{margin-top:14px;font-family:var(--font-body);font-weight:700;font-size:.9375rem;
+  letter-spacing:0;color:#1D4ED8;display:inline-flex;gap:6px;transition:gap .25s ease,color .25s ease}
+.study-read:hover{gap:11px;color:#7C3AED;text-decoration:none}
+.more-tips-wrap{text-align:center;margin-top:36px}
+.more-tips{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:999px;
+  font-family:var(--font-body);font-weight:700;font-size:1rem;letter-spacing:0;color:#fff;
+  background:linear-gradient(135deg,#2563EB,#7C3AED);
+  box-shadow:0 14px 28px rgba(37,99,235,.32);
+  transition:transform .25s ease,box-shadow .25s ease}
+.more-tips:hover{transform:translateY(-2px);color:#fff;text-decoration:none;
+  box-shadow:0 18px 34px rgba(124,58,237,.36)}
+.study-section .lead{color:#475569}
+
+/* Polish footer landing: navy gelap sebagai penutup halaman */
+.landing-footer{background:linear-gradient(160deg,#0B1226,#0F1E4D 60%,#1E1B4B);
+  color:#CBD5E1;margin-top:0;padding:56px 0 28px;position:relative;overflow:hidden}
+.landing-footer .footer-inner{max-width:1240px;margin-inline:auto;padding-inline:24px;position:relative;z-index:1}
+.landing-footer .footer-brand{font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:#fff}
+.landing-footer .footer-desc{color:#94A3B8;font-size:.9375rem;line-height:1.65;max-width:420px}
+.landing-footer .footer-start{display:inline-flex;align-items:center;gap:8px;height:44px;
+  padding:0 24px;border-radius:999px;font-family:var(--font-body);font-weight:700;font-size:.9375rem;
+  color:#fff;background:linear-gradient(135deg,#2563EB,#7C3AED);
+  box-shadow:0 12px 26px rgba(37,99,235,.45);transition:transform .25s ease}
+.landing-footer .footer-start:hover{transform:translateY(-2px);color:#fff;text-decoration:none}
+.landing-footer .footer-divider{max-width:1240px;margin:34px auto;border-top:1px solid rgba(148,163,184,.18)}
+.landing-footer .footer-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.landing-footer .footer-links h4,.landing-footer .footer-social h4{
+  font-family:var(--font-body);font-weight:800;font-size:.8125rem;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;margin-bottom:14px}
+.landing-footer .footer-links h4 a{color:#fff}
+.landing-footer .footer-links nav{display:flex;flex-direction:column;gap:10px}
+.landing-footer .footer-links nav>a{color:#94A3B8;font-size:.9375rem;
+  transition:color .2s ease,transform .2s ease}
+.landing-footer .footer-links nav>a:hover{color:#fff;transform:translateX(3px);text-decoration:none}
+.landing-footer .footer-social-icons{display:flex;gap:12px}
+.landing-footer .footer-social-icons a{width:42px;height:42px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  transition:transform .25s ease,background .25s ease}
+.landing-footer .footer-social-icons a:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
+.landing-footer .footer-social-icons img{width:20px;height:20px;filter:invert(1)}
+.landing-footer .footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  color:#94A3B8;font-size:.875rem}
+.landing-footer .footer-glow{opacity:.35}
+@media(max-width:820px){.landing-footer .footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Footer ringkas terang: tanpa pohon, tombol utuh, warna selaras badan web */
+.landing-footer{background:linear-gradient(180deg,#F8FAFC,#EEF2FF 55%,#E0E7FF);
+  color:#475569;padding:40px 0 22px;border-top:1px solid #DBEAFE}
+.landing-footer .footer-brand{color:#1D4ED8;font-size:1.375rem;margin-bottom:8px}
+.landing-footer .footer-desc{color:#64748B;margin-bottom:16px}
+.landing-footer .footer-start{width:auto;min-width:0;height:44px;padding:0 24px;
+  white-space:nowrap;line-height:1}
+.landing-footer .footer-divider{margin:24px auto;border-top-color:#C7D2FE}
+.landing-footer .footer-links{gap:20px}
+.landing-footer .footer-links h4,.landing-footer .footer-social h4,
+.landing-footer .footer-links h4 a{color:#0F172A;margin-bottom:10px}
+.landing-footer .footer-links nav{gap:7px}
+.landing-footer .footer-links nav>a{color:#64748B;font-size:.875rem}
+.landing-footer .footer-links nav>a:hover{color:#1D4ED8}
+.landing-footer .footer-social{display:flex;align-items:center;gap:20px}
+.landing-footer .footer-social h4{margin:0}
+.landing-footer .footer-social-icons a{width:38px;height:38px;background:#fff;
+  border-color:#C7D2FE;box-shadow:0 6px 16px rgba(37,99,235,.10)}
+.landing-footer .footer-social-icons a:hover{background:#EFF6FF}
+.landing-footer .footer-social-icons img{filter:none;width:18px;height:18px}
+.landing-footer .footer-bottom{color:#64748B;font-size:.8125rem}
+.landing-footer .footer-glow{opacity:.18}
+
+/* Hilangkan garis batas hero -> Popular: gradien hero memudar ke putih */
+.landing .hero{background:
+  linear-gradient(to bottom,rgba(255,255,255,0) 62%,#FFFFFF 100%),
+  linear-gradient(135deg,#FFFFFF 55%,#EEF4FF 82%,#F3EFFF)}
+.paths-section{background:#FFFFFF}
+
+/* Footer satu blok ringkas: brand + tautan sebaris, bawah copyright + sosial */
+.landing-footer{padding:36px 0 20px}
+.footer-main{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:48px}
+.landing-footer .footer-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.landing-footer .footer-bottom{margin-top:28px;padding-top:18px;
+  border-top:1px solid #C7D2FE;align-items:center}
+.landing-footer .footer-bottom p{margin:0}
+@media(max-width:900px){
+  .footer-main{grid-template-columns:1fr;gap:28px}
+  .landing-footer .footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Laman dalam: gaya selaras landing hasil improve ===== */
+.inner-page{background:linear-gradient(180deg,#F8FAFF,#FFFFFF 420px)}
+.inner-page .site-header{position:sticky;top:0;z-index:60;background:transparent}
+.game-bar{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);color:#1D4ED8;
+  font-family:var(--font-display);font-weight:700;font-size:.8125rem;letter-spacing:.06em;
+  border-bottom:1px solid #DBEAFE;padding:10px 0}
+.game-bar .container{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.game-bar a{color:#1D4ED8}.game-bar b{color:#0F172A}.game-bar .spacer{margin-left:auto}
+.inner-page .landing-nav{margin-top:12px}
+.inner-page .nav-links a.active{background:#EFF6FF;color:#1D4ED8}
+.page-wrap{max-width:1240px;margin-inline:auto;padding:28px 24px 72px}
+.crumb{font-family:var(--font-display);font-size:.75rem;font-weight:700;letter-spacing:.08em;
+  color:#64748B;text-transform:uppercase;margin-bottom:22px}
+.crumb a{color:#1D4ED8}.crumb b{color:#0F172A}
+.page-title{font-family:var(--font-display);font-weight:800;color:#0F172A;
+  font-size:clamp(1.9rem,3.4vw,2.75rem);line-height:1.2;letter-spacing:0}
+.page-lead{color:#475569;font-size:1.0625rem;line-height:1.65;max-width:640px;margin-top:12px}
+.sec-title{font-family:var(--font-display);font-weight:800;color:#0F172A;
+  font-size:clamp(1.35rem,2.2vw,1.75rem);margin:52px 0 20px}
+.inner-page .card{border:1px solid #E7ECF6;border-radius:20px;background:#fff;
+  box-shadow:0 10px 30px rgba(15,23,42,.06);padding:22px}
+.inner-page .card h3{font-family:var(--font-body);font-weight:800;color:#0F172A;letter-spacing:0}
+.inner-page .hoverable{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.inner-page .hoverable:hover{transform:translateY(-6px);border-color:#A9C8FF;
+  box-shadow:0 24px 46px rgba(37,99,235,.16)}
+.inner-page .chip{font-family:var(--font-body);font-weight:600;font-size:.875rem;color:#475569;
+  background:#F1F5F9;border:1px solid #E2E8F0;border-radius:999px;padding:9px 18px;cursor:pointer;
+  transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+.inner-page .chip:hover{background:#EFF6FF;color:#1D4ED8;border-color:#A9C8FF;transform:translateY(-2px)}
+.inner-page .chip.selected{background:linear-gradient(135deg,#2563EB,#7C3AED);color:#fff;
+  border-color:transparent;box-shadow:0 10px 22px rgba(37,99,235,.35)}
+.inner-page .btn-primary{background:linear-gradient(135deg,#2563EB,#7C3AED);border:0;color:#fff;
+  border-radius:999px;font-weight:700;box-shadow:0 10px 22px rgba(37,99,235,.30);
+  transition:transform .25s ease,box-shadow .25s ease}
+.inner-page .btn-primary:hover{transform:translateY(-2px);color:#fff;
+  box-shadow:0 14px 28px rgba(124,58,237,.36)}
+.inner-page .btn-outline{border-radius:999px;border:1px solid #A9C8FF;color:#1D4ED8;
+  background:#fff;font-weight:700;transition:transform .25s ease,background .25s ease}
+.inner-page .btn-outline:hover{background:#EFF6FF;transform:translateY(-2px)}
+.inner-page .progress{background:#E2E8F0;border-radius:999px;overflow:hidden;
+  box-shadow:inset 0 2px 4px rgba(15,23,42,.12)}
+.inner-page .progress span{border-radius:999px;background:linear-gradient(90deg,#2563EB,#7C3AED)}
+.inner-page a:focus-visible,.inner-page button:focus-visible,.inner-page input:focus-visible{
+  outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+@keyframes card-enter{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+.inner-page .grid>*{animation:card-enter .45s cubic-bezier(.22,1,.36,1) both}
+.inner-page .grid>*:nth-child(2){animation-delay:60ms}
+.inner-page .grid>*:nth-child(3){animation-delay:120ms}
+.inner-page .grid>*:nth-child(4){animation-delay:180ms}
+.inner-page .grid>*:nth-child(5){animation-delay:240ms}
+.inner-page .grid>*:nth-child(6){animation-delay:300ms}
+@media (prefers-reduced-motion:reduce){.inner-page .grid>*{animation:none}
+  .inner-page .hoverable,.inner-page .chip{transition:none}}
+
+/* Explore */
+.explore-hero{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
+.tech-cloud{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.tech-cloud span{background:#fff;border:1px solid #E7ECF6;border-radius:16px;padding:14px 16px;
+  font-weight:700;font-size:.8125rem;color:#334155;box-shadow:0 10px 24px rgba(15,23,42,.07)}
+.tech-cloud span:nth-child(odd){transform:rotate(-3deg)}
+.tech-cloud span:nth-child(even){transform:rotate(3deg)}
+.search-bar{background:linear-gradient(135deg,#2563EB,#1D4ED8);border-radius:999px;padding:6px;
+  box-shadow:0 14px 30px rgba(37,99,235,.30);max-width:760px}
+.search-bar input{width:100%;border:0;background:transparent;color:#fff;font:inherit;
+  font-weight:600;padding:10px 18px;outline:none}
+.search-bar input::placeholder{color:rgba(255,255,255,.85)}
+.explore-split{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.trend-card h3{font-size:1rem}
+.trend-meta{color:#64748B;font-size:.8125rem;line-height:1.6;margin:8px 0 12px}
+.trend-growth{color:#16A34A;font-weight:700}
+.featured-path{margin-top:52px;background:linear-gradient(160deg,#fff 55%,#EFF6FF)}
+.node-line{list-style:none;padding:0;margin:16px 0;position:relative}
+.node-line::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:3px;
+  background:linear-gradient(#22D3EE,#2563EB);border-radius:99px}
+.node-line li{position:relative;padding:9px 0 9px 34px;font-weight:700;color:#1E293B}
+.node-line li::before{content:"";position:absolute;left:2px;top:50%;transform:translateY(-50%);
+  width:17px;height:17px;border-radius:50%;background:#A5F3FC;border:3px solid #22D3EE}
+.node-line li.current{color:#1D4ED8}
+.node-line li.current::before{background:#2563EB;border-color:#93C5FD;
+  box-shadow:0 0 0 5px rgba(37,99,235,.18)}
+.featured-pct{font-weight:800;color:#1D4ED8;margin:6px 0 12px}
+@media(max-width:900px){.explore-hero,.explore-split{grid-template-columns:1fr}
+  .tech-cloud{justify-content:flex-start}.featured-path{margin-top:0}}
+
+/* Roadmap pastel cards + CTA */
+.pastel-card{border-radius:20px;padding:20px;border:1px solid rgba(15,23,42,.05);
+  transition:transform .35s ease,box-shadow .35s ease}
+.pastel-card:hover{transform:translateY(-6px);box-shadow:0 22px 42px rgba(15,23,42,.14)}
+.pastel-card h3{font-family:var(--font-body);font-weight:800;color:#0F172A}
+.pastel-card p{color:#475569;font-size:.8125rem;line-height:1.7;margin:10px 0 14px}
+.tone-sky{background:#E0F2FE}.tone-pinkbg{background:#FCE7F3}.tone-yellow{background:#FEF9C3}
+.pastel-btn{display:inline-block;background:#2563EB;color:#fff;font-weight:700;font-size:.8125rem;
+  padding:8px 16px;border-radius:999px;transition:transform .25s ease,background .25s ease}
+.pastel-btn:hover{background:#7C3AED;transform:translateY(-2px);color:#fff;text-decoration:none}
+.cta-band{margin-top:28px;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;
+  border-radius:20px;padding:24px;box-shadow:0 20px 40px rgba(37,99,235,.32)}
+.cta-band p{line-height:1.6;margin-bottom:14px}
+.cta-white{display:inline-block;background:#fff;color:#1D4ED8;font-weight:800;
+  padding:10px 22px;border-radius:999px;transition:transform .25s ease}
+.cta-white:hover{transform:translateY(-2px);text-decoration:none}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr}}
+
+/* Detail Skill */
+.quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px}
+.quick-stats div{display:flex;flex-direction:column;gap:4px;color:#334155}
+.quick-stats b{color:#0F172A}
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.path-flow{color:#1D4ED8;font-weight:700;font-size:.875rem;margin:12px 0;
+  padding-bottom:12px;border-bottom:2px solid #0F172A}
+.node-tag{font-size:.75rem;color:#64748B;font-weight:600;margin-left:10px}
+.current-module{background:#DBEAFE;border-radius:18px;padding:18px;margin-top:16px}
+.current-module p{line-height:1.7;color:#1E3A8A;font-size:.9375rem}
+
+/* Community */
+.profile-mini{text-align:left;background:linear-gradient(160deg,#fff 55%,#EFF6FF)}
+.rank-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #EEF2F7}
+.rank-row:last-child{border-bottom:0}
+.post-head{display:flex;gap:12px;align-items:center}
+.inner-page .avatar{background:linear-gradient(145deg,#6EA6FF,#2563EB);color:#fff;font-weight:800}
+.inner-page .input{border:1px solid #CBD5E1;border-radius:14px;padding:11px 14px;font:inherit;width:100%}
+.inner-page .input:focus{border-color:#2563EB}
+.field{margin-bottom:14px}.field label{display:block;font-weight:700;color:#1E293B;margin-bottom:6px}
+
+/* Account */
+.account-layout{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+.account-side{position:sticky;top:150px;background:linear-gradient(160deg,#fff 55%,#EFF6FF)}
+.side-nav{display:flex;flex-direction:column;gap:6px}
+.side-link{padding:11px 14px;border-radius:14px;font-weight:600;color:#334155;
+  transition:background .2s ease,color .2s ease,transform .2s ease}
+.side-link:hover{background:#EFF6FF;color:#1D4ED8;text-decoration:none;transform:translateX(3px)}
+.side-link.active{background:linear-gradient(135deg,#2563EB,#7C3AED);color:#fff}
+.activity-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;color:#334155;font-weight:500}
+.toggle-row{display:flex;justify-content:space-between;gap:16px;align-items:center;
+  padding:14px 0;border-bottom:1px solid #EEF2F7}
+.toggle-row p{color:#64748B;font-size:.875rem}
+@media(max-width:900px){.account-layout{grid-template-columns:1fr}.account-side{position:static}}
+
+/* About */
+.inner-page .eyebrow{font-family:var(--font-body);font-weight:800;font-size:.75rem;
+  letter-spacing:.08em;text-transform:uppercase;color:#1D4ED8}
+.inner-page h1,.inner-page h2{font-family:var(--font-display);color:#0F172A;letter-spacing:0}
+.inner-page .grad-text{background:linear-gradient(90deg,#2563EB,#7C3AED);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.inner-page .card-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+  margin-bottom:14px}
+.inner-page .widget{display:flex;align-items:center;gap:16px}
+.inner-page .widget b{font-size:1.375rem;color:#1D4ED8;display:block}
+.inner-page .widget span{color:#64748B;font-size:.875rem}
+
+/* Login & Register */
+.auth-layout{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;
+  align-items:center;max-width:1240px;margin-inline:auto;padding:48px 24px}
+.auth-left{position:relative}
+.auth-left .logo{font-size:1.5rem;color:#1D4ED8}
+.auth-glow{width:min(420px,80%);opacity:.5;margin-top:24px}
+.auth-card{padding:34px;border-radius:26px;background:rgba(255,255,255,.9);
+  backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(37,99,235,.16)}
+.auth-title{font-family:var(--font-display);font-size:1.75rem;color:#0F172A;margin-bottom:6px}
+.auth-forget{text-align:right;margin:-4px 0 14px}
+.auth-forget a{color:#1D4ED8;font-weight:600;font-size:.875rem}
+.auth-alt{text-align:center;margin-top:20px;color:#64748B}
+.auth-alt a{color:#1D4ED8;font-weight:700}
+.btn-block{width:100%;justify-content:center;display:inline-flex;align-items:center;
+  min-height:48px;padding:0 22px}
+.error-msg{display:none;color:#DC2626;font-size:.8125rem;margin-top:6px}
+.error-msg.show{display:block}
+.input.invalid{border-color:#DC2626}
+@media(max-width:900px){.auth-layout{grid-template-columns:1fr}.auth-glow{display:none}}

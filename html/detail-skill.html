@@ -1,43 +1,80 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Detail Skill React — SkillTree</title>
-<meta name="description" content="Detail skill React: prerequisite, node skill tree, modul, dan progress.">
+<title>Detail Skill — SkillTree</title>
+<meta name="description" content="Frontend Development roadmap detail on SkillTree.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-<header class="site-header"><div class="game-bar"><div class="container"><a href="index.html">&larr; BACK TO HOME</a><span class="sep">·</span><span>NODE STATUS: <b>ACTIVE</b></span><span class="spacer"></span><span>PLAYER LV <b data-stat-level>12</b></span><span class="sep">·</span><span><b data-stat-xp>1.248</b> XP</span></div></div>
-  <div class="container nav">
-    <a class="logo" href="index.html"><span class="logo-mark" data-icon="logo"></span>SkillTree</a>
-    <button class="icon-btn hamburger" type="button" aria-label="Buka menu" aria-expanded="false"></button>
-    <nav aria-label="Navigasi utama"><ul class="nav-links"><li><a href="dashboard.html">Dashboard</a></li><li><a href="explore.html">Explore</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="community.html">Community</a></li><li><a href="account.html">Account</a></li><li><a href="about.html">About</a></li></ul></nav>
-    <div class="nav-actions"><a class="icon-btn" href="dashboard.html#notifications" aria-label="Notifikasi"><span data-icon="bell"></span><span class="dot"></span></a><a class="avatar" href="account.html" data-avatar aria-label="Profil saya">E</a></div>
+<body class="landing inner-page">
+<header class="site-header">
+  <div class="game-bar"><div class="container">
+    <a href="index.html">◄ BACK TO HOME</a><span>NODE STATUS : <b>ACTIVE</b></span>
+    <span class="spacer"></span><span>PLAYER LV <b data-stat-level>12</b></span><span><b data-stat-xp>1240</b> XP</span>
+  </div></div>
+  <div class="nav landing-nav">
+    <a class="logo" href="index.html" aria-label="SkillTree home">SKILLTREE</a>
+    <button class="icon-btn hamburger" type="button" aria-label="Open menu" aria-expanded="false"></button>
+    <nav aria-label="Main navigation"><ul class="nav-links"><li><a href="explore.html">Explore</a></li><li><a href="roadmap.html" class="active" aria-current="page">Roadmaps</a></li><li><a href="community.html">Community</a></li><li><a href="about.html">About</a></li></ul></nav>
+    <div class="nav-actions"><a class="nav-login" href="login.html">Login</a>
+    <a class="btn btn-primary btn-signup" href="register.html">Signup</a></div>
   </div>
 </header>
-<main>
-<div class="container page-hero">
-  <p class="breadcrumb"><a href="roadmap.html">Roadmap</a> <span>/</span>
-    <a href="roadmap.html">Frontend Web Development</a> <span>/</span> <span>React</span></p>
-  <h1>Detail Skill: React</h1>
-  <p class="lead">Bangun antarmuka web interaktif dengan component, state, dan hooks.
-    Klik node pada pohon skill untuk melihat detail setiap skill.</p>
-  <div class="meta-row mt-2">
-    <span data-icon="clock"></span><span>Estimasi 6 minggu</span>
-    <span data-icon="bolt"></span><span>400 XP</span>
-    <span class="badge badge-intermediate">Intermediate</span>
-    <span class="badge badge-current">Sedang dipelajari</span>
+<main class="page-wrap">
+  <p class="crumb">PATH: <a href="index.html">Home</a> &gt; <a href="roadmap.html">Frontend</a> &gt; <b>JavaScript</b></p>
+  <div class="explore-hero">
+    <div>
+      <span class="hero-badge">💻 Development</span>
+      <h1 class="page-title mt-1">Frontend <span class="text-blue">Development</span></h1>
+      <p class="page-lead">Learn HTML, CSS, JavaScript, React, and modern frontend tools through structured roadmaps, hands-on projects, and interactive lessons.</p>
+      <div class="card quick-stats mt-2">
+        <div>⭐<b>4.9 Rating</b></div><div>👥<b>12,540 Learners</b></div>
+        <div>📚<b>15 Modules</b></div><div>⏱<b>8 Weeks</b></div>
+      </div>
+      <div class="card mt-1">
+        <div class="status-row"><h3>Your Progress</h3><span class="featured-pct">80%</span></div>
+        <div class="progress"><span style="width:80%"></span></div>
+        <p class="text-muted mt-1">12 of 15 modules completed</p>
+      </div>
+      <p class="mt-2"><span class="hero-badge">🏅 Current Rank: <span class="text-blue">Explorer</span></span></p>
+      <p class="mt-1 hero-cta-row">
+        <a class="btn btn-primary" href="learning-module.html">Start Learning</a>
+        <a class="btn btn-outline" href="roadmap.html">Preview Roadmap</a>
+      </p>
+      <div class="chips mt-2" aria-label="Skills">
+        <span class="chip selected">HTML</span><span class="chip">CSS</span>
+        <span class="chip">JavaScript</span><span class="chip">React</span>
+        <span class="chip">Next.js</span><span class="chip">Responsive</span><span class="chip">Git</span>
+      </div>
+    </div>
+    <aside class="card featured-path" aria-label="Frontend roadmap">
+      <div class="status-row"><h3>🗺 Frontend Roadmap</h3><span class="badge badge-beginner">Beginner</span></div>
+      <p class="path-flow">HTML → CSS → JavaScript → React → Next.js</p>
+      <ol class="node-line">
+        <li class="done">HTML <span class="node-tag">← Completed</span></li>
+        <li class="done">CSS</li>
+        <li class="current">Javascript <span class="node-tag">← Current</span></li>
+        <li>React <span class="node-tag">← Locked</span></li>
+        <li>Next.js</li>
+      </ol>
+      <div class="current-module">
+        <p><b>Current Module:</b> JavaScript Fundamentals<br>
+        <b>Estimated Time:</b> 2 Hours<br><b>Progress:</b> 8 / 12 Lessons</p>
+        <div class="progress"><span style="width:67%"></span></div>
+        <p class="mt-1"><a class="cta-white" href="learning-module.html">Continue Learning</a></p>
+      </div>
+    </aside>
   </div>
-</div>
-<section style="padding-top:36px"><div class="container">
-  <div class="detail-grid">
+
+  <h2 class="sec-title">Skill Tree / Nodes</h2>
+  <p class="page-lead">Klik node untuk melihat detail, prerequisite, dan status setiap skill.</p>
+  <div class="detail-grid mt-2">
     <div class="stack">
       <div class="tree-board">
-        <h2 style="font-size:1.3rem" class="mb-2">Skill Tree / Nodes</h2>
         <div class="tree-levels" id="detail-tree"></div>
         <div class="legend">
           <span><i class="lg-done"></i> Completed</span>
@@ -46,61 +83,43 @@
         </div>
       </div>
       <article class="card">
-        <h2 style="font-size:1.35rem">Learning Modules</h2>
+        <h3>Learning Modules</h3>
         <p class="text-muted mb-2">Selesaikan modul berurutan untuk membuka skill berikutnya.</p>
         <div class="stack" style="gap:14px" id="detail-modules"></div>
-      </article>
-      <article class="card">
-        <h2 style="font-size:1.35rem">Lessons &amp; Resources</h2>
-        <div class="mt-1">
-          <div class="list-item"><div class="card-icon tone-blue" style="margin:0" data-icon="book"></div>
-            <div class="grow"><b>Dokumentasi resmi React</b><p>Panduan component, hooks, dan pola terbaik.</p></div>
-            <button class="btn btn-ghost btn-sm" type="button" data-toast="Resource eksternal adalah dummy pada prototype ini.">Buka</button></div>
-          <div class="list-item"><div class="card-icon tone-purple" style="margin:0" data-icon="play"></div>
-            <div class="grow"><b>Video: Thinking in React</b><p>Cara memecah UI menjadi component yang reusable.</p></div>
-            <button class="btn btn-ghost btn-sm" type="button" data-toast="Resource eksternal adalah dummy pada prototype ini.">Tonton</button></div>
-          <div class="list-item"><div class="card-icon tone-orange" style="margin:0" data-icon="target"></div>
-            <div class="grow"><b>Challenge: Aplikasi Daftar Tugas</b><p>Project akhir skill React, hadiah 150 XP.</p></div>
-            <a class="btn btn-ghost btn-sm" href="learning-module.html?id=react-5">Kerjakan</a></div>
-        </div>
       </article>
     </div>
     <aside class="card sticky-panel" id="skill-panel" aria-live="polite"></aside>
   </div>
-</div></section>
 </main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="logo" href="index.html"><span class="logo-mark" data-icon="logo"></span>SkillTree</a>
-        <p>Platform pembelajaran berbasis skill tree: temukan roadmap, belajar bertahap,
-           pantau progress, dan tumbuh bersama komunitas.</p>
-      </div>
-      <nav aria-label="Explore"><h4>Explore</h4><ul>
-        <li><a href="explore.html">Explore Skill</a></li>
-        <li><a href="roadmap.html">Roadmap</a></li>
-        <li><a href="detail-skill.html">Detail Skill</a></li>
-        <li><a href="dashboard.html">Dashboard</a></li></ul></nav>
-      <nav aria-label="Resources"><h4>Resources</h4><ul>
-        <li><a href="learning-module.html">Learning Module</a></li>
-        <li><a href="explore.html#projects">Projects</a></li>
-        <li><a href="explore.html#challenges">Challenges</a></li>
-        <li><a href="index.html#faq">FAQ</a></li></ul></nav>
-      <nav aria-label="Community"><h4>Community</h4><ul>
-        <li><a href="community.html">Community Feed</a></li>
-        <li><a href="community.html#events">Upcoming Events</a></li>
-        <li><a href="community.html#contributors">Top Contributors</a></li>
-        <li><a href="account.html">Account</a></li></ul></nav>
-      <nav aria-label="Company"><h4>Company</h4><ul>
-        <li><a href="about.html">About SkillTree</a></li>
-        <li><a href="about.html#mission">Our Mission</a></li>
-        <li><a href="about.html#values">Our Values</a></li>
-        <li><a href="register.html">Mulai Belajar</a></li></ul></nav>
+<footer class="site-footer landing-footer">
+  <div class="footer-inner footer-main">
+    <div class="footer-brand-block">
+      <p class="footer-brand">SKILLTREE</p>
+      <p class="footer-desc">Empowering learners through structured roadmaps, hands-on projects, and collaborative learning.</p>
+      <a class="footer-start" href="register.html">Start Learning →</a>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> SkillTree. Dibuat untuk tugas UI/UX.</span>
-      <span>Belajar terstruktur, satu node dalam satu waktu.</span>
+    <div class="footer-links">
+      <nav aria-label="Explore"><h4>Explore</h4>
+        <a href="roadmap.html">Roadmaps</a><a href="explore.html">Projects</a>
+        <a href="explore.html">Challenges</a><a href="explore.html">Explore</a></nav>
+      <nav aria-label="Resources"><h4>Resources</h4>
+        <a href="about.html">Documentation</a><a href="community.html">Blog</a>
+        <a href="about.html">FAQ</a><a href="about.html">Support</a></nav>
+      <nav aria-label="Community"><h4>Community</h4>
+        <a href="community.html">Discussion</a><a href="community.html">Events</a>
+        <a href="community.html">Discord</a><a href="community.html">Leaderboard</a></nav>
+      <nav aria-label="Company"><h4>Company</h4>
+        <a href="about.html">About</a><a href="about.html">Contact</a>
+        <a href="about.html">Privacy</a><a href="about.html">Terms</a></nav>
+    </div>
+  </div>
+  <div class="footer-inner footer-bottom">
+    <p>© 2026 SkillTree · All rights reserved. · Designed &amp; Developed by Delfianz</p>
+    <div class="footer-social-icons">
+      <a href="community.html" aria-label="GitHub"><img src="../assets/figma/social-1.svg" alt=""></a>
+      <a href="community.html" aria-label="Instagram"><img src="../assets/figma/social-4.svg" alt=""></a>
+      <a href="community.html" aria-label="Discord"><img src="../assets/figma/social-3.svg" alt=""></a>
+      <a href="community.html" aria-label="LinkedIn"><img src="../assets/figma/social-2.svg" alt=""></a>
     </div>
   </div>
 </footer>

@@ -1,101 +1,113 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roadmap — SkillTree</title>
-<meta name="description" content="Skill path dan pohon skill dengan prerequisite di SkillTree.">
+<meta name="description" content="Find your learning path on SkillTree.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-<header class="site-header"><div class="game-bar"><div class="container"><a href="index.html">&larr; BACK TO HOME</a><span class="sep">·</span><span>NODE STATUS: <b>ACTIVE</b></span><span class="spacer"></span><span>PLAYER LV <b data-stat-level>12</b></span><span class="sep">·</span><span><b data-stat-xp>1.248</b> XP</span></div></div>
-  <div class="container nav">
-    <a class="logo" href="index.html"><span class="logo-mark" data-icon="logo"></span>SkillTree</a>
-    <button class="icon-btn hamburger" type="button" aria-label="Buka menu" aria-expanded="false"></button>
-    <nav aria-label="Navigasi utama"><ul class="nav-links"><li><a href="dashboard.html">Dashboard</a></li><li><a href="explore.html">Explore</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="community.html">Community</a></li><li><a href="account.html">Account</a></li><li><a href="about.html">About</a></li></ul></nav>
-    <div class="nav-actions"><a class="icon-btn" href="dashboard.html#notifications" aria-label="Notifikasi"><span data-icon="bell"></span><span class="dot"></span></a><a class="avatar" href="account.html" data-avatar aria-label="Profil saya">E</a></div>
+<body class="landing inner-page">
+<header class="site-header">
+  <div class="game-bar"><div class="container">
+    <a href="index.html">◄ BACK TO HOME</a><span>NODE STATUS : <b>ACTIVE</b></span>
+    <span class="spacer"></span><span>PLAYER LV <b data-stat-level>12</b></span><span><b data-stat-xp>1240</b> XP</span>
+  </div></div>
+  <div class="nav landing-nav">
+    <a class="logo" href="index.html" aria-label="SkillTree home">SKILLTREE</a>
+    <button class="icon-btn hamburger" type="button" aria-label="Open menu" aria-expanded="false"></button>
+    <nav aria-label="Main navigation"><ul class="nav-links"><li><a href="explore.html">Explore</a></li><li><a href="roadmap.html" class="active" aria-current="page">Roadmaps</a></li><li><a href="community.html">Community</a></li><li><a href="about.html">About</a></li></ul></nav>
+    <div class="nav-actions"><a class="nav-login" href="login.html">Login</a>
+    <a class="btn btn-primary btn-signup" href="register.html">Signup</a></div>
   </div>
 </header>
-<main>
-<div class="container page-hero">
-  <p class="breadcrumb"><a href="index.html">Beranda</a> <span>/</span> <span>Roadmap</span></p>
-  <h1>Roadmap</h1>
-  <p class="lead">Pilih kategori dan skill path, lalu ikuti pohon skill-nya node demi node.</p>
-  <div class="chips mt-2" id="roadmap-chips" role="group" aria-label="Filter kategori roadmap"></div>
-</div>
-<section style="padding-top:36px"><div class="container">
-  <div class="section-head"><h2>Skill Paths</h2>
-    <p class="lead">Setiap path menunjukkan estimasi waktu, jumlah lesson, dan progress kamu.</p></div>
-  <div class="grid grid-3" id="roadmap-paths"></div>
+<main class="page-wrap">
+  <p class="crumb">PATH: <a href="index.html">Home</a> &gt; <b>Roadmap</b></p>
+  <div class="explore-hero">
+    <div>
+      <span class="hero-badge">🗺 Learning <span class="text-blue">Roadmaps</span></span>
+      <h1 class="page-title mt-1">Find Your <span class="text-blue">Learning</span> Path</h1>
+      <p class="page-lead">Explore structured roadmaps for frontend, backend, AI, cloud, mobile, UI/UX, and more.</p>
+      <p class="mt-2"><a class="btn btn-primary" href="#all-roadmaps">Browse Roadmaps</a></p>
+      <div class="chips mt-2" id="roadmap-chips" role="group" aria-label="Filter kategori roadmap"></div>
+      <div class="search-bar mt-1">
+        <label class="hidden" for="roadmap-search">Search roadmap</label>
+        <input id="roadmap-search" type="search" placeholder="🔍 Search roadmap...">
+      </div>
+    </div>
+    <aside class="card featured-path" aria-label="Roadmap illustration">
+      <h3>Roadmap Illustration</h3>
+      <ol class="node-line">
+        <li class="done">Frontend</li><li class="done">Backend</li><li class="current">AI</li>
+        <li>Cloud</li><li>DevOps</li>
+      </ol>
+    </aside>
+  </div>
 
-  <div class="section-head" style="margin-top:64px"><span class="eyebrow">Skill Tree</span>
-    <h2 class="mt-1">Pohon skill: Frontend Web Development</h2>
-    <p class="lead">Node hijau sudah selesai, node biru-ungu sedang kamu pelajari,
-      dan node abu-abu terbuka setelah prerequisite-nya tuntas.</p></div>
-  <div class="tree-board">
+  <div class="explore-split">
+    <section aria-labelledby="featured-title">
+      <h2 class="sec-title" id="featured-title">Featured Roadmaps</h2>
+      <div class="grid grid-3"><article class="pastel-card tone-sky"><h3>Frontend</h3>
+ <p>15 Modules<br>Beginner<br>12K Learners<br>78%</p>
+ <a class="pastel-btn" href="detail-skill.html">[View Roadmap]</a></article><article class="pastel-card tone-pinkbg"><h3>UI/UX</h3>
+ <p>15 Modules<br>Beginner<br>12K Learners<br>78%</p>
+ <a class="pastel-btn" href="detail-skill.html">[View Roadmap]</a></article><article class="pastel-card tone-yellow"><h3>AI</h3>
+ <p>15 Modules<br>Beginner<br>12K Learners<br>78%</p>
+ <a class="pastel-btn" href="detail-skill.html">[View Roadmap]</a></article></div>
+      <div class="cta-band">
+        <p>Choose a roadmap and build your career today.<br><b>Ready to Start Learning?</b></p>
+        <a class="cta-white" href="register.html">[Start Learning]</a>
+      </div>
+    </section>
+    <section aria-labelledby="all-roadmaps">
+      <h2 class="sec-title" id="all-roadmaps">All Roadmaps</h2>
+      <div class="grid grid-2" id="roadmap-paths"></div>
+    </section>
+  </div>
+
+  <h2 class="sec-title">Skill Tree: Frontend Web Development</h2>
+  <p class="page-lead">Node hijau sudah selesai, node biru sedang kamu pelajari, dan node abu terbuka setelah prerequisite-nya tuntas.</p>
+  <div class="tree-board mt-2">
     <div class="tree-levels" id="roadmap-tree"></div>
     <div class="legend">
       <span><i class="lg-done"></i> Completed</span>
       <span><i class="lg-now"></i> Current</span>
-      <span><i class="lg-lock"></i> Locked (prerequisite belum selesai)</span>
+      <span><i class="lg-lock"></i> Locked</span>
     </div>
   </div>
-
-  <div class="layout-2col mt-3">
-    <article class="card">
-      <h2 style="font-size:1.35rem">Roadmap Progress</h2>
-      <div class="mt-2"><div class="progress-label"><span>Frontend Web Development</span><b>46%</b></div>
-        <div class="progress"><span style="width:46%"></span></div></div>
-      <p class="text-muted mt-2">4 dari 8 skill selesai. Skill yang sedang berjalan adalah
-        <b style="color:var(--ink)">React</b> dengan progress <b style="color:var(--ink)" data-react-progress-text>40%</b>.</p>
-      <a class="btn btn-primary mt-2" href="detail-skill.html">Buka Detail Skill React</a>
-    </article>
-    <article class="card">
-      <h2 style="font-size:1.35rem">Prerequisites</h2>
-      <div class="stack mt-2" style="gap:12px">
-        <p><span class="badge badge-done">Selesai</span> JavaScript &mdash; syarat untuk React dan TypeScript</p>
-        <p><span class="badge badge-done">Selesai</span> Git &amp; GitHub &mdash; syarat untuk React dan Deployment</p>
-        <p><span class="badge badge-current">Berjalan</span> React &mdash; syarat untuk Testing dan Deployment</p>
-      </div>
-    </article>
-  </div>
-</div></section>
 </main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="logo" href="index.html"><span class="logo-mark" data-icon="logo"></span>SkillTree</a>
-        <p>Platform pembelajaran berbasis skill tree: temukan roadmap, belajar bertahap,
-           pantau progress, dan tumbuh bersama komunitas.</p>
-      </div>
-      <nav aria-label="Explore"><h4>Explore</h4><ul>
-        <li><a href="explore.html">Explore Skill</a></li>
-        <li><a href="roadmap.html">Roadmap</a></li>
-        <li><a href="detail-skill.html">Detail Skill</a></li>
-        <li><a href="dashboard.html">Dashboard</a></li></ul></nav>
-      <nav aria-label="Resources"><h4>Resources</h4><ul>
-        <li><a href="learning-module.html">Learning Module</a></li>
-        <li><a href="explore.html#projects">Projects</a></li>
-        <li><a href="explore.html#challenges">Challenges</a></li>
-        <li><a href="index.html#faq">FAQ</a></li></ul></nav>
-      <nav aria-label="Community"><h4>Community</h4><ul>
-        <li><a href="community.html">Community Feed</a></li>
-        <li><a href="community.html#events">Upcoming Events</a></li>
-        <li><a href="community.html#contributors">Top Contributors</a></li>
-        <li><a href="account.html">Account</a></li></ul></nav>
-      <nav aria-label="Company"><h4>Company</h4><ul>
-        <li><a href="about.html">About SkillTree</a></li>
-        <li><a href="about.html#mission">Our Mission</a></li>
-        <li><a href="about.html#values">Our Values</a></li>
-        <li><a href="register.html">Mulai Belajar</a></li></ul></nav>
+<footer class="site-footer landing-footer">
+  <div class="footer-inner footer-main">
+    <div class="footer-brand-block">
+      <p class="footer-brand">SKILLTREE</p>
+      <p class="footer-desc">Empowering learners through structured roadmaps, hands-on projects, and collaborative learning.</p>
+      <a class="footer-start" href="register.html">Start Learning →</a>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> SkillTree. Dibuat untuk tugas UI/UX.</span>
-      <span>Belajar terstruktur, satu node dalam satu waktu.</span>
+    <div class="footer-links">
+      <nav aria-label="Explore"><h4>Explore</h4>
+        <a href="roadmap.html">Roadmaps</a><a href="explore.html">Projects</a>
+        <a href="explore.html">Challenges</a><a href="explore.html">Explore</a></nav>
+      <nav aria-label="Resources"><h4>Resources</h4>
+        <a href="about.html">Documentation</a><a href="community.html">Blog</a>
+        <a href="about.html">FAQ</a><a href="about.html">Support</a></nav>
+      <nav aria-label="Community"><h4>Community</h4>
+        <a href="community.html">Discussion</a><a href="community.html">Events</a>
+        <a href="community.html">Discord</a><a href="community.html">Leaderboard</a></nav>
+      <nav aria-label="Company"><h4>Company</h4>
+        <a href="about.html">About</a><a href="about.html">Contact</a>
+        <a href="about.html">Privacy</a><a href="about.html">Terms</a></nav>
+    </div>
+  </div>
+  <div class="footer-inner footer-bottom">
+    <p>© 2026 SkillTree · All rights reserved. · Designed &amp; Developed by Delfianz</p>
+    <div class="footer-social-icons">
+      <a href="community.html" aria-label="GitHub"><img src="../assets/figma/social-1.svg" alt=""></a>
+      <a href="community.html" aria-label="Instagram"><img src="../assets/figma/social-4.svg" alt=""></a>
+      <a href="community.html" aria-label="Discord"><img src="../assets/figma/social-3.svg" alt=""></a>
+      <a href="community.html" aria-label="LinkedIn"><img src="../assets/figma/social-2.svg" alt=""></a>
     </div>
   </div>
 </footer>

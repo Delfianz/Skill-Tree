@@ -1,104 +1,86 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Account — SkillTree</title>
-<meta name="description" content="Profil, statistik belajar, achievement, badge, dan pengaturan SkillTree.">
+<meta name="description" content="Your SkillTree account, progress and achievements.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-<header class="site-header"><div class="game-bar"><div class="container"><a href="index.html">&larr; BACK TO HOME</a><span class="sep">·</span><span>NODE STATUS: <b>ACTIVE</b></span><span class="spacer"></span><span>PLAYER LV <b data-stat-level>12</b></span><span class="sep">·</span><span><b data-stat-xp>1.248</b> XP</span></div></div>
-  <div class="container nav">
-    <a class="logo" href="index.html"><span class="logo-mark" data-icon="logo"></span>SkillTree</a>
-    <button class="icon-btn hamburger" type="button" aria-label="Buka menu" aria-expanded="false"></button>
-    <nav aria-label="Navigasi utama"><ul class="nav-links"><li><a href="dashboard.html">Dashboard</a></li><li><a href="explore.html">Explore</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="community.html">Community</a></li><li><a href="account.html">Account</a></li><li><a href="about.html">About</a></li></ul></nav>
-    <div class="nav-actions"><a class="icon-btn" href="dashboard.html#notifications" aria-label="Notifikasi"><span data-icon="bell"></span><span class="dot"></span></a><a class="avatar" href="account.html" data-avatar aria-label="Profil saya">E</a></div>
+<body class="landing inner-page">
+<header class="site-header">
+  <div class="game-bar"><div class="container">
+    <a href="index.html">◄ BACK TO HOME</a><span>NODE STATUS : <b>ACTIVE</b></span>
+    <span class="spacer"></span><span>PLAYER LV <b data-stat-level>12</b></span><span><b data-stat-xp>1240</b> XP</span>
+  </div></div>
+  <div class="nav landing-nav">
+    <a class="logo" href="index.html" aria-label="SkillTree home">SKILLTREE</a>
+    <button class="icon-btn hamburger" type="button" aria-label="Open menu" aria-expanded="false"></button>
+    <nav aria-label="Main navigation"><ul class="nav-links"><li><a href="explore.html">Explore</a></li><li><a href="roadmap.html">Roadmaps</a></li><li><a href="community.html">Community</a></li><li><a href="about.html">About</a></li></ul></nav>
+    <div class="nav-actions"><a class="nav-login" href="login.html">Login</a>
+    <a class="btn btn-primary btn-signup" href="register.html">Signup</a></div>
   </div>
 </header>
-<main>
-<div class="container page-hero">
-  <p class="breadcrumb"><a href="index.html">Beranda</a> <span>/</span> <span>Account</span></p>
-  <h1>Account</h1>
-  <p class="lead">Profil, progress, achievement, dan pengaturan akunmu.</p>
-  <div class="chips mt-2" role="navigation" aria-label="Menu akun">
-    <a class="chip selected" href="account.html">Profile</a>
-    <a class="chip" href="dashboard.html">My Learning</a>
-    <a class="chip" href="#achievements-title">Achievements</a>
-    <a class="chip" href="#settings">Settings</a>
-  </div>
-</div>
-<section style="padding-top:34px"><div class="container">
-  <div class="profile-banner">
-    <div class="profile-head">
-      <span class="avatar lg" data-avatar aria-hidden="true">E</span>
-      <div style="flex:1;min-width:220px">
-        <h2 style="font-size:1.8rem" data-user-name>Erlangga</h2>
-        <p data-profile-goal>Menjadi Frontend Developer</p>
-        <p data-profile-bio>Mahasiswa yang sedang mendalami UI/UX dan pengembangan web.</p>
-        <p style="font-size:.92rem" data-profile-email>erlangga@student.example.ac.id</p>
-      </div>
-      <div class="meta-row" style="color:#fff">
-        <span>Level <b data-stat-level>12</b></span>
-        <span><b data-stat-xp>1.248</b> XP</span>
-        <span><b data-stat-streak>15</b> hari streak</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="grid grid-4 mt-3">
-    <article class="card widget"><div class="card-icon tone-purple" data-icon="bolt"></div>
-      <div><b data-stat-xp>1.248</b><span>XP Earned</span></div></article>
-    <article class="card widget"><div class="card-icon tone-orange" data-icon="fire"></div>
-      <div><b><span data-stat-streak>15</span> Days</b><span>Learning Streak</span></div></article>
-    <article class="card widget"><div class="card-icon tone-green" data-icon="check"></div>
-      <div><b>24 modul</b><span>Modul selesai</span></div></article>
-    <article class="card widget"><div class="card-icon tone-blue" data-icon="chart"></div>
-      <div><b>78%</b><span>Frontend Roadmap</span></div></article>
-  </div>
-
-  <div class="layout-2col mt-3">
+<main class="page-wrap">
+  <p class="crumb">PATH: <a href="index.html">Home</a> &gt; <b>Account</b></p>
+  <div class="account-layout">
+    <aside class="card account-side">
+      <span class="dash-avatar"><img src="../assets/figma/avatar.svg" alt="Avatar Delfianz"></span>
+      <h3 class="mt-1" data-user-name>Delfianz</h3>
+      <p class="text-muted">Frontend Developer</p>
+      <nav class="side-nav mt-2" aria-label="Account menu"><a class="side-link" href="dashboard.html">🏠 Dashboard</a><a class="side-link" href="dashboard.html">📚 My Learning</a><a class="side-link" href="roadmap.html">🗺 Roadmaps</a><a class="side-link" href="#achievements-title">🏆 Achievements</a><a class="side-link active" href="account.html">👤 Account</a><a class="side-link" href="#settings">⚙ Settings</a><a class="side-link" href="login.html">🚪 Logout</a></nav>
+    </aside>
     <div class="stack">
+      <div>
+        <h1 class="page-title">Welcome back, Delfianz 👋</h1>
+        <p class="page-lead">Keep learning and reach your next milestone.</p>
+        <div class="chips mt-2">
+          <span class="chip selected">🔥 15 Day Streak</span>
+          <span class="chip">⭐ 2450 XP</span>
+          <span class="chip">🏅 Explorer Rank</span>
+        </div>
+      </div>
       <article class="card">
-        <h2 style="font-size:1.35rem">Learning Progress &amp; Statistics</h2>
-        <div class="mt-2"><div class="progress-label"><span>Frontend Web Development</span><b>78%</b></div>
-          <div class="progress"><span style="width:78%"></span></div></div>
-        <div class="mt-2"><div class="progress-label"><span>Skill React</span><b data-react-progress-text>40%</b></div>
-          <div class="progress"><span data-react-progress style="width:40%"></span></div></div>
-        <div class="mt-2"><div class="progress-label"><span>UI/UX Design</span><b>18%</b></div>
-          <div class="progress green"><span style="width:18%"></span></div></div>
-        <p class="text-muted mt-2">Roadmap diikuti: Frontend Web Development dan UI/UX Design.
-          Rata-rata belajar 45 menit per hari minggu ini.</p>
+        <h3>Learning Overview</h3>
+        <div class="status-row mt-1"><span>Overall Progress</span><b class="featured-pct">80%</b></div>
+        <div class="progress"><span style="width:80%"></span></div>
+        <p class="text-muted mt-1">12 of 15 Modules Completed</p>
       </article>
       <article class="card">
-        <h2 style="font-size:1.35rem" id="achievements-title">Achievement</h2>
-        <div class="stack mt-2" style="gap:18px" id="achievements"></div>
+        <h3>Recent Activity</h3>
+        <ul class="activity-list">
+          <li>✔ Completed HTML Basics</li>
+          <li>✔ Finished CSS Flexbox</li>
+          <li>▶ Started JavaScript</li>
+        </ul>
       </article>
       <article class="card">
-        <h2 style="font-size:1.35rem">Badges</h2>
+        <h3 id="achievements-title">Achievements</h3>
+        <div class="chips mt-1">
+          <span class="chip selected">📚 First Course</span>
+          <span class="chip">🏅 Explorer</span>
+          <span class="chip">🔥 7 Days</span>
+        </div>
+        <div class="stack mt-2" style="gap:14px" id="achievements"></div>
         <div class="badge-grid mt-2" id="badges"></div>
       </article>
-    </div>
-    <aside class="stack">
       <form class="card" id="edit-profile-form">
-        <h2 style="font-size:1.3rem">Edit Profile</h2>
-        <div class="field mt-2"><label for="profile-name">Nama</label>
+        <h3>Personal Information</h3>
+        <div class="field mt-2"><label for="profile-name">Full Name</label>
           <input class="input" id="profile-name" type="text" autocomplete="name"></div>
         <div class="field"><label for="profile-email">Email</label>
           <input class="input" id="profile-email" type="email" autocomplete="email"></div>
-        <div class="field"><label for="profile-goal">Tujuan Belajar</label>
+        <div class="field"><label for="profile-goal">Learning Goal</label>
           <input class="input" id="profile-goal" type="text"></div>
         <div class="field"><label for="profile-bio">Bio</label>
           <textarea class="input" id="profile-bio" rows="3"></textarea></div>
-        <button class="btn btn-primary btn-block" type="submit">Simpan Perubahan</button>
-        <button class="btn btn-ghost btn-block mt-1" type="button"
-          data-toast="Ubah kata sandi adalah dummy pada prototype ini.">Ubah Kata Sandi</button>
+        <button class="btn btn-primary" type="submit">Edit</button>
       </form>
       <article class="card" id="settings">
-        <h2 style="font-size:1.3rem">Settings</h2>
+        <h3>Settings</h3>
         <div class="toggle-row"><div><b>Notifikasi belajar</b>
           <p>Pengingat modul dan streak harian.</p></div>
           <label class="switch"><input type="checkbox" data-setting="notif" aria-label="Notifikasi belajar"><i></i></label></div>
@@ -108,45 +90,40 @@
         <div class="toggle-row"><div><b>Profil publik</b>
           <p>Tampilkan achievement ke komunitas.</p></div>
           <label class="switch"><input type="checkbox" data-setting="publicProfile" aria-label="Profil publik"><i></i></label></div>
-        <button class="btn btn-outline btn-block mt-2" type="button" id="reset-progress">Reset Data Lokal</button>
-        <a class="btn btn-ghost btn-block mt-1" href="index.html">Logout</a>
+        <button class="btn btn-outline mt-2" type="button" id="reset-progress">Reset Data Lokal</button>
       </article>
-    </aside>
-  </div>
-</div></section>
-</main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="logo" href="index.html"><span class="logo-mark" data-icon="logo"></span>SkillTree</a>
-        <p>Platform pembelajaran berbasis skill tree: temukan roadmap, belajar bertahap,
-           pantau progress, dan tumbuh bersama komunitas.</p>
-      </div>
-      <nav aria-label="Explore"><h4>Explore</h4><ul>
-        <li><a href="explore.html">Explore Skill</a></li>
-        <li><a href="roadmap.html">Roadmap</a></li>
-        <li><a href="detail-skill.html">Detail Skill</a></li>
-        <li><a href="dashboard.html">Dashboard</a></li></ul></nav>
-      <nav aria-label="Resources"><h4>Resources</h4><ul>
-        <li><a href="learning-module.html">Learning Module</a></li>
-        <li><a href="explore.html#projects">Projects</a></li>
-        <li><a href="explore.html#challenges">Challenges</a></li>
-        <li><a href="index.html#faq">FAQ</a></li></ul></nav>
-      <nav aria-label="Community"><h4>Community</h4><ul>
-        <li><a href="community.html">Community Feed</a></li>
-        <li><a href="community.html#events">Upcoming Events</a></li>
-        <li><a href="community.html#contributors">Top Contributors</a></li>
-        <li><a href="account.html">Account</a></li></ul></nav>
-      <nav aria-label="Company"><h4>Company</h4><ul>
-        <li><a href="about.html">About SkillTree</a></li>
-        <li><a href="about.html#mission">Our Mission</a></li>
-        <li><a href="about.html#values">Our Values</a></li>
-        <li><a href="register.html">Mulai Belajar</a></li></ul></nav>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> SkillTree. Dibuat untuk tugas UI/UX.</span>
-      <span>Belajar terstruktur, satu node dalam satu waktu.</span>
+  </div>
+</main>
+<footer class="site-footer landing-footer">
+  <div class="footer-inner footer-main">
+    <div class="footer-brand-block">
+      <p class="footer-brand">SKILLTREE</p>
+      <p class="footer-desc">Empowering learners through structured roadmaps, hands-on projects, and collaborative learning.</p>
+      <a class="footer-start" href="register.html">Start Learning →</a>
+    </div>
+    <div class="footer-links">
+      <nav aria-label="Explore"><h4>Explore</h4>
+        <a href="roadmap.html">Roadmaps</a><a href="explore.html">Projects</a>
+        <a href="explore.html">Challenges</a><a href="explore.html">Explore</a></nav>
+      <nav aria-label="Resources"><h4>Resources</h4>
+        <a href="about.html">Documentation</a><a href="community.html">Blog</a>
+        <a href="about.html">FAQ</a><a href="about.html">Support</a></nav>
+      <nav aria-label="Community"><h4>Community</h4>
+        <a href="community.html">Discussion</a><a href="community.html">Events</a>
+        <a href="community.html">Discord</a><a href="community.html">Leaderboard</a></nav>
+      <nav aria-label="Company"><h4>Company</h4>
+        <a href="about.html">About</a><a href="about.html">Contact</a>
+        <a href="about.html">Privacy</a><a href="about.html">Terms</a></nav>
+    </div>
+  </div>
+  <div class="footer-inner footer-bottom">
+    <p>© 2026 SkillTree · All rights reserved. · Designed &amp; Developed by Delfianz</p>
+    <div class="footer-social-icons">
+      <a href="community.html" aria-label="GitHub"><img src="../assets/figma/social-1.svg" alt=""></a>
+      <a href="community.html" aria-label="Instagram"><img src="../assets/figma/social-4.svg" alt=""></a>
+      <a href="community.html" aria-label="Discord"><img src="../assets/figma/social-3.svg" alt=""></a>
+      <a href="community.html" aria-label="LinkedIn"><img src="../assets/figma/social-2.svg" alt=""></a>
     </div>
   </div>
 </footer>

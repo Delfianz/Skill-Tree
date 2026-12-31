@@ -45,7 +45,14 @@
     calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     send: '<path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3z"/>',
     edit: '<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4.2 1.2L5 16 16.5 4.5z"/>',
-    shield: '<path d="M12 3l7.5 3v6c0 4.6-3.2 7.7-7.5 9-4.3-1.3-7.5-4.4-7.5-9V6L12 3z"/><polyline points="9 12 11.2 14.2 15.2 10"/>'
+    shield: '<path d="M12 3l7.5 3v6c0 4.6-3.2 7.7-7.5 9-4.3-1.3-7.5-4.4-7.5-9V6L12 3z"/><polyline points="9 12 11.2 14.2 15.2 10"/>',
+    leaf: '<path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 13c0-3.4-2.4-6-6.5-6C5.5 11 8 13.6 12 13z"/>',
+    tomato: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 6c0-1.8.8-3 2.5-3.5M8.5 5.5c1.2.8 2.3 1.2 3.5 1.2s2.3-.4 3.5-1.2"/>',
+    brain: '<path d="M9.5 4A3.5 3.5 0 0 0 6 7.5c-1.7.6-2.8 2.2-2.5 4A4.5 4.5 0 0 0 7 19.5c.8.5 2 .5 2.5-.5V5.5c0-.8.2-1.5 0-1.5z"/><path d="M14.5 4A3.5 3.5 0 0 1 18 7.5c1.7.6 2.8 2.2 2.5 4A4.5 4.5 0 0 1 17 19.5c-.8.5-2 .5-2.5-.5V5.5c0-.8-.2-1.5 0-1.5z"/>',
+    github: '<path d="M9 19c-4 1.2-4-2-5.5-2.5M15 21v-3.2c0-.9-.3-1.5-.6-1.8 2.2-.2 4.6-1.1 4.6-4.8a3.7 3.7 0 0 0-1-2.6 3.4 3.4 0 0 0-.1-2.5s-.8-.3-2.7 1a9.4 9.4 0 0 0-4.9 0c-1.9-1.3-2.7-1-2.7-1a3.4 3.4 0 0 0-.1 2.5A3.7 3.7 0 0 0 5 11.2c0 3.7 2.3 4.6 4.5 4.8-.3.3-.5.8-.5 1.6V21"/>',
+    twitter: '<path d="M4 4l16 16M20 4L4 20"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+    linkedin: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5M8 8v.1M12 16v-3a2.5 2.5 0 0 1 5 0v3"/>'
   };
   function icon(name) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
@@ -264,12 +271,13 @@
     var chalBox = $("#explore-challenges");
     if (chalBox) chalBox.innerHTML = DATA.challenges.map(function (c) {
       return '<article class="card hoverable"><div class="card-icon ' + c.tone + '">' + icon(c.icon) + "</div>" +
-        "<h3>" + esc(c.title) + '</h3><p class="text-muted mt-1">Hadiah: <b style="color:var(--ink)">' + esc(c.reward) +
+        "<h3>" + esc(c.title) + '</h3><p class="text-muted mt-1">' + esc(c.desc || "") + '<br><b style="color:var(--ink)">' + esc(c.reward) +
         "</b><br>" + esc(c.participants) + "</p>" +
         '<button type="button" class="btn btn-outline btn-sm mt-2" data-challenge="' + esc(c.title) + '">Ikut Challenge</button></article>';
     }).join("");
     document.addEventListener("click", function (e) {
-      var p = e.target.closest("[data-project]"), c = e.target.closest("[data-challenge]");
+      var p = e.target.closest("[data-project]"), c = e.target.closest("[data-challenge]"), cn = e.target.closest("[data-connect]");
+      if (cn) toast("Terhubung dengan komunitas " + cn.dataset.connect + ".");
       if (p) toast("Project “" + p.dataset.project + "” ditambahkan ke daftar belajarmu.");
       if (c) toast("Kamu terdaftar di challenge “" + c.dataset.challenge + "”. Semangat!");
     });
@@ -283,9 +291,12 @@
       return '<button type="button" class="chip' + (c === activeRoadCat ? " selected" : "") +
         '" data-rcat="' + esc(c) + '">' + esc(c) + "</button>";
     }).join("");
+    var roadKeyword = "";
     function renderPaths() {
       var list = DATA.roadmaps.filter(function (r) {
-        return activeRoadCat === "All" || r.category === activeRoadCat;
+        var hay = (r.title + " " + r.category + " " + r.skills.join(" ")).toLowerCase();
+        return (activeRoadCat === "All" || r.category === activeRoadCat) &&
+          hay.indexOf(roadKeyword) !== -1;
       });
       pathGrid.innerHTML = list.map(roadmapCard).join("");
     }
@@ -294,6 +305,10 @@
       activeRoadCat = btn.dataset.rcat;
       $$(".chip", catBox).forEach(function (c) { c.classList.toggle("selected", c === btn); });
       renderPaths();
+    });
+    var roadSearch = $("#roadmap-search");
+    if (roadSearch) roadSearch.addEventListener("input", function () {
+      roadKeyword = roadSearch.value.trim().toLowerCase(); renderPaths();
     });
     renderPaths();
   }
@@ -583,4 +598,64 @@
     toast("Data lokal direset. Halaman akan dimuat ulang.");
     setTimeout(function () { location.reload(); }, 700);
   });
+  /* Filter chip Popular Skill Paths di landing */
+  $$(".path-filter").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("active")) return;
+      $$(".path-filter").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      var f = btn.dataset.filter, cards = $$(".path-card");
+      cards.forEach(function (card) { card.classList.add("card-leaving"); });
+      setTimeout(function () {
+        var shown = 0;
+        cards.forEach(function (card) {
+          card.classList.remove("card-leaving", "card-entering");
+          card.hidden = f !== "All" && card.dataset.category !== f;
+          if (!card.hidden) {
+            card.style.animationDelay = (shown++ * 70) + "ms";
+            void card.offsetWidth;
+            card.classList.add("card-entering");
+          }
+        });
+        var t = $(".paths-track");
+        if (t) t.scrollTo({ left: 0, behavior: "smooth" });
+      }, 180);
+    });
+  });
+  /* Geser (drag) baris Popular Skill Paths sampai kartu terakhir */
+  var track = $(".paths-track");
+  if (track) {
+    var dragging = false, startX = 0, startScroll = 0, moved = false;
+    track.addEventListener("pointerdown", function (e) {
+      dragging = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+      track.classList.add("dragging");
+    });
+    track.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startScroll - dx;
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      track.addEventListener(ev, function () {
+        dragging = false; track.classList.remove("dragging");
+      });
+    });
+    track.addEventListener("click", function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    track.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        var max = track.scrollWidth - track.clientWidth;
+        var next = track.scrollLeft + e.deltaY;
+        if ((e.deltaY > 0 && track.scrollLeft < max) || (e.deltaY < 0 && track.scrollLeft > 0)) {
+          e.preventDefault();
+          track.scrollLeft = Math.max(0, Math.min(max, next));
+        }
+      }
+    }, { passive: false });
+  }
 })();

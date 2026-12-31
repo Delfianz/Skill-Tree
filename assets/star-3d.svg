@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bintang 3D">
+  <defs>
+    <linearGradient id="gold" x1="14" y1="4" x2="50" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE066"/><stop offset=".45" stop-color="#FFB703"/><stop offset="1" stop-color="#FB8500"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="32" y1="6" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF3B0"/><stop offset="1" stop-color="#FFC300"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3l8.7 18.1 19.9 2.7-14.5 13.9 3.6 19.7L32 48l-17.7 9.4 3.6-19.7L3.4 23.8l19.9-2.7z"
+        fill="url(#gold)" stroke="#E07B00" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 3v45L14.3 57.4l3.6-19.7L3.4 23.8l19.9-2.7z" fill="#FFD60A" opacity=".55"/>
+  <path d="M32 3l8.7 18.1 19.9 2.7L32 31z" fill="url(#facet)" opacity=".8"/>
+  <path d="M32 31l14.1 6.8 3.6 19.7L32 48z" fill="#F48C06" opacity=".55"/>
+  <path d="M32 31L17.9 37.8l-3.6 19.6L32 48z" fill="#FFBA08" opacity=".65"/>
+  <ellipse cx="25" cy="18" rx="7" ry="4.5" fill="#FFFFFF" opacity=".55" transform="rotate(-24 25 18)"/>
+</svg>
