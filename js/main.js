@@ -271,12 +271,13 @@
     var chalBox = $("#explore-challenges");
     if (chalBox) chalBox.innerHTML = DATA.challenges.map(function (c) {
       return '<article class="card hoverable"><div class="card-icon ' + c.tone + '">' + icon(c.icon) + "</div>" +
-        "<h3>" + esc(c.title) + '</h3><p class="text-muted mt-1">Hadiah: <b style="color:var(--ink)">' + esc(c.reward) +
+        "<h3>" + esc(c.title) + '</h3><p class="text-muted mt-1">' + esc(c.desc || "") + '<br><b style="color:var(--ink)">' + esc(c.reward) +
         "</b><br>" + esc(c.participants) + "</p>" +
         '<button type="button" class="btn btn-outline btn-sm mt-2" data-challenge="' + esc(c.title) + '">Ikut Challenge</button></article>';
     }).join("");
     document.addEventListener("click", function (e) {
-      var p = e.target.closest("[data-project]"), c = e.target.closest("[data-challenge]");
+      var p = e.target.closest("[data-project]"), c = e.target.closest("[data-challenge]"), cn = e.target.closest("[data-connect]");
+      if (cn) toast("Terhubung dengan komunitas " + cn.dataset.connect + ".");
       if (p) toast("Project “" + p.dataset.project + "” ditambahkan ke daftar belajarmu.");
       if (c) toast("Kamu terdaftar di challenge “" + c.dataset.challenge + "”. Semangat!");
     });
@@ -290,9 +291,12 @@
       return '<button type="button" class="chip' + (c === activeRoadCat ? " selected" : "") +
         '" data-rcat="' + esc(c) + '">' + esc(c) + "</button>";
     }).join("");
+    var roadKeyword = "";
     function renderPaths() {
       var list = DATA.roadmaps.filter(function (r) {
-        return activeRoadCat === "All" || r.category === activeRoadCat;
+        var hay = (r.title + " " + r.category + " " + r.skills.join(" ")).toLowerCase();
+        return (activeRoadCat === "All" || r.category === activeRoadCat) &&
+          hay.indexOf(roadKeyword) !== -1;
       });
       pathGrid.innerHTML = list.map(roadmapCard).join("");
     }
@@ -301,6 +305,10 @@
       activeRoadCat = btn.dataset.rcat;
       $$(".chip", catBox).forEach(function (c) { c.classList.toggle("selected", c === btn); });
       renderPaths();
+    });
+    var roadSearch = $("#roadmap-search");
+    if (roadSearch) roadSearch.addEventListener("input", function () {
+      roadKeyword = roadSearch.value.trim().toLowerCase(); renderPaths();
     });
     renderPaths();
   }

@@ -1117,3 +1117,22 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .featured-pct{font-weight:800;color:#1D4ED8;margin:6px 0 12px}
 @media(max-width:900px){.explore-hero,.explore-split{grid-template-columns:1fr}
   .tech-cloud{justify-content:flex-start}.featured-path{margin-top:0}}
+
+/* Roadmap pastel cards + CTA */
+.pastel-card{border-radius:20px;padding:20px;border:1px solid rgba(15,23,42,.05);
+  transition:transform .35s ease,box-shadow .35s ease}
+.pastel-card:hover{transform:translateY(-6px);box-shadow:0 22px 42px rgba(15,23,42,.14)}
+.pastel-card h3{font-family:var(--font-body);font-weight:800;color:#0F172A}
+.pastel-card p{color:#475569;font-size:.8125rem;line-height:1.7;margin:10px 0 14px}
+.tone-sky{background:#E0F2FE}.tone-pinkbg{background:#FCE7F3}.tone-yellow{background:#FEF9C3}
+.pastel-btn{display:inline-block;background:#2563EB;color:#fff;font-weight:700;font-size:.8125rem;
+  padding:8px 16px;border-radius:999px;transition:transform .25s ease,background .25s ease}
+.pastel-btn:hover{background:#7C3AED;transform:translateY(-2px);color:#fff;text-decoration:none}
+.cta-band{margin-top:28px;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;
+  border-radius:20px;padding:24px;box-shadow:0 20px 40px rgba(37,99,235,.32)}
+.cta-band p{line-height:1.6;margin-bottom:14px}
+.cta-white{display:inline-block;background:#fff;color:#1D4ED8;font-weight:800;
+  padding:10px 22px;border-radius:999px;transition:transform .25s ease}
+.cta-white:hover{transform:translateY(-2px);text-decoration:none}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr}}
