@@ -474,7 +474,11 @@ body.landing{background:#fff}
 
 /* Popular skill paths: satu baris horizontal terpotong tepi kanan */
 .paths-section{overflow:hidden}
-.paths-track{display:flex;gap:28px;overflow-x:auto;padding:6px max(80px,calc((100vw - 1260px)/2)) 26px;
+.paths-track{display:flex;gap:28px;overflow-x:auto;padding:6px max(80px,calc((100% - 1260px)/2)) 26px;
+  /* scroll-padding menyamakan titik snap kartu pertama dengan tepi kiri
+     judul "POPULAR SKILL PATHS" (margin .landing-container), supaya
+     scroll-snap tidak menggeser kartu menempel ke tepi kiri layar. */
+  scroll-padding-left:max(80px,calc((100% - 1260px)/2));
   scroll-snap-type:x proximity;scrollbar-width:thin}
 .path-card{flex:0 0 260px;height:360px;scroll-snap-align:start;border-radius:16px;color:#fff;text-align:center;
   background:linear-gradient(165deg,#1D4ED8,#2563EB);padding:40px 24px 32px;
@@ -547,7 +551,7 @@ body.landing{background:#fff}
   .landing-container{width:min(1260px,calc(100% - 64px))}
   .landing .hero-grid{grid-template-columns:1fr;gap:72px}
   .hero-visual{max-width:560px}
-  .paths-track{padding-inline:32px}
+  .paths-track{padding-inline:32px;scroll-padding-left:32px}
   .study-grid{grid-template-columns:1fr 1fr}
   .landing .footer-grid{grid-template-columns:1fr 1fr}
 }
@@ -563,7 +567,7 @@ body.landing{background:#fff}
 @media(max-width:560px){
   .landing-container{width:calc(100% - 40px)}
   .landing .hero-stats{gap:28px}
-  .paths-track{padding-inline:20px}
+  .paths-track{padding-inline:20px;scroll-padding-left:20px}
   .path-card{flex-basis:232px}
   .landing .footer-grid{grid-template-columns:1fr}
   .dash-card{padding:22px}
