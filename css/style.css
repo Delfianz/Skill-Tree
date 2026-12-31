@@ -1157,3 +1157,17 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .inner-page .input{border:1px solid #CBD5E1;border-radius:14px;padding:11px 14px;font:inherit;width:100%}
 .inner-page .input:focus{border-color:#2563EB}
 .field{margin-bottom:14px}.field label{display:block;font-weight:700;color:#1E293B;margin-bottom:6px}
+
+/* Account */
+.account-layout{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+.account-side{position:sticky;top:150px;background:linear-gradient(160deg,#fff 55%,#EFF6FF)}
+.side-nav{display:flex;flex-direction:column;gap:6px}
+.side-link{padding:11px 14px;border-radius:14px;font-weight:600;color:#334155;
+  transition:background .2s ease,color .2s ease,transform .2s ease}
+.side-link:hover{background:#EFF6FF;color:#1D4ED8;text-decoration:none;transform:translateX(3px)}
+.side-link.active{background:linear-gradient(135deg,#2563EB,#7C3AED);color:#fff}
+.activity-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;color:#334155;font-weight:500}
+.toggle-row{display:flex;justify-content:space-between;gap:16px;align-items:center;
+  padding:14px 0;border-bottom:1px solid #EEF2F7}
+.toggle-row p{color:#64748B;font-size:.875rem}
+@media(max-width:900px){.account-layout{grid-template-columns:1fr}.account-side{position:static}}
