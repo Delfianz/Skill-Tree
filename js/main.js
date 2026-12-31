@@ -1,0 +1,586 @@
+/* ============================================================
+   SkillTree — Logika interaksi (JavaScript murni)
+   - State (progress, XP, like, postingan, profil) disimpan di
+     localStorage agar terasa seperti aplikasi sungguhan.
+   - Data konten ada di js/data.js (window.SKILLTREE_DATA).
+   ============================================================ */
+(function () {
+  "use strict";
+  var DATA = window.SKILLTREE_DATA || {};
+
+  /* ---------- Ikon SVG inline (tanpa emoji, tanpa gambar eksternal) ---------- */
+  var ICONS = {
+    logo: '<circle cx="12" cy="5" r="2.6"/><circle cx="5.5" cy="19" r="2.6"/><circle cx="18.5" cy="19" r="2.6"/><path d="M12 7.6v4M12 11.6L6.6 16.6M12 11.6l5.4 5"/>',
+    code: '<polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/>',
+    palette: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 3-3.2 5.5-3.2H19a2.5 2.5 0 0 0 2-4"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+    database: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    cloud: '<path d="M7 18h10a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.2 11 3.8 3.8 0 0 0 7 18z"/>',
+    bolt: '<polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>',
+    fire: '<path d="M12 3c1 3-2.5 4.5-2.5 7a2.5 2.5 0 0 0 5 0c0-1-.5-1.8-1-2.5 2.3 1.2 3.5 3.3 3.5 5.5a5.5 5.5 0 0 1-11 0C6.5 8.5 10.5 6.5 12 3z"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6M18.5 14.8c1.6.8 2.5 2.4 2.5 5.2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/>',
+    book: '<path d="M5 3.5h13A1.5 1.5 0 0 1 19.5 5v14A1.5 1.5 0 0 1 18 20.5H5z"/><path d="M5 17.5A1.5 1.5 0 0 1 6.5 16H19.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+    check: '<polyline points="4.5 12.5 9.5 17.5 19.5 6.5"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+    play: '<polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>',
+    bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15L6 16z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+    heart: '<path d="M12 20.5S4 15.3 4 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.6c0 5.7-8 10.9-8 10.9z"/>',
+    bookmark: '<path d="M6.5 3.5h11V21L12 16.8 6.5 21z"/>',
+    message: '<path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>',
+    chevron: '<polyline points="5 9 12 16 19 9"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    arrow: '<path d="M4 12h15M14 6l6 6-6 6"/>',
+    star: '<polygon points="12 3 14.7 8.6 21 9.4 16.4 13.8 17.6 20 12 17 6.4 20 7.6 13.8 3 9.4 9.3 8.6 12 3"/>',
+    layers: '<polygon points="12 3 22 8.5 12 14 2 8.5 12 3"/><polyline points="3.5 13 12 17.5 20.5 13"/><polyline points="3.5 17.5 12 22 20.5 17.5"/>',
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+    sparkle: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5z"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    send: '<path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3z"/>',
+    edit: '<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4.2 1.2L5 16 16.5 4.5z"/>',
+    shield: '<path d="M12 3l7.5 3v6c0 4.6-3.2 7.7-7.5 9-4.3-1.3-7.5-4.4-7.5-9V6L12 3z"/><polyline points="9 12 11.2 14.2 15.2 10"/>'
+  };
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.sparkle) + "</svg>";
+  }
+  /* Isi semua placeholder <span data-icon="..."> di HTML statis. */
+  document.querySelectorAll("[data-icon]").forEach(function (el) { el.innerHTML = icon(el.dataset.icon); });
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ---------- State persisten (localStorage) ---------- */
+  var KEY = "skilltree-state-v1";
+  var seed = {
+    xp: 1248, streak: 15, level: 12,
+    completedModules: ["react-1", "react-2"],
+    liked: [], saved: [], userPosts: [], extraComments: {},
+    profile: { name: "Erlangga", email: "erlangga@student.example.ac.id",
+               goal: "Menjadi Frontend Developer", bio: "Mahasiswa yang sedang mendalami UI/UX dan pengembangan web." },
+    settings: { notif: true, emailDigest: false, publicProfile: true }
+  };
+  var state;
+  try { state = Object.assign({}, seed, JSON.parse(localStorage.getItem(KEY) || "{}")); }
+  catch (e) { state = JSON.parse(JSON.stringify(seed)); }
+  state.profile = Object.assign({}, seed.profile, state.profile || {});
+  state.settings = Object.assign({}, seed.settings, state.settings || {});
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------- Toast (umpan balik aksi) ---------- */
+  function toast(msg) {
+    var wrap = $(".toast-wrap");
+    if (!wrap) { wrap = document.createElement("div"); wrap.className = "toast-wrap"; document.body.appendChild(wrap); }
+    var t = document.createElement("div");
+    t.className = "toast"; t.setAttribute("role", "status");
+    t.innerHTML = icon("check") + "<span>" + esc(msg) + "</span>";
+    wrap.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3600);
+  }
+  window.SkillTree = { toast: toast, state: state };
+
+  /* Tombol dummy: beri feedback, jangan diam saja. */
+  $$("[data-toast]").forEach(function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); toast(el.dataset.toast); });
+  });
+
+  /* ---------- Navbar: menu mobile, tautan aktif, avatar ---------- */
+  var burger = $(".hamburger"), navLinks = $(".nav-links");
+  if (burger && navLinks) {
+    burger.innerHTML = icon("menu");
+    burger.addEventListener("click", function () {
+      var open = navLinks.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      burger.innerHTML = icon(open ? "x" : "menu");
+    });
+  }
+  var page = (location.pathname.split("/").pop() || "index.html");
+  $$(".nav-links a").forEach(function (a) {
+    if (a.getAttribute("href") === page) a.classList.add("active");
+  });
+  $$("[data-avatar]").forEach(function (el) {
+    el.textContent = (state.profile.name || "E").trim().charAt(0).toUpperCase();
+  });
+  $$("[data-user-name]").forEach(function (el) { el.textContent = state.profile.name; });
+  var yearEl = $("[data-year]"); if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- FAQ accordion ---------- */
+  $$(".faq-item").forEach(function (item) {
+    var q = $(".faq-q", item), a = $(".faq-a", item);
+    if (!q || !a) return;
+    q.addEventListener("click", function () {
+      var open = item.classList.toggle("open");
+      q.setAttribute("aria-expanded", open);
+      a.style.maxHeight = open ? a.scrollHeight + "px" : "0";
+    });
+  });
+
+  /* ---------- Helper render kartu roadmap ---------- */
+  function roadmapCard(r) {
+    var done = r.id === "frontend" ? frontendProgress() : r.progress;
+    return '<article class="card hoverable roadmap-card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start">' +
+        '<div class="card-icon ' + r.tone + '">' + icon(r.icon) + "</div>" +
+        '<span class="badge badge-' + r.level.toLowerCase() + '">' + esc(r.level) + "</span></div>" +
+      "<h3>" + esc(r.title) + "</h3><p>" + esc(r.desc) + "</p>" +
+      '<div class="meta-row"><span>' + icon("book") + r.lessons + ' lesson</span><span>' +
+        icon("clock") + esc(r.duration) + "</span><span>" + icon("users") + esc(r.learners) + " pembelajar</span></div>" +
+      (done > 0
+        ? '<div><div class="progress-label"><span>Progress kamu</span><b>' + done + '%</b></div>' +
+          '<div class="progress"><span style="width:' + done + '%"></span></div></div>'
+        : "") +
+      '<a class="btn ' + (done > 0 ? "btn-primary" : "btn-outline") + ' btn-sm" href="detail-skill.html">' +
+        (done > 0 ? "Lanjutkan Roadmap" : "Lihat Roadmap") + icon("arrow") + "</a></article>";
+  }
+  function reactProgress() {
+    var total = (DATA.modules || []).length || 1;
+    var done = (DATA.modules || []).filter(function (m) {
+      return state.completedModules.indexOf(m.id) !== -1;
+    }).length;
+    return Math.round(done / total * 100);
+  }
+  function frontendProgress() { return Math.min(96, 38 + Math.round(reactProgress() * 0.2)); }
+
+  /* Landing: Popular Skill Path + status belajar */
+  var popular = $("#popular-roadmaps");
+  if (popular) popular.innerHTML = DATA.roadmaps.slice(0, 3).map(roadmapCard).join("");
+  $$("[data-stat-xp]").forEach(function (el) { el.textContent = state.xp.toLocaleString("id-ID"); });
+  $$("[data-stat-streak]").forEach(function (el) { el.textContent = state.streak; });
+  $$("[data-stat-level]").forEach(function (el) { el.textContent = state.level; });
+  $$("[data-react-progress]").forEach(function (el) { el.style.width = reactProgress() + "%"; });
+  $$("[data-react-progress-text]").forEach(function (el) { el.textContent = reactProgress() + "%"; });
+
+  /* ---------- Form autentikasi (validasi sederhana, tanpa backend) ---------- */
+  function validateField(input, ok) {
+    input.classList.toggle("invalid", !ok);
+    var msg = input.parentElement.querySelector(".error-msg");
+    if (msg) msg.classList.toggle("show", !ok);
+    return ok;
+  }
+  var loginForm = $("#login-form");
+  if (loginForm) loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("#login-email"), pass = $("#login-password");
+    var ok = validateField(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+    ok = validateField(pass, pass.value.length >= 6) && ok;
+    if (!ok) return;
+    state.profile.email = email.value.trim(); save();
+    toast("Login berhasil. Selamat datang kembali, " + state.profile.name + "!");
+    setTimeout(function () { location.href = "dashboard.html"; }, 650);
+  });
+  var registerForm = $("#register-form");
+  if (registerForm) registerForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("#reg-name"), email = $("#reg-email"), pass = $("#reg-password"), pass2 = $("#reg-password2");
+    var ok = validateField(name, name.value.trim().length >= 3);
+    ok = validateField(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) && ok;
+    ok = validateField(pass, pass.value.length >= 6) && ok;
+    ok = validateField(pass2, pass2.value === pass.value && pass2.value.length >= 6) && ok;
+    if (!ok) return;
+    state.profile.name = name.value.trim(); state.profile.email = email.value.trim(); save();
+    toast("Akun berhasil dibuat. Selamat belajar di SkillTree!");
+    setTimeout(function () { location.href = "dashboard.html"; }, 650);
+  });
+
+  /* ---------- Dashboard ---------- */
+  var nextModule = (DATA.modules || []).filter(function (m) {
+    return state.completedModules.indexOf(m.id) === -1;
+  })[0];
+  var continueBox = $("#continue-learning");
+  if (continueBox) {
+    continueBox.innerHTML = nextModule
+      ? '<div class="list-item"><div class="card-icon tone-blue" style="margin:0">' + icon("play") + "</div>" +
+        '<div class="grow"><h3>' + esc(nextModule.title) + "</h3><p>React &middot; " + esc(nextModule.type) +
+        " &middot; " + esc(nextModule.duration) + " &middot; +" + nextModule.xp + ' XP</p>' +
+        '<div class="progress mt-1"><span style="width:' + reactProgress() + '%"></span></div></div>' +
+        '<a class="btn btn-primary btn-sm" href="learning-module.html?id=' + nextModule.id + '">Lanjutkan</a></div>'
+      : '<p class="text-muted">Semua modul React selesai. Kerja bagus! Lanjut ke skill berikutnya di roadmap.</p>' +
+        '<a class="btn btn-primary btn-sm mt-2" href="roadmap.html">Lihat Roadmap</a>';
+  }
+  var recBox = $("#recommended-roadmaps");
+  if (recBox) recBox.innerHTML = DATA.roadmaps.filter(function (r) { return r.progress === 0; })
+    .slice(0, 3).map(roadmapCard).join("");
+  var notifBox = $("#notifications-list");
+  if (notifBox) notifBox.innerHTML = DATA.notifications.map(function (n) {
+    return '<div class="list-item"><span class="notif-dot' + (n.read ? " read" : "") + '"></span>' +
+      '<div class="grow"><p style="color:var(--ink)">' + esc(n.text) + "</p><p>" + esc(n.time) + "</p></div></div>";
+  }).join("");
+  var tipsBox = $("#study-tips");
+  if (tipsBox) tipsBox.innerHTML = DATA.studyTips.map(function (t) {
+    return '<div class="list-item"><div class="card-icon tone-orange" style="margin:0">' + icon("sparkle") + "</div>" +
+      '<div class="grow"><h3 style="font-size:1rem">' + esc(t.title) + "</h3><p>" + esc(t.desc) + "</p></div></div>";
+  }).join("");
+
+  /* ---------- Explore: search + filter kategori ---------- */
+  var exploreGrid = $("#explore-grid");
+  if (exploreGrid) {
+    var activeCat = "All", keyword = "";
+    var chipsBox = $("#explore-chips");
+    chipsBox.innerHTML = DATA.categories.map(function (c) {
+      return '<button type="button" class="chip' + (c === activeCat ? " selected" : "") +
+        '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+    }).join("");
+    function renderExplore() {
+      var list = DATA.roadmaps.filter(function (r) {
+        var inCat = activeCat === "All" || r.category === activeCat;
+        var hay = (r.title + " " + r.desc + " " + r.category + " " + r.skills.join(" ")).toLowerCase();
+        return inCat && hay.indexOf(keyword) !== -1;
+      });
+      exploreGrid.innerHTML = list.length ? list.map(roadmapCard).join("")
+        : '<div class="empty-state" style="grid-column:1/-1"><h3>Tidak ada hasil</h3>' +
+          "<p>Coba kata kunci atau kategori lain, misalnya “React” atau “Design”.</p></div>";
+    }
+    chipsBox.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-cat]"); if (!btn) return;
+      activeCat = btn.dataset.cat;
+      $$(".chip", chipsBox).forEach(function (c) { c.classList.toggle("selected", c === btn); });
+      renderExplore();
+    });
+    var searchInput = $("#explore-search");
+    searchInput.addEventListener("input", function () {
+      keyword = searchInput.value.trim().toLowerCase(); renderExplore();
+    });
+    renderExplore();
+    var projBox = $("#explore-projects");
+    if (projBox) projBox.innerHTML = DATA.projects.map(function (p) {
+      return '<article class="card hoverable"><div style="display:flex;justify-content:space-between;align-items:flex-start">' +
+        '<div class="card-icon ' + p.tone + '">' + icon(p.icon) + '</div><span class="badge badge-' +
+        p.level.toLowerCase() + '">' + p.level + "</span></div><h3>" + esc(p.title) + "</h3>" +
+        '<p class="text-muted mt-1">' + esc(p.category) + " &middot; " + esc(p.duration) + "</p>" +
+        '<button type="button" class="btn btn-outline btn-sm mt-2" data-project="' + esc(p.title) + '">Mulai Project</button></article>';
+    }).join("");
+    var chalBox = $("#explore-challenges");
+    if (chalBox) chalBox.innerHTML = DATA.challenges.map(function (c) {
+      return '<article class="card hoverable"><div class="card-icon ' + c.tone + '">' + icon(c.icon) + "</div>" +
+        "<h3>" + esc(c.title) + '</h3><p class="text-muted mt-1">Hadiah: <b style="color:var(--ink)">' + esc(c.reward) +
+        "</b><br>" + esc(c.participants) + "</p>" +
+        '<button type="button" class="btn btn-outline btn-sm mt-2" data-challenge="' + esc(c.title) + '">Ikut Challenge</button></article>';
+    }).join("");
+    document.addEventListener("click", function (e) {
+      var p = e.target.closest("[data-project]"), c = e.target.closest("[data-challenge]");
+      if (p) toast("Project “" + p.dataset.project + "” ditambahkan ke daftar belajarmu.");
+      if (c) toast("Kamu terdaftar di challenge “" + c.dataset.challenge + "”. Semangat!");
+    });
+  }
+
+  /* ---------- Roadmap: kategori, skill path, pohon node ---------- */
+  var pathGrid = $("#roadmap-paths");
+  if (pathGrid) {
+    var catBox = $("#roadmap-chips"), activeRoadCat = "All";
+    catBox.innerHTML = DATA.categories.map(function (c) {
+      return '<button type="button" class="chip' + (c === activeRoadCat ? " selected" : "") +
+        '" data-rcat="' + esc(c) + '">' + esc(c) + "</button>";
+    }).join("");
+    function renderPaths() {
+      var list = DATA.roadmaps.filter(function (r) {
+        return activeRoadCat === "All" || r.category === activeRoadCat;
+      });
+      pathGrid.innerHTML = list.map(roadmapCard).join("");
+    }
+    catBox.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-rcat]"); if (!btn) return;
+      activeRoadCat = btn.dataset.rcat;
+      $$(".chip", catBox).forEach(function (c) { c.classList.toggle("selected", c === btn); });
+      renderPaths();
+    });
+    renderPaths();
+  }
+  function nodeHTML(n, clickable) {
+    var inner = '<span class="node-circle">' +
+      (n.status === "completed" ? icon("check") : n.status === "locked" ? icon("lock") : icon("play")) + "</span>" +
+      "<b>" + esc(n.name) + "</b><small>" +
+      (n.status === "completed" ? "Selesai" : n.status === "current" ? "Sedang dipelajari" : "Terkunci") +
+      " &middot; " + n.xp + " XP</small>";
+    return clickable
+      ? '<button type="button" class="node ' + n.status + '" data-node="' + n.id + '" aria-label="Skill ' + esc(n.name) + '">' + inner + "</button>"
+      : '<div class="node ' + n.status + '">' + inner + "</div>";
+  }
+  function treeHTML(clickable) {
+    var levels = {};
+    DATA.skillNodes.forEach(function (n) { (levels[n.level] = levels[n.level] || []).push(n); });
+    return Object.keys(levels).sort().map(function (lv, i) {
+      return (i > 0 ? '<div class="tree-connector" aria-hidden="true"></div>' : "") +
+        '<div class="tree-row">' + levels[lv].map(function (n) { return nodeHTML(n, clickable); }).join("") + "</div>";
+    }).join("");
+  }
+  var roadmapTree = $("#roadmap-tree");
+  if (roadmapTree) roadmapTree.innerHTML = treeHTML(false);
+
+  /* ---------- Detail Skill: klik node -> panel detail ---------- */
+  var detailTree = $("#detail-tree");
+  if (detailTree) {
+    detailTree.innerHTML = treeHTML(true);
+    var panel = $("#skill-panel");
+    function nodeById(id) { return DATA.skillNodes.filter(function (n) { return n.id === id; })[0]; }
+    function showNode(n) {
+      $$(".node", detailTree).forEach(function (el) {
+        el.classList.toggle("selected", el.dataset.node === n.id);
+      });
+      var pre = n.prerequisites.length
+        ? n.prerequisites.map(function (id) { return nodeById(id).name; }).join(", ") : "Tidak ada";
+      var statusBadge = n.status === "completed" ? '<span class="badge badge-done">Selesai</span>'
+        : n.status === "current" ? '<span class="badge badge-current">Sedang dipelajari</span>'
+        : '<span class="badge badge-locked">Terkunci</span>';
+      panel.innerHTML = "<h3 style='font-size:1.4rem'>" + esc(n.name) + "</h3>" +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">' + statusBadge +
+        '<span class="badge badge-' + n.difficulty.toLowerCase() + '">' + esc(n.difficulty) + "</span></div>" +
+        '<p class="text-muted">' + esc(n.desc) + "</p>" +
+        '<div class="meta-row mt-2"><span>' + icon("clock") + "Estimasi " + esc(n.duration) + "</span><span>" +
+        icon("bolt") + n.xp + " XP</span></div>" +
+        '<p class="mt-2"><b>Prerequisite:</b> <span class="text-muted">' + esc(pre) + "</span></p>" +
+        (n.id === "react"
+          ? '<div class="mt-2"><div class="progress-label"><span>Progress skill</span><b>' + reactProgress() +
+            '%</b></div><div class="progress"><span style="width:' + reactProgress() + '%"></span></div></div>' : "") +
+        (n.status === "locked"
+          ? '<button type="button" class="btn btn-outline btn-block mt-3" id="locked-btn">' + icon("lock") +
+            "Selesaikan prerequisite dulu</button>"
+          : '<a class="btn btn-primary btn-block mt-3" href="learning-module.html">' +
+            (n.status === "completed" ? "Ulangi Materi" : "Start / Continue Learning") + icon("arrow") + "</a>");
+      var lockedBtn = $("#locked-btn", panel);
+      if (lockedBtn) lockedBtn.addEventListener("click", function () {
+        toast("Skill " + n.name + " terbuka setelah prerequisite selesai: " + pre + ".");
+      });
+    }
+    detailTree.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-node]"); if (btn) showNode(nodeById(btn.dataset.node));
+    });
+    showNode(nodeById("react"));
+    var moduleBox = $("#detail-modules");
+    if (moduleBox) moduleBox.innerHTML = DATA.modules.map(function (m, i) {
+      var done = state.completedModules.indexOf(m.id) !== -1;
+      return '<div class="module-item' + (done ? " done" : "") + '"><div class="module-num">' +
+        (done ? icon("check") : (i + 1)) + '</div><div class="grow"><h3>' + esc(m.title) + "</h3><p>" +
+        esc(m.desc) + '</p><div class="meta-row mt-1"><span>' + icon("clock") + esc(m.duration) +
+        "</span><span>" + icon("bolt") + "+" + m.xp + " XP</span><span>" + esc(m.type) + "</span></div></div>" +
+        '<a class="btn ' + (done ? "btn-outline" : "btn-primary") + ' btn-sm" href="learning-module.html?id=' +
+        m.id + '">' + (done ? "Ulangi" : "Buka") + "</a></div>";
+    }).join("");
+  }
+
+  /* ---------- Learning Module ---------- */
+  var lessonBox = $("#lesson-content");
+  if (lessonBox) {
+    var params = new URLSearchParams(location.search);
+    var mod = DATA.modules.filter(function (m) { return m.id === params.get("id"); })[0] || nextModule || DATA.modules[0];
+    var done = state.completedModules.indexOf(mod.id) !== -1;
+    document.title = mod.title + " — SkillTree";
+    $("#lesson-title").textContent = mod.title;
+    $("#lesson-meta").innerHTML = "<span>" + icon("clock") + esc(mod.duration) + "</span><span>" +
+      icon("bolt") + "+" + mod.xp + " XP</span><span>" + icon("book") + esc(mod.type) + " &middot; React</span>";
+    $("#lesson-desc").textContent = mod.desc;
+    $("#lesson-resources").innerHTML = mod.resources.map(function (r) {
+      return '<div class="list-item"><div class="card-icon tone-cyan" style="margin:0">' + icon("book") +
+        '</div><div class="grow"><b>' + esc(r) + '</b><p>Sumber belajar pendukung modul ini.</p></div>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-resource="' + esc(r) + '">Buka</button></div>';
+    }).join("");
+    var completeBtn = $("#complete-module");
+    function paintComplete() {
+      completeBtn.disabled = done;
+      completeBtn.innerHTML = done ? icon("check") + "Modul Sudah Selesai" : icon("check") + "Complete Module (+" + mod.xp + " XP)";
+    }
+    paintComplete();
+    completeBtn.addEventListener("click", function () {
+      if (done) return;
+      done = true;
+      state.completedModules.push(mod.id);
+      state.xp += mod.xp; save(); paintComplete();
+      $$("[data-stat-xp]").forEach(function (el) { el.textContent = state.xp.toLocaleString("id-ID"); });
+      $$("[data-react-progress]").forEach(function (el) { el.style.width = reactProgress() + "%"; });
+      $$("[data-react-progress-text]").forEach(function (el) { el.textContent = reactProgress() + "%"; });
+      toast("Modul selesai! +" + mod.xp + " XP. Progress React sekarang " + reactProgress() + "%.");
+      var after = $("#after-complete");
+      if (after) after.classList.remove("hidden");
+    });
+    document.addEventListener("click", function (e) {
+      var r = e.target.closest("[data-resource]");
+      if (r) toast("Resource “" + r.dataset.resource + "” adalah tautan dummy pada prototype ini.");
+    });
+    var practiceBtn = $("#practice-check");
+    if (practiceBtn) practiceBtn.addEventListener("click", function () {
+      var answer = $("#practice-answer").value.trim();
+      toast(answer.length >= 10
+        ? "Jawaban latihan tersimpan. Bagus, lanjutkan ke Complete Module!"
+        : "Tulis jawaban latihanmu dulu (minimal 10 karakter).");
+    });
+  }
+
+  /* ---------- Community: feed, like/save/comment, buat postingan ---------- */
+  var feed = $("#community-feed");
+  if (feed) {
+    function allPosts() { return state.userPosts.concat(DATA.posts); }
+    function commentsOf(p) { return (p.comments || []).concat(state.extraComments[p.id] || []); }
+    function postHTML(p) {
+      var liked = state.liked.indexOf(p.id) !== -1;
+      var saved = state.saved.indexOf(p.id) !== -1;
+      var comments = commentsOf(p);
+      return '<article class="card" data-post="' + p.id + '">' +
+        '<div class="post-head"><span class="avatar sm" aria-hidden="true">' + esc(p.initials) + "</span>" +
+        '<div class="who"><b>' + esc(p.author) + "</b><br><small>" + esc(p.time) + "</small></div>" +
+        '<span class="badge badge-cat">' + esc(p.topic) + "</span></div>" +
+        "<h3>" + esc(p.title) + '</h3><p class="text-muted mt-1">' + esc(p.body) + "</p>" +
+        '<div class="post-actions">' +
+          '<button type="button" class="action-btn' + (liked ? " on" : "") + '" data-like="' + p.id +
+            '" aria-pressed="' + liked + '">' + icon("heart") + (p.likes + (liked ? 1 : 0)) + " Like</button>" +
+          '<button type="button" class="action-btn" data-toggle-comments="' + p.id + '">' + icon("message") +
+            comments.length + " Komentar</button>" +
+          '<button type="button" class="action-btn' + (saved ? " saved" : "") + '" data-save="' + p.id +
+            '" aria-pressed="' + saved + '">' + icon("bookmark") + (saved ? "Tersimpan" : "Save") + "</button></div>" +
+        '<div class="comments-wrap hidden" id="comments-' + p.id + '">' +
+          '<div class="comments">' + comments.map(function (c) {
+            return '<div class="comment"><span class="avatar sm" aria-hidden="true">' + esc(c.initials) +
+              "</span><div><b>" + esc(c.author) + "</b><br>" + esc(c.text) + "</div></div>";
+          }).join("") + "</div>" +
+          '<form class="comment-form" data-comment-form="' + p.id + '">' +
+            '<label class="hidden" for="comment-' + p.id + '">Tulis komentar</label>' +
+            '<input class="input" id="comment-' + p.id + '" name="comment" placeholder="Tulis komentar..." autocomplete="off">' +
+            '<button class="btn btn-primary btn-sm" type="submit">' + icon("send") + "Kirim</button></form></div></article>";
+    }
+    var keyword = "";
+    function renderFeed() {
+      var list = allPosts().filter(function (p) {
+        return (p.title + " " + p.body + " " + p.topic + " " + p.author).toLowerCase().indexOf(keyword) !== -1;
+      });
+      feed.innerHTML = list.length ? list.map(postHTML).join("")
+        : '<div class="empty-state"><h3>Diskusi tidak ditemukan</h3><p>Coba kata kunci lain atau buat postingan baru.</p></div>';
+    }
+    renderFeed();
+    var commSearch = $("#community-search");
+    if (commSearch) commSearch.addEventListener("input", function () {
+      keyword = commSearch.value.trim().toLowerCase(); renderFeed();
+    });
+    feed.addEventListener("click", function (e) {
+      var like = e.target.closest("[data-like]"), saveBtn = e.target.closest("[data-save]"),
+          toggle = e.target.closest("[data-toggle-comments]");
+      if (like) {
+        var id = like.dataset.like, i = state.liked.indexOf(id);
+        if (i === -1) state.liked.push(id); else state.liked.splice(i, 1);
+        save(); renderFeed();
+      }
+      if (saveBtn) {
+        var sid = saveBtn.dataset.save, j = state.saved.indexOf(sid);
+        if (j === -1) { state.saved.push(sid); toast("Postingan disimpan ke daftar bacaanmu."); }
+        else state.saved.splice(j, 1);
+        save(); renderFeed();
+      }
+      if (toggle) {
+        var wrap = document.getElementById("comments-" + toggle.dataset.toggleComments);
+        if (wrap) wrap.classList.toggle("hidden");
+      }
+    });
+    feed.addEventListener("submit", function (e) {
+      var form = e.target.closest("[data-comment-form]"); if (!form) return;
+      e.preventDefault();
+      var input = form.querySelector("input"), text = input.value.trim();
+      if (!text) { toast("Tulis komentar dulu sebelum mengirim."); return; }
+      var id = form.dataset.commentForm;
+      (state.extraComments[id] = state.extraComments[id] || []).push({
+        author: state.profile.name,
+        initials: (state.profile.name || "E").charAt(0).toUpperCase(), text: text
+      });
+      save(); renderFeed();
+      var wrap = document.getElementById("comments-" + id);
+      if (wrap) wrap.classList.remove("hidden");
+      toast("Komentar terkirim.");
+    });
+    var createForm = $("#create-post-form");
+    if (createForm) createForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var title = $("#post-title").value.trim(), body = $("#post-body").value.trim(),
+          topic = $("#post-topic").value;
+      if (title.length < 5 || body.length < 10) {
+        toast("Judul minimal 5 karakter dan isi minimal 10 karakter."); return;
+      }
+      state.userPosts.unshift({
+        id: "post-user-" + Date.now(), author: state.profile.name,
+        initials: (state.profile.name || "E").charAt(0).toUpperCase(), topic: topic,
+        time: "Baru saja", title: title, body: body, likes: 0, comments: []
+      });
+      save(); createForm.reset(); renderFeed();
+      toast("Postinganmu berhasil diterbitkan di komunitas.");
+      feed.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var trendBox = $("#trending-topics");
+    if (trendBox) trendBox.innerHTML = DATA.trendingTopics.map(function (t) {
+      return '<button type="button" class="chip" data-topic="' + esc(t.replace("#", "")) + '">' + esc(t) + "</button>";
+    }).join("");
+    if (trendBox) trendBox.addEventListener("click", function (e) {
+      var chip = e.target.closest("[data-topic]"); if (!chip) return;
+      keyword = chip.dataset.topic.toLowerCase();
+      if (commSearch) commSearch.value = chip.dataset.topic;
+      renderFeed();
+    });
+    var contribBox = $("#top-contributors");
+    if (contribBox) contribBox.innerHTML = DATA.contributors.map(function (c, i) {
+      return '<div class="rank-row"><b style="width:20px;color:var(--muted)">' + (i + 1) + '</b>' +
+        '<span class="avatar sm" aria-hidden="true">' + esc(c.initials) + '</span><div class="grow"><b>' +
+        esc(c.name) + "</b><small>" + esc(c.points) + "</small></div></div>";
+    }).join("");
+    var eventBox = $("#upcoming-events");
+    if (eventBox) eventBox.innerHTML = DATA.events.map(function (ev) {
+      return '<div class="list-item"><div class="card-icon tone-purple" style="margin:0">' + icon("calendar") +
+        '</div><div class="grow"><b>' + esc(ev.title) + "</b><p>" + esc(ev.date) + " &middot; " + esc(ev.place) + "</p></div></div>";
+    }).join("");
+  }
+
+  /* ---------- Account: profil, statistik, achievement, pengaturan ---------- */
+  var achBox = $("#achievements");
+  if (achBox) achBox.innerHTML = DATA.achievements.map(function (a) {
+    return '<div class="achievement' + (a.unlocked ? "" : " locked") + '"><div class="card-icon ' + a.tone + '">' +
+      icon(a.unlocked ? a.icon : "lock") + '</div><div class="grow"><b>' + esc(a.title) + "</b>" +
+      '<p class="text-muted" style="font-size:.9rem">' + esc(a.desc) + "</p></div>" +
+      (a.unlocked ? '<span class="badge badge-done">Terbuka</span>' : '<span class="badge badge-locked">Terkunci</span>') + "</div>";
+  }).join("");
+  var badgeBox = $("#badges");
+  if (badgeBox) badgeBox.innerHTML = DATA.badges.map(function (b) {
+    return '<div class="skill-badge"><div class="card-icon ' + b.tone + '">' + icon(b.icon) + "</div>" + esc(b.label) + "</div>";
+  }).join("");
+  $$("[data-profile-goal]").forEach(function (el) { el.textContent = state.profile.goal; });
+  $$("[data-profile-bio]").forEach(function (el) { el.textContent = state.profile.bio; });
+  $$("[data-profile-email]").forEach(function (el) { el.textContent = state.profile.email; });
+  var editForm = $("#edit-profile-form");
+  if (editForm) {
+    $("#profile-name").value = state.profile.name;
+    $("#profile-email").value = state.profile.email;
+    $("#profile-goal").value = state.profile.goal;
+    $("#profile-bio").value = state.profile.bio;
+    editForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("#profile-name").value.trim();
+      if (name.length < 3) { toast("Nama minimal 3 karakter."); return; }
+      state.profile = { name: name, email: $("#profile-email").value.trim(),
+        goal: $("#profile-goal").value.trim(), bio: $("#profile-bio").value.trim() };
+      save();
+      $$("[data-user-name]").forEach(function (el) { el.textContent = name; });
+      $$("[data-avatar]").forEach(function (el) { el.textContent = name.charAt(0).toUpperCase(); });
+      $$("[data-profile-goal]").forEach(function (el) { el.textContent = state.profile.goal; });
+      $$("[data-profile-bio]").forEach(function (el) { el.textContent = state.profile.bio; });
+      $$("[data-profile-email]").forEach(function (el) { el.textContent = state.profile.email; });
+      toast("Profil berhasil diperbarui.");
+    });
+  }
+  $$("[data-setting]").forEach(function (input) {
+    input.checked = !!state.settings[input.dataset.setting];
+    input.addEventListener("change", function () {
+      state.settings[input.dataset.setting] = input.checked; save();
+      toast("Pengaturan disimpan.");
+    });
+  });
+  var resetBtn = $("#reset-progress");
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    toast("Data lokal direset. Halaman akan dimuat ulang.");
+    setTimeout(function () { location.reload(); }, 700);
+  });
+})();
