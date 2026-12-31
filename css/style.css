@@ -400,20 +400,31 @@ body.landing{background:#fff}
 .text-blue{color:var(--primary)}
 .text-green{color:var(--success)}
 
-/* Navbar landing sesuai Figma: wordmark biru tanpa ikon mepet tepi kiri,
-   menu Orbitron biru mulai ±29% lebar, Login/Signup di kanan */
-.landing .site-header{box-shadow:0 1px 0 rgba(15,23,42,.04)}
-.landing-nav{max-width:none;margin-inline:auto;padding-inline:12px 6.9%;height:80px;gap:0}
-.landing .logo{font-size:1.3rem;letter-spacing:.04em;color:var(--primary)}
-.landing-nav nav{margin-left:clamp(60px,13vw,190px)}
-.landing .nav-links{margin-inline:0;gap:clamp(26px,4.4vw,64px)}
-.landing .nav-links a{font-family:var(--font-display);font-weight:700;color:var(--primary);
-  font-size:.94rem;padding:8px 2px;border-radius:0}
-.landing .nav-links a:hover{background:none;color:var(--primary-dark)}
-.landing .nav-actions{gap:30px;margin-left:auto}
-.nav-login{font-family:var(--font-display);font-size:.94rem;font-weight:700;letter-spacing:.03em;color:var(--primary)}
-.nav-login:hover{color:var(--primary-dark);text-decoration:none}
-.landing .btn-signup{padding:6px 20px;font-size:.82rem;min-height:30px}
+/* Navbar landing persis Figma: tinggi 80, logo 30px di x14, menu 20px gap 40
+   mulai x420 pada frame 1440, Login 20px, Signup 84x29 radius 30, semua #1D4ED8 */
+.landing .site-header{background:#fff;border-bottom:1px solid rgba(28,45,124,.2);
+  filter:drop-shadow(0 0 12.5px rgba(28,45,124,.35))}
+.landing-nav{max-width:none;margin-inline:auto;padding:22px 81px 21px 14px;height:80px;gap:0}
+.landing .logo{font-size:30px;letter-spacing:0;color:#1D4ED8;line-height:1.2}
+.landing-nav nav{margin-left:clamp(40px,14.5vw,209px)}
+.landing .nav-links{margin-inline:0;gap:40px}
+.landing .nav-links a{font-family:var(--font-display);font-weight:700;color:#1D4ED8;
+  font-size:20px;line-height:1;padding:0;border-radius:0}
+.landing .nav-links a:hover{background:none;color:#2563EB}
+.landing .nav-actions{gap:15px;margin-left:auto}
+.nav-login{font-family:var(--font-display);font-size:20px;font-weight:700;color:#1D4ED8;line-height:1}
+.nav-login:hover{color:#2563EB;text-decoration:none}
+.landing .btn-signup{width:84px;height:29px;min-height:29px;padding:0;display:grid;place-items:center;
+  background:#1D4ED8;border-radius:30px;font-size:20px;line-height:1}
+.landing .btn-signup:hover{background:#2563EB}
+@media(max-width:1180px){
+  .landing-nav{padding-right:32px}
+  .landing-nav nav{margin-left:36px}
+  .landing .nav-links{gap:26px}
+  .landing .nav-links a,.nav-login{font-size:17px}
+  .landing .logo{font-size:25px}
+  .landing .btn-signup{font-size:17px;width:76px}
+}
 
 /* Hero: gradien sangat pudar putih ke biru/lavender muda */
 .landing .hero{background:linear-gradient(135deg,#fff 55%,#EEF4FF 82%,#F3EFFF);
