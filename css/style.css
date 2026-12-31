@@ -1136,3 +1136,14 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .cta-white:hover{transform:translateY(-2px);text-decoration:none}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:700px){.grid-2{grid-template-columns:1fr}}
+
+/* Detail Skill */
+.quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px}
+.quick-stats div{display:flex;flex-direction:column;gap:4px;color:#334155}
+.quick-stats b{color:#0F172A}
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.path-flow{color:#1D4ED8;font-weight:700;font-size:.875rem;margin:12px 0;
+  padding-bottom:12px;border-bottom:2px solid #0F172A}
+.node-tag{font-size:.75rem;color:#64748B;font-weight:600;margin-left:10px}
+.current-module{background:#DBEAFE;border-radius:18px;padding:18px;margin-top:16px}
+.current-module p{line-height:1.7;color:#1E3A8A;font-size:.9375rem}
