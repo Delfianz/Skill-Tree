@@ -539,27 +539,51 @@ body.landing{background:#fff}
   font-weight:400;font-size:.875rem;letter-spacing:.08em;border-radius:999px}
 .path-pill:hover{text-decoration:none;background:#fff}
 
-/* Your Learning Status: grid 2x2 di ±55% lebar kiri */
-.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:700px}
-.status-card{background:#fff;border:1px solid #EEF2F7;border-radius:16px;min-height:196px;
-  box-shadow:0 6px 22px rgba(15,23,42,.05);padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.status-card h3{font-size:1rem;letter-spacing:.01em}
-.status-big{font-family:var(--font-display);font-weight:700;font-size:1.7rem;line-height:1.15}
-.status-card .progress{width:100%}
-.status-sub{color:var(--muted);font-size:.8rem}
-.btn-mini{padding:8px 18px;font-size:.7rem;margin-top:auto}
-.xp-chart{width:100%;height:44px}
-.mini-chip{background:#EFF6FF;color:var(--primary);font-weight:700;font-size:.72rem;
-  padding:4px 11px;border-radius:999px}
-.goal-list{list-style:none;display:grid;gap:8px;font-size:.86rem}
-.goal-list li{display:flex;align-items:center;gap:9px}
-.goal-list svg{width:16px;height:16px;color:var(--success)}
-.goal-list .done{color:var(--muted);text-decoration:line-through}
-.goal-box{width:16px;height:16px;border:1.5px solid #CBD5E1;border-radius:5px;flex:none}
-.streak-days{display:flex;gap:8px}
-.streak-days span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
-  background:#F1F5F9;color:var(--muted);font-size:.76rem;font-weight:700}
-.streak-days span.on{background:var(--success);color:#fff}
+/* Your Learning Status persis Figma: kartu 380x220 radius 24 border #E7ECF6,
+   grid bergeser 80px dari judul, gap 80px, tombol 152x31 #2563EB */
+.status-section .section-head{max-width:626px;margin-bottom:10px}
+.status-section .section-head h2{font-size:clamp(1.8rem,2.78vw,2.5rem)}
+.status-section .lead{font-size:1.25rem;font-weight:500;color:#6B7280;max-width:626px}
+.badge-blue{color:#012FC8}
+.status-grid{display:grid;grid-template-columns:repeat(2,380px);gap:60px 80px;
+  margin-left:80px;padding:30px 0}
+.status-card{background:#fff;border:1px solid #E7ECF6;border-radius:24px;height:220px;
+  box-shadow:0 12px 40px rgba(0,0,0,.08);padding:10px 24px;display:flex;flex-direction:column;
+  align-items:flex-start;gap:8px;overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+.status-card:hover,.status-card:focus-within{transform:translateY(-8px) scale(1.02);
+  border-color:#A9C8FF;box-shadow:0 24px 48px rgba(37,99,235,.18)}
+.status-card h3{font-size:1.5rem;line-height:1.2;color:#000}
+.status-row{display:flex;align-items:center;gap:60px}
+.status-row h3{font-size:1rem;letter-spacing:.1em;white-space:nowrap}
+.status-pct{font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.1em}
+.status-card .progress{width:100%;background:rgba(209,213,219,.65)}
+.status-card .progress span{background:linear-gradient(180deg,#012FC8,rgba(1,47,200,.7));
+  transition:width .6s cubic-bezier(.22,1,.36,1)}
+.progress-tall{height:20px}
+.progress-small{height:10px;width:122px!important}
+.status-name{font-family:var(--font-display);font-weight:700;font-size:.875rem;color:#374151;margin-top:6px}
+.status-sub{color:#6B7280;font-size:.625rem;line-height:1.5}
+.status-xp{font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.1em;color:#22C55E}
+.xp-chart{width:332px;max-width:100%;height:54px}
+.status-xp-today{font-family:var(--font-display);font-weight:700;font-size:.75rem;
+  letter-spacing:.1em;color:#22C55E}
+.goal-list{list-style:none;display:grid;gap:2px;font-size:.75rem;color:#000}
+.status-streak{font-family:var(--font-display);font-weight:600;font-size:2rem;color:#2563EB;line-height:1.15}
+.streak-days{display:flex;gap:5px;font-family:var(--font-display);font-weight:700;
+  font-size:1.5rem;line-height:1.2;color:#000}
+.streak-days span.on{color:#22C55E}
+.status-btn{margin:auto auto 0;width:152px;height:31px;display:grid;place-items:center;
+  background:#2563EB;color:#F5F9FF;border-radius:999px;font-family:var(--font-display);
+  font-weight:700;font-size:.625rem;letter-spacing:.06em;
+  transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.status-btn:hover{background:#1D4ED8;text-decoration:none;transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(37,99,235,.35)}
+.status-btn:active{transform:translateY(0) scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  .status-card,.status-btn,.status-card .progress span{transition:none}
+  .status-card:hover{transform:none}
+}
 
 /* Study Smarter: 3 card pastel */
 .study-section{padding-bottom:110px}
@@ -605,7 +629,7 @@ body.landing{background:#fff}
   .landing .nav-actions{display:none}
   .landing .nav-links{margin-inline:0}
   .landing .hero{padding-top:64px}
-  .status-grid{grid-template-columns:1fr;max-width:none}
+  .status-grid{grid-template-columns:minmax(0,380px);margin-left:0}
   .study-grid{grid-template-columns:1fr}
   .chip-xp{right:0}.chip-streak{left:0}
 }
