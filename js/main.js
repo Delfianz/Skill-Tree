@@ -135,8 +135,31 @@
   });
 
   /* ---------- Helper render kartu roadmap ---------- */
-  function roadmapCard(r) {
+  var HEX_ICON = { frontend: "frontend-developer", uiux: "ui-ux", data: "ai",
+    backend: "backend-developer", mobile: "mobile-developer", cloud: "cloud" };
+  function roadmapCard(r, variant) {
     var done = r.id === "frontend" ? frontendProgress() : r.progress;
+    if (variant === "explore") {
+      return '<article class="path-card explore-path-card">' +
+        '<img class="path-logo" src="../assets/icons/' + (HEX_ICON[r.id] || "frontend-developer") +
+          '.svg" alt="" aria-hidden="true" width="47" height="46">' +
+        "<h3>" + esc(r.title) + "</h3>" +
+        '<p class="path-skills">' + r.skills.slice(0, 3).map(esc).join(" \u2022 ") + "</p>" +
+        '<p class="path-desc">' + esc(r.desc) + "</p>" +
+        '<ul class="meta-row path-meta"><li>' + icon("book") + r.lessons + ' lessons</li><li>' +
+          icon("clock") + esc(r.duration) + "</li><li>" + icon("users") + esc(r.learners) +
+          " learners</li></ul>" +
+        (done > 0
+          ? '<div class="path-progress"><div class="progress-label"><span>Your progress</span><b>' +
+            done + '%</b></div><div class="progress" role="progressbar" aria-label="Progress on ' +
+            esc(r.title) + '" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="100" ' +
+            'aria-valuetext="' + done + ' percent complete"><span style="width:' + done +
+            '%"></span></div></div>'
+          : '<p class="path-xp">XP Reward : 2400</p>') +
+        '<a class="path-pill" href="detail-skill.html" aria-label="' +
+          (done > 0 ? "Continue" : "View") + " the " + esc(r.title) + ' roadmap">' +
+          (done > 0 ? "CONTINUE" : esc(r.level).toUpperCase()) + ' <span aria-hidden="true">\u2192</span></a></article>';
+    }
     return '<article class="card hoverable roadmap-card">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start">' +
         '<div class="card-icon ' + r.tone + '">' + icon(r.icon) + "</div>" +
@@ -259,7 +282,7 @@
         var hay = (r.title + " " + r.desc + " " + r.category + " " + r.skills.join(" ")).toLowerCase();
         return inCat && hay.indexOf(keyword) !== -1;
       });
-      exploreGrid.innerHTML = list.length ? list.map(roadmapCard).join("")
+      exploreGrid.innerHTML = list.length ? list.map(function (r) { return roadmapCard(r, "explore"); }).join("")
         : '<div class="empty-state" style="grid-column:1/-1"><h3>No results found</h3>' +
           "<p>Try another keyword or category, for example \u201CReact\u201D or \u201CDesign\u201D.</p>" +
           '<button type="button" class="btn btn-outline btn-sm mt-2" id="explore-reset">Reset filters</button></div>';
@@ -329,7 +352,7 @@
         '<p class="card-desc">' + esc(p.desc || "") + "</p>" +
         '<ul class="meta-row"><li>' + icon("code") + esc(p.category) + "</li>" +
         "<li>" + icon("clock") + esc(p.duration) + "</li></ul>" +
-        '<button type="button" class="btn btn-outline btn-sm card-btn" data-project="' + esc(p.title) +
+        '<button type="button" class="btn btn-primary btn-sm card-btn" data-project="' + esc(p.title) +
         '" aria-label="Start the ' + esc(p.title) + ' project">Start Project</button></article>';
     }).join("");
     var chalBox = $("#explore-challenges");
@@ -339,7 +362,7 @@
         "<h3>" + esc(c.title) + '</h3><p class="card-desc">' + esc(c.desc || "") + "</p>" +
         '<ul class="meta-row"><li>' + icon("clock") + esc(c.reward) + "</li>" +
         "<li>" + icon("users") + esc(c.participants) + "</li></ul>" +
-        '<button type="button" class="btn btn-outline btn-sm card-btn" data-challenge="' + esc(c.title) +
+        '<button type="button" class="btn btn-primary btn-sm card-btn" data-challenge="' + esc(c.title) +
         '" aria-label="Join the challenge: ' + esc(c.desc || c.title) + '">Join Challenge</button></article>';
     }).join("");
     document.addEventListener("click", function (e) {
