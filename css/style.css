@@ -438,16 +438,19 @@ body.landing{background:#fff}
 /* Kartu dashboard melayang: posisinya rendah di Figma, chip di sekelilingnya */
 .hero-visual{position:relative;padding:0 0 96px;margin-top:clamp(120px,30vw,430px)}
 /* Aset pohon node skill glow di belakang kartu, menjorok ke atas dan kanan */
-.glow-blob{position:absolute;width:900px;max-width:none;top:-430px;left:50%;
-  transform:translateX(-46%);pointer-events:none}
-.skill-tree-glow{position:absolute;width:min(689px,150%);top:-360px;right:-150px;
-  pointer-events:none}
+/* Posisi persis Figma relatif kartu Dashboard (834,554):
+   Group 9 pohon glow di (694,459) 688x684, blob Group 50 di (556,387) 900x900,
+   jadi lingkaran node glow tepat berada di belakang kartu. */
+.glow-blob{position:absolute;width:900px;max-width:none;top:-167px;
+  left:calc(50% - 470px);pointer-events:none}
+.skill-tree-glow{position:absolute;width:688px;max-width:none;top:-95px;
+  left:calc(50% - 332px);pointer-events:none}
 .tech-icon{position:absolute;width:26px;height:26px;opacity:.55;pointer-events:none}
-.tech-python{top:-215px;left:6%;transform:rotate(5deg)}
-.tech-css{top:-315px;right:2%;transform:rotate(9deg)}
-.tech-js{top:-160px;right:-9%;transform:rotate(-8deg)}
-.tech-html{top:60px;left:-4%;transform:rotate(-4deg)}
-.tech-git{top:-95px;left:38%;transform:rotate(6deg)}
+.tech-python{top:55px;left:calc(50% - 303px);transform:rotate(5deg)}
+.tech-css{top:-45px;left:calc(50% + 145px);transform:rotate(9deg)}
+.tech-js{top:111px;left:calc(50% + 272px);transform:rotate(-8deg)}
+.tech-html{top:337px;left:calc(50% - 284px);transform:rotate(-4deg)}
+.tech-git{top:210px;left:calc(50% - 60px);transform:rotate(6deg)}
 .dash-card{position:relative;background:#fff;border:1px solid #EEF2F7;border-radius:20px;
   box-shadow:0 24px 60px rgba(15,23,42,.13);padding:20px 24px;max-width:385px;margin-inline:auto}
 .dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
@@ -586,7 +589,6 @@ body.landing{background:#fff}
 @media(max-width:1024px){
   .landing .hero-grid{grid-template-columns:1fr;gap:110px}
   .hero-visual{max-width:560px;margin-inline:auto;width:100%;margin-top:0}
-  .skill-tree-glow{top:-300px;right:0}
   .landing-nav nav{margin-left:clamp(24px,5vw,60px)}
   .study-grid{grid-template-columns:1fr 1fr}
   .landing .footer-grid{grid-template-columns:1fr 1fr}
