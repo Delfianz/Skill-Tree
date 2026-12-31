@@ -768,3 +768,18 @@ html,body{overflow-x:hidden}
   .landing .site-header{top:10px;padding-inline:12px}
   .landing-nav{height:58px;padding-left:16px}
 }
+
+/* Logo navbar biru tanpa pohon + CTA hero selaras navbar (permintaan Erlangga) */
+.landing .logo{color:#1D4ED8}
+.landing .logo::before{content:none}
+.landing .hero-cta{gap:16px;margin-top:44px}
+.landing .hero-cta .btn{min-height:52px;padding:0 30px;border-radius:999px;
+  font-family:var(--font-body);font-weight:700;font-size:16px;letter-spacing:0;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.landing .hero-cta .btn-primary{background:linear-gradient(135deg,#2563EB,#7C3AED);border:0;color:#fff;
+  box-shadow:0 14px 28px rgba(37,99,235,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.landing .hero-cta .btn-primary:hover{transform:translateY(-2px);
+  box-shadow:0 18px 34px rgba(124,58,237,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.landing .hero-cta .btn-outline{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  border:1px solid #A9C8FF;color:#1D4ED8;box-shadow:0 10px 24px rgba(37,99,235,.12)}
+.landing .hero-cta .btn-outline:hover{background:#EFF6FF;transform:translateY(-2px)}
