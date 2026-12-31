@@ -125,12 +125,13 @@ window.SKILLTREE_DATA = {
       body:"Setiap selesai satu roadmap, aku memilih satu project terbaik untuk dipoles dan ditulis studi kasusnya. Cara ini membantuku saat melamar magang semester lalu.",
       likes:91, comments:[ { author:"Fajar Nugroho", initials:"FN", text:"Studi kasus dengan proses berpikir jauh lebih meyakinkan daripada sekadar screenshot." } ] }
   ],
-  trendingTopics: ["#React","#UIUXDesign","#BelajarPython","#Portofolio","#Magang2026","#Figma"],
+  trendingTopics: ["#React","#Frontend","#JavaScript","#AI","#Career","#Portfolio"],
   contributors: [
-    { name:"Nadia Putri", initials:"NP", points:"4.820 poin" },
-    { name:"Bima Saputra", initials:"BS", points:"4.310 poin" },
-    { name:"Ayu Lestari", initials:"AL", points:"3.975 poin" },
-    { name:"Dimas Prasetyo", initials:"DP", points:"3.540 poin" }
+    { name:"🥇 Delfianz", initials:"D", points:"2450 XP" },
+    { name:"🥈 Andi", initials:"A", points:"2320 XP" },
+    { name:"🥉 Budi", initials:"B", points:"2210 XP" },
+    { name:"Maya", initials:"M", points:"1980 XP" },
+    { name:"Kevin", initials:"K", points:"1900 XP" }
   ],
   events: [
     { title:"Webinar: Karier Frontend 2026", date:"Sabtu, 10 Jan 2026", place:"Online (Zoom)" },

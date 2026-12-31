@@ -1147,3 +1147,13 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .node-tag{font-size:.75rem;color:#64748B;font-weight:600;margin-left:10px}
 .current-module{background:#DBEAFE;border-radius:18px;padding:18px;margin-top:16px}
 .current-module p{line-height:1.7;color:#1E3A8A;font-size:.9375rem}
+
+/* Community */
+.profile-mini{text-align:left;background:linear-gradient(160deg,#fff 55%,#EFF6FF)}
+.rank-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #EEF2F7}
+.rank-row:last-child{border-bottom:0}
+.post-head{display:flex;gap:12px;align-items:center}
+.inner-page .avatar{background:linear-gradient(145deg,#6EA6FF,#2563EB);color:#fff;font-weight:800}
+.inner-page .input{border:1px solid #CBD5E1;border-radius:14px;padding:11px 14px;font:inherit;width:100%}
+.inner-page .input:focus{border-color:#2563EB}
+.field{margin-bottom:14px}.field label{display:block;font-weight:700;color:#1E293B;margin-bottom:6px}
