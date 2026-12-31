@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 470" role="img" aria-label="Pohon skill HTML5, CSS3, JavaScript, React, dan UI">
+  <defs>
+    <radialGradient id="halo-green"><stop offset="0%" stop-color="#22C55E" stop-opacity=".55"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo-teal"><stop offset="0%" stop-color="#14B8A6" stop-opacity=".55"/><stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo-yellow"><stop offset="0%" stop-color="#FACC15" stop-opacity=".6"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo-pink"><stop offset="0%" stop-color="#EC4899" stop-opacity=".55"/><stop offset="100%" stop-color="#EC4899" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo-orange"><stop offset="0%" stop-color="#F97316" stop-opacity=".55"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- garis penghubung antar-node -->
+  <g stroke="#93C5FD" stroke-width="2.5" stroke-opacity=".75">
+    <line x1="150" y1="70" x2="255" y2="150"/>
+    <line x1="255" y1="150" x2="185" y2="245"/>
+    <line x1="185" y1="245" x2="95" y2="355"/>
+    <line x1="185" y1="245" x2="295" y2="355"/>
+  </g>
+  <!-- halo glow -->
+  <circle cx="150" cy="70" r="62" fill="url(#halo-green)"/>
+  <circle cx="255" cy="150" r="62" fill="url(#halo-teal)"/>
+  <circle cx="185" cy="245" r="66" fill="url(#halo-yellow)"/>
+  <circle cx="95" cy="355" r="62" fill="url(#halo-pink)"/>
+  <circle cx="295" cy="355" r="62" fill="url(#halo-orange)"/>
+  <!-- node HTML5 -->
+  <circle cx="150" cy="70" r="34" fill="#16A34A"/>
+  <path d="M136 52 h28 l-2.5 28 -11.5 3.5 -11.5-3.5 Z" fill="#F97316"/>
+  <text x="150" y="74" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">5</text>
+  <text x="150" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#16A34A">HTML5</text>
+  <!-- node CSS3 -->
+  <circle cx="255" cy="150" r="34" fill="#0D9488"/>
+  <path d="M241 132 h28 l-2.5 28 -11.5 3.5 -11.5-3.5 Z" fill="#2563EB"/>
+  <text x="255" y="154" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">3</text>
+  <text x="255" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0D9488">CSS3</text>
+  <!-- node JS -->
+  <circle cx="185" cy="245" r="36" fill="#FACC15"/>
+  <text x="185" y="256" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#111827">JS</text>
+  <!-- node React -->
+  <circle cx="95" cy="355" r="34" fill="#EC4899"/>
+  <g fill="none" stroke="#67E8F9" stroke-width="2.6">
+    <ellipse cx="95" cy="355" rx="21" ry="8.5"/>
+    <ellipse cx="95" cy="355" rx="21" ry="8.5" transform="rotate(60 95 355)"/>
+    <ellipse cx="95" cy="355" rx="21" ry="8.5" transform="rotate(120 95 355)"/>
+  </g>
+  <circle cx="95" cy="355" r="4" fill="#67E8F9"/>
+  <!-- node UI -->
+  <circle cx="295" cy="355" r="34" fill="#F97316"/>
+  <text x="295" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#fff">UI</text>
+</svg>
