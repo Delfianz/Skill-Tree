@@ -2120,3 +2120,9 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .explore-page .chip{flex:none;height:40px;min-height:40px;
   padding:0 13px;gap:4px;font-size:.875rem;white-space:nowrap}
 .explore-page .chip::before{width:12px;font-size:.75rem}
+
+/* ===== Explore v21: chip aktif tanpa centang =====
+   Permintaan Erlangga: centang tidak perlu. Ruang cadangan centang
+   ikut dihapus agar chip lebih ringkas; aktif tetap gradien + aria-pressed. */
+.explore-page .chip{gap:0}
+.explore-page .chip::before{content:none;display:none}
