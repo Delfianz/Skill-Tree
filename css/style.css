@@ -1582,3 +1582,40 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 @media(prefers-reduced-motion:reduce){
   .explore-page .tech-chip{transition:none}
   .explore-page .tech-chip:hover{transform:none}}
+
+/* ===== Explore v7: hero skala proporsional (perbaikan screenshot 1024) =====
+   Cluster mini card + node tree memakai persen/cqw dari lebar container
+   (1252px di frame 1440), jadi utuh di 1024/1280/1366/1440 tanpa terpotong;
+   di 1440 posisinya persis koordinat Figma. */
+.explore-page{overflow-x:clip}
+.explore-page .page-wrap{container-type:inline-size}
+.explore-hero{padding:56px 0 0}
+.explore-hero-copy{max-width:68.37%}
+.explore-page .page-title{font-size:clamp(2rem,3.834cqw,3rem)}
+.tech-cloud{top:56px;left:0;right:auto;width:100%;height:auto;min-height:0;
+  aspect-ratio:1252/340;transform:none}
+.explore-node-tree{width:61.58cqw;height:auto;right:-20.77cqw;top:-23.96cqw}
+.explore-page .tech-chip{width:5.671cqw;height:auto;min-height:0;
+  aspect-ratio:71/65;padding:.8cqw;gap:.48cqw;
+  font-size:clamp(9px,.88cqw,11px);border-radius:1.92cqw}
+.explore-page .tech-chip img{width:1.917cqw;height:1.917cqw;min-width:18px;min-height:18px}
+/* Kiri = X Figma-94 dibagi 1252; atas = Y Figma-79 dibagi 340 */
+.tech-html{left:75.32%;top:0}.tech-css{left:83.47%;top:10%}
+.tech-cloud-chip{left:91.85%;top:16.18%}.tech-react{left:76.84%;top:29.12%}
+.tech-flutter{left:84.82%;top:35.59%}.tech-ai{left:79.23%;top:56.76%}
+.tech-python{left:90.89%;top:55.88%}
+/* Ritme vertikal Figma: chip Y368, search Y444 (badge Y79);
+   padding section global 72px tidak berlaku di tools */
+.explore-tools{padding:0;margin-top:clamp(28px,4.633cqw,58px)}
+.explore-page .chips{flex-wrap:wrap}
+.search-form{margin-top:32px;max-width:min(720px,100%)}
+@media(max-width:900px){
+  .explore-hero{padding-top:40px}
+  .explore-hero-copy{max-width:100%}
+  .tech-cloud{position:relative;top:auto;width:auto;aspect-ratio:auto;
+    display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .explore-node-tree{width:420px;right:-120px;top:-90px}
+  .explore-page .tech-chip{position:static;width:71px;height:65px;
+    padding:10px;gap:6px;font-size:.6875rem;border-radius:24px}
+  .explore-page .tech-chip img{width:24px;height:24px}
+  .explore-tools{margin-top:36px}}
