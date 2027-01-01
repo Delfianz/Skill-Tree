@@ -2396,3 +2396,35 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .projects-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){
   .explore-page #explore-projects .project-card{transition:none}}
+
+/* ===== Explore v31: hover Popular Projects = Learning Challenge =====
+   Kartu membalik biru #2563EB, teks putih, tombol putih berteks
+   biru, 300ms ease-out — sama persis Challenge v16/v17 agar
+   konsisten. Selector ID + :nth-child(n) + :hover agar menang dari
+   tint gradien lama ber-ID (pelajaran v17) dan background putih
+   v13/v30; background-image dihapus saat hover. */
+.explore-page #explore-projects .project-card:nth-child(n){
+  transition:background-color .3s ease-out,border-color .3s ease-out,
+  box-shadow .3s ease-out}
+.explore-page .project-card h3,.explore-page .project-meta{
+  transition:color .3s ease-out}
+.explore-page .project-join{
+  transition:background-color .3s ease-out,color .3s ease-out}
+.explore-page #explore-projects .project-card:nth-child(n):hover{
+  background:#2563EB;background-image:none;border-color:#2563EB;
+  box-shadow:0 16px 38px rgba(37,99,235,.30)}
+.explore-page #explore-projects .project-card:nth-child(n):hover h3,
+.explore-page #explore-projects .project-card:nth-child(n):hover .project-meta{
+  color:#fff}
+.explore-page #explore-projects .project-card:nth-child(n):hover .project-join{
+  background:#fff;color:#2563EB}
+.explore-page #explore-projects .project-card:nth-child(n):hover .project-join:hover{
+  background:#EFF6FF;color:#1D4ED8}
+/* Fokus keyboard tetap terlihat di atas kartu biru (dan di atas putih
+   saat belum hover): outline putih + ring biru tua di luarnya. */
+.explore-page .project-join:focus-visible{outline:3px solid #fff;
+  outline-offset:2px;box-shadow:0 0 0 5px #1D4ED8}
+@media(prefers-reduced-motion:reduce){
+  .explore-page #explore-projects .project-card:nth-child(n),
+  .explore-page .project-card h3,.explore-page .project-meta,
+  .explore-page .project-join{transition:none}}
