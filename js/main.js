@@ -336,13 +336,12 @@
 
     var trendBox = $("#trend-list");
     if (trendBox) trendBox.innerHTML = ["React", "Next.js", "Flutter", "Docker", "AI Agent", "AWS"]
-      .map(function (name, i) {
-        return '<li><article class="card hoverable trend-card">' +
-          '<span class="trend-rank" aria-hidden="true">#' + (i + 1) + "</span>" +
+      .map(function (name) {
+        return '<li><article class="trend-card">' +
           '<h3><span aria-hidden="true">\uD83D\uDD25</span> ' + esc(name) + "</h3>" +
           '<p class="trend-meta">12K Learners<br><span class="trend-growth">+25% Growth</span> ' +
           '<span class="visually-hidden">in learners this week</span></p>' +
-          '<button type="button" class="btn btn-outline btn-sm card-btn" data-connect="' + esc(name) +
+          '<button type="button" class="trend-connect" data-connect="' + esc(name) +
           '" aria-pressed="false" aria-label="Connect with the ' + esc(name) + ' community">Connect</button>' +
           "</article></li>";
       }).join("");
@@ -375,8 +374,7 @@
         var on = cn.getAttribute("aria-pressed") !== "true";
         cn.setAttribute("aria-pressed", on);
         cn.textContent = on ? "Connected" : "Connect";
-        cn.classList.toggle("btn-primary", on);
-        cn.classList.toggle("btn-outline", !on);
+        cn.classList.toggle("is-connected", on);
         toast(on ? "Connected with the " + cn.dataset.connect + " community."
                  : "Disconnected from the " + cn.dataset.connect + " community.");
       }
