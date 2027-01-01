@@ -2109,3 +2109,14 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .search-bar,.explore-page .search-clear,
   .explore-page .search-submit,.explore-page .chip::before{
     transition:none}}
+
+/* ===== Explore v20: chip kategori satu baris, lebih ringkas =====
+   Sembilan chip muat satu baris di desktop: padding/gap/font/tinggi
+   diperkecil, centang aktif tetap disiapkan ruangnya. Layar sempit
+   barisnya digeser horizontal (fade tepi dari v19 dipertahankan). */
+.explore-page .chips{flex-wrap:nowrap;gap:8px;overflow-x:auto;
+  scrollbar-width:none;padding:4px 2px}
+.explore-page .chips::-webkit-scrollbar{display:none}
+.explore-page .chip{flex:none;height:40px;min-height:40px;
+  padding:0 13px;gap:4px;font-size:.875rem;white-space:nowrap}
+.explore-page .chip::before{width:12px;font-size:.75rem}
