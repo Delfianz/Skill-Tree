@@ -1684,3 +1684,21 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .trend-connect,.explore-page .featured-btn{transition:none}}
 @media(max-width:1200px) and (min-width:901px){
   .explore-page .explore-split{width:100%;column-gap:40px}}
+
+/* ===== Explore v9: logo + label di DALAM satu frame mini card =====
+   Frame Profil Figma 71x65, padding 10, gap 6, logo 24x24 di atas label.
+   Semua ukuran diskalakan murni proporsional (cqw dari container 1252px)
+   tanpa batas minimum, dan line-height label 1, supaya total isi selalu
+   lebih kecil dari tinggi kartu: di 1440 isi 20+24+6+11=61 < 65;
+   di container 984 isi ~47,9 < 51,1. Logo tidak lagi meluber keluar. */
+.explore-page .tech-chip{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;overflow:hidden;
+  width:5.671cqw;height:5.192cqw;min-height:0;aspect-ratio:auto;
+  padding:.8cqw;gap:.48cqw;font-size:.88cqw;line-height:1}
+.explore-page .tech-chip img{display:block;flex:0 0 auto;
+  width:1.917cqw;height:1.917cqw;min-width:0;min-height:0;object-fit:contain}
+.explore-page .tech-chip span{display:block;line-height:1;text-align:center}
+@media(max-width:900px){
+  .explore-page .tech-chip{width:71px;height:65px;padding:10px;gap:6px;
+    font-size:.6875rem}
+  .explore-page .tech-chip img{width:24px;height:24px}}
