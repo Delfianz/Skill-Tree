@@ -2292,3 +2292,53 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .trend-card,.explore-page .trend-connect,
   .explore-page .featured-btn{transition:none}
   .explore-page .trend-card:hover{transform:none}}
+
+
+/* ===== Explore v26: Featured sejajar judul Trending, ringkas, glow node =====
+   Warna default node: cyan Figma #67E8F9 (netral brand); hover/fokus label
+   menyalakan glow status: Completed hijau, Current kuning, Next merah. */
+.explore-page .explore-split{align-items:start}
+.explore-page .featured-path{margin-top:4px;width:min(340px,100%);
+  justify-self:start;padding:14px;gap:6px;border-radius:20px}
+.explore-page .featured-badge{font-size:.6875rem;padding:3px 10px}
+.explore-page .featured-path h2{font-size:1.25rem;line-height:1.25}
+.explore-page .featured-path .node-line{margin:6px 0 2px;gap:20px}
+.explore-page .featured-path .node-line::before{left:15px;top:13px;bottom:13px;width:3px}
+.explore-page .featured-path .node-line li{min-height:26px;padding-left:42px}
+.explore-page .featured-path .node-line li::before{width:26px;height:26px;
+  background:#67E8F9;box-shadow:0 0 0 4px rgba(103,232,249,.18),0 4px 14px rgba(103,232,249,.45);
+  transition:background-color .3s ease-out,box-shadow .3s ease-out,transform .3s ease-out}
+.explore-page .featured-path .node-name{font-size:1.125rem;cursor:default;
+  border-radius:6px;transition:text-shadow .3s ease-out,color .3s ease-out}
+.explore-page .featured-path .node-name:focus-visible{outline:3px solid #1D4ED8;outline-offset:3px}
+.explore-page .featured-path .node-status{margin-left:10px;font-size:.6875rem;padding:2px 8px}
+.explore-page .featured-meta{font-size:.875rem;gap:6px 18px}
+.explore-page .featured-progress{height:8px;margin-top:2px}
+.explore-page .featured-btn{min-height:44px;margin-top:6px;padding:8px 16px;font-size:.8125rem}
+/* Glow status saat label di-hover / difokus keyboard */
+.explore-page .featured-path .node-line li.is-done:has(.node-name:hover)::before,
+.explore-page .featured-path .node-line li.is-done:focus-within::before{
+  background:#22C55E;transform:translateY(-50%) scale(1.18);
+  box-shadow:0 0 0 6px rgba(34,197,94,.22),0 0 22px 6px rgba(34,197,94,.65)}
+.explore-page .featured-path .node-line li.is-done:has(.node-name:hover) .node-name,
+.explore-page .featured-path .node-line li.is-done:focus-within .node-name{
+  text-shadow:0 0 14px rgba(34,197,94,.75),0 0 4px rgba(34,197,94,.55)}
+.explore-page .featured-path .node-line li.is-current:has(.node-name:hover)::before,
+.explore-page .featured-path .node-line li.is-current:focus-within::before{
+  background:#FACC15;transform:translateY(-50%) scale(1.18);
+  box-shadow:0 0 0 6px rgba(250,204,21,.25),0 0 22px 6px rgba(250,204,21,.70)}
+.explore-page .featured-path .node-line li.is-current:has(.node-name:hover) .node-name,
+.explore-page .featured-path .node-line li.is-current:focus-within .node-name{
+  text-shadow:0 0 14px rgba(234,179,8,.80),0 0 4px rgba(234,179,8,.55)}
+.explore-page .featured-path .node-line li.is-next:has(.node-name:hover)::before,
+.explore-page .featured-path .node-line li.is-next:focus-within::before{
+  background:#EF4444;transform:translateY(-50%) scale(1.18);
+  box-shadow:0 0 0 6px rgba(239,68,68,.20),0 0 22px 6px rgba(239,68,68,.60)}
+.explore-page .featured-path .node-line li.is-next:has(.node-name:hover) .node-name,
+.explore-page .featured-path .node-line li.is-next:focus-within .node-name{
+  text-shadow:0 0 14px rgba(239,68,68,.70),0 0 4px rgba(239,68,68,.50)}
+@media(max-width:900px){.explore-page .featured-path{margin-top:0;width:min(340px,100%)}}
+@media(prefers-reduced-motion:reduce){
+  .explore-page .featured-path .node-line li::before,
+  .explore-page .featured-path .node-name{transition:none}
+  .explore-page .featured-path .node-line li::before{transform:translateY(-50%)}}
