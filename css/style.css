@@ -2126,3 +2126,73 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
    ikut dihapus agar chip lebih ringkas; aktif tetap gradien + aria-pressed. */
 .explore-page .chip{gap:0}
 .explore-page .chip::before{content:none;display:none}
+
+/* ===== Explore v22: mini card kaca sungguhan + melayang smooth + glow Figma =====
+   Background hero meniru Figma: glow biru Group 50 (Ellipse #2563EB,
+   layer blur 200, opacity efektif sangat tipis) di belakang cluster mini
+   card + node-tree dekoratif; noise global 6% dipertahankan.
+   Mini card: satu frame kaca utuh (logo+label tidak terpisah) dengan
+   backdrop blur 14 saturate 160%, gradien putih transparan halus,
+   border putih .65, kilau specular diagonal, inner highlight, shadow
+   berlapis biru. Animasi melayang ±6px ease-in-out stagger; hover
+   terangkat lewat --lift yang dijumlahkan ke keyframes. */
+@property --float-y{syntax:"<length>";inherits:false;initial-value:0px}
+@property --float-r{syntax:"<angle>";inherits:false;initial-value:0deg}
+.explore-hero-glow{position:absolute;width:74cqw;max-width:none;height:auto;
+  right:-17cqw;top:-30cqw;opacity:.5;pointer-events:none;z-index:0}
+.explore-node-tree{z-index:0}
+.explore-page .tech-chip{--lift:0px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(145deg,rgba(255,255,255,.58),
+    rgba(255,255,255,.30) 55%,rgba(219,234,254,.38));
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(255,255,255,.25),
+    0 12px 32px rgba(37,99,235,.16),0 4px 12px rgba(15,23,42,.08);
+  transform:translateY(calc(var(--float-y) + var(--lift))) rotate(var(--float-r));
+  animation:tech-float 6s ease-in-out infinite;
+  transition:--lift .3s ease-out,box-shadow .3s ease-out,
+    background .3s ease-out,border-color .3s ease-out}
+.explore-page .tech-chip::after{content:"";position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,
+    rgba(255,255,255,.12) 38%,rgba(255,255,255,0) 62%)}
+.explore-page .tech-chip img,.explore-page .tech-chip span{
+  position:relative;z-index:1}
+.explore-page .tech-flutter,.explore-page .tech-ai{
+  background:linear-gradient(145deg,rgba(243,232,255,.58),
+    rgba(243,232,255,.30) 55%,rgba(221,214,254,.38))}
+.explore-page .tech-chip:hover{--lift:-5px;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),
+    rgba(255,255,255,.42) 55%,rgba(219,234,254,.5));
+  border-color:rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(255,255,255,.3),
+    0 20px 44px rgba(37,99,235,.24),0 6px 16px rgba(15,23,42,.10)}
+.explore-page .tech-flutter:hover,.explore-page .tech-ai:hover{
+  background:linear-gradient(145deg,rgba(243,232,255,.72),
+    rgba(243,232,255,.42) 55%,rgba(221,214,254,.5))}
+.explore-page .tech-chip.selected{--lift:-3px;
+  background:linear-gradient(145deg,rgba(219,234,254,.85),
+    rgba(219,234,254,.55) 55%,rgba(191,219,254,.65));
+  border-color:#2563EB;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),
+    0 0 0 3px rgba(37,99,235,.28),
+    0 16px 38px rgba(37,99,235,.22)}
+.explore-page .tech-chip.selected:hover{--lift:-5px}
+.explore-page .tech-chip:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+@keyframes tech-float{
+  0%,100%{--float-y:0px;--float-r:0deg}
+  50%{--float-y:-6px;--float-r:.8deg}}
+.explore-page .tech-html{animation-duration:5.6s;animation-delay:-.4s}
+.explore-page .tech-css{animation-duration:6.4s;animation-delay:-2.1s}
+.explore-page .tech-cloud-chip{animation-duration:5.2s;animation-delay:-1.2s}
+.explore-page .tech-react{animation-duration:6.8s;animation-delay:-3s}
+.explore-page .tech-flutter{animation-duration:5.9s;animation-delay:-.9s}
+.explore-page .tech-ai{animation-duration:6.2s;animation-delay:-2.6s}
+.explore-page .tech-python{animation-duration:5.4s;animation-delay:-1.7s}
+@media(max-width:900px){
+  .explore-hero-glow{width:560px;right:-220px;top:-240px}}
+@media(prefers-reduced-motion:reduce){
+  .explore-page .tech-chip{animation:none;transition:none;--lift:0px}}
