@@ -266,7 +266,11 @@
     var statusEl = $("#explore-result-status");
     var searchInput = $("#explore-search");
     var clearBtn = $("#explore-search-clear");
-    chipsBox.innerHTML = DATA.categories.map(function (c) {
+    var exploreCatOrder = ["All", "Frontend", "Backend", "AI", "Cloud", "Mobile",
+      "Cyber Security", "UI/UX", "Game Dev"];
+    chipsBox.innerHTML = exploreCatOrder.filter(function (c) {
+      return DATA.categories.indexOf(c) !== -1;
+    }).map(function (c) {
       return '<button type="button" class="chip' + (c === activeCat ? " selected" : "") +
         '" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + "</button>";
     }).join("");
