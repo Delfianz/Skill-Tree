@@ -86,8 +86,8 @@ window.SKILLTREE_DATA = {
     { title:"E-commerce", desc:"Build a storefront with cart, checkout flow, and product management.", category:"React.js, Node.js, MySQL", level:"Advanced", duration:"30 days", icon:"database", tone:"tone-green" }
   ],
   challenges: [
-    { title:"Weekly Challenge", desc:"Build a Responsive Landing Page", reward:"7 Days", participants:"30 Participants", icon:"fire", tone:"tone-orange" },
-    { title:"Weekly Challenge", desc:"Build a Portfolio Page", reward:"7 Days", participants:"32 Participants", icon:"target", tone:"tone-green" },
+    { title:"Weekly Challenge", desc:"Build a Responsive Landing Page", reward:"7 Days", participants:"35 Participants", icon:"fire", tone:"tone-orange" },
+    { title:"Weekly Challenge", desc:"Build a Portofolio Page", reward:"7 Days", participants:"32 Participants", icon:"target", tone:"tone-green" },
     { title:"Weekly Challenge", desc:"Make a static responsive website", reward:"7 Days", participants:"30 Participants", icon:"users", tone:"tone-purple" },
     { title:"Monthly Challenge", desc:"Build a marketplace website", reward:"30 Days", participants:"10 Participants", icon:"fire", tone:"tone-blue" }
   ],

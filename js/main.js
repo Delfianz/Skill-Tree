@@ -388,12 +388,12 @@
 
     var chalBox = $("#explore-challenges");
     if (chalBox) chalBox.innerHTML = DATA.challenges.map(function (c) {
-      return '<article class="card hoverable challenge-card"><div class="card-icon ' + c.tone +
-        '" aria-hidden="true">' + icon(c.icon) + "</div>" +
-        "<h3>" + esc(c.title) + '</h3><p class="card-desc">' + esc(c.desc || "") + "</p>" +
-        '<ul class="meta-row"><li>' + icon("clock") + esc(c.reward) + "</li>" +
-        "<li>" + icon("users") + esc(c.participants) + "</li></ul>" +
-        '<button type="button" class="btn btn-primary btn-sm card-btn" data-challenge="' + esc(c.title) +
+      return '<article class="challenge-card">' +
+        "<h3>" + esc(c.title) + "</h3>" +
+        '<ul class="challenge-meta"><li>' + esc(c.desc || "") + "</li>" +
+        "<li>" + esc(c.reward) + "</li>" +
+        "<li>" + esc(c.participants) + "</li></ul>" +
+        '<button type="button" class="challenge-join" data-challenge="' + esc(c.desc || c.title) +
         '" aria-label="Join the challenge: ' + esc(c.desc || c.title) + '">Join Challenge</button></article>';
     }).join("");
     document.addEventListener("click", function (e) {
