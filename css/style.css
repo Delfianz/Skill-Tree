@@ -2342,3 +2342,13 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .featured-path .node-line li::before,
   .explore-page .featured-path .node-name{transition:none}
   .explore-page .featured-path .node-line li::before{transform:translateY(-50%)}}
+
+/* ===== Explore v27: tepi atas Featured sejajar judul Trending =====
+   .trending-block adalah <section> sehingga kena padding global
+   section{padding:72px 0}: judul mulai 72px di bawah tepi atas
+   .explore-split, sedangkan kartu Featured (aside) hanya margin-top
+   4px (v26) — selisih 68px. margin-top kartu = 72px menyamakan
+   tepi atas kartu dengan garis atas tulisan judul. */
+.explore-page .featured-path{margin-top:72px}
+@media(max-width:900px){
+  .explore-page .featured-path{margin-top:0}}
