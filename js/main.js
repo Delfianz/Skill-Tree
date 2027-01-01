@@ -786,4 +786,27 @@
       }
     }, { passive: false });
   }
+  /* Animasi bar Featured 78%: mengisi sekali saat kartu masuk viewport.
+     Tanpa JS bar tetap 78% (lebar inline); reduced-motion langsung penuh. */
+  var featuredBar = document.querySelector(".explore-page .featured-progress span");
+  if (featuredBar && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var fillFeatured = function () {
+      requestAnimationFrame(function () { featuredBar.style.width = "78%"; });
+    };
+    featuredBar.style.transition = "none";
+    featuredBar.style.width = "0%";
+    void featuredBar.offsetWidth;
+    featuredBar.style.transition = "";
+    if ("IntersectionObserver" in window) {
+      var featuredObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          featuredObserver.disconnect();
+          fillFeatured();
+        }
+      }, { threshold: 0.35 });
+      featuredObserver.observe(featuredBar);
+    } else {
+      fillFeatured();
+    }
+  }
 })();

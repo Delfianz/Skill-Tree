@@ -2352,3 +2352,20 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .explore-page .featured-path{margin-top:72px}
 @media(max-width:900px){
   .explore-page .featured-path{margin-top:0}}
+
+/* ===== Explore v28: Featured sejajar grid Trending + animasi bar 78% =====
+   Tepi atas grid kartu Trending dari tepi atas .explore-split:
+   padding-top section 72px + judul clamp(1.125rem,1.917cqw,1.5rem)*1.2
+   + gap flex 12px + subjudul (margin-top -4px + .875rem*1.6 = 18.4px)
+   + gap flex 12px = 114.4px + tinggi judul (143.2px di 1440).
+   margin-top kartu Featured disamakan agar sejajar baris kartu kiri. */
+.explore-page .featured-path{
+  margin-top:calc(114.4px + clamp(1.125rem,1.917cqw,1.5rem)*1.2)}
+/* Bar mengisi 0 -> 78% sekali saat kartu masuk viewport (kelas dari JS).
+   Tanpa JS / JS gagal: lebar inline 78% tetap tampil. */
+.explore-page .featured-progress span{
+  transition:width 1.2s cubic-bezier(.22,.61,.36,1)}
+@media(max-width:900px){
+  .explore-page .featured-path{margin-top:0}}
+@media(prefers-reduced-motion:reduce){
+  .explore-page .featured-progress span{transition:none}}
