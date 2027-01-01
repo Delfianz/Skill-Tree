@@ -1789,7 +1789,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   color:#000;margin:0}
 .explore-page .project-meta{list-style:none;margin:0;padding:0;display:flex;
   flex-direction:column;gap:9px;font-family:Inter,sans-serif;
-  font-size:clamp(.8125rem,1.278cqw,1rem);line-height:1.45;color:#000}
+  font-size:clamp(.75rem,1.278cqw,1rem);line-height:1.45;color:#000}
 .explore-page .project-join{margin-top:auto;min-height:44px;border:0;cursor:pointer;
   border-radius:999px;background:#2563EB;color:#fff;padding:10px 12px;
   font-family:var(--font-display,Orbitron,sans-serif);font-size:.875rem;font-weight:700;
@@ -1804,3 +1804,47 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .projects-grid{width:100%;grid-template-columns:repeat(2,1fr);gap:24px}}
 @media(max-width:560px){.explore-page .projects-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.explore-page .project-join{transition:none}}
+
+/* ===== Explore v14: Popular Recommendations persis Figma web =====
+   Frame 1440: section X106 (12px dari tepi konten X94) lebar 577,
+   vertikal gap 19, judul Orbitron Bold 24. Baris 4 mini card putih
+   radius 24 padding 10 gap 10 tinggi 73, lebar 144/108/102/73,
+   ikon 24 di atas label Inter 16 #2563EB. Tanpa badge/subjudul/
+   deskripsi/meta/tag/tombol/gradien/heksagon. cqw dari container
+   1252px agar proporsional di 1024 dan persis di 1440. */
+.explore-page main>.recommendations-block{padding:0;width:46.09cqw;max-width:100%;
+  margin-left:.96cqw;display:flex;flex-direction:column;gap:19px}
+.explore-page .recommendations-title{font-family:var(--font-display,Orbitron,sans-serif);
+  font-weight:700;font-size:clamp(1.125rem,1.917cqw,1.5rem);color:#000;margin:0}
+.explore-page .rec-row{display:flex;flex-wrap:wrap;gap:.8cqw}
+.explore-page .rec-card{box-sizing:border-box;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;gap:.8cqw;min-height:5.83cqw;
+  padding:.8cqw;border-radius:1.92cqw;background:#fff;cursor:pointer;
+  border:1px solid #E7ECF6;box-shadow:0 12px 40px rgba(0,0,0,.08);
+  font-family:Inter,sans-serif;font-size:clamp(.75rem,1.278cqw,1rem);
+  line-height:1.2;color:#2563EB;text-align:center;
+  transition:border-color .2s,box-shadow .2s,transform .2s}
+.explore-page .rec-react{width:11.5cqw}
+.explore-page .rec-node{width:8.63cqw}
+.explore-page .rec-ts{width:8.15cqw}
+.explore-page .rec-next{width:5.83cqw}
+.explore-page .rec-card img{width:1.92cqw;height:1.92cqw;min-width:18px;min-height:18px}
+.explore-page .rec-card span{background:none;border:0;padding:0;box-shadow:none;transform:none}
+.explore-page .rec-card:hover{border-color:#D9E6FF;transform:translateY(-2px);
+  box-shadow:0 18px 44px rgba(0,0,0,.12)}
+.explore-page .rec-card.selected{border-color:#2563EB;
+  box-shadow:0 0 0 3px rgba(37,99,235,.28),0 12px 40px rgba(0,0,0,.08)}
+.explore-page .rec-card:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.explore-page .rec-empty{margin:0;font-family:Inter,sans-serif;font-size:1rem;color:#475569}
+.explore-page .rec-reset{border:0;background:none;padding:0;cursor:pointer;
+  font:inherit;font-weight:600;color:#1D4ED8;text-decoration:underline}
+@media(max-width:900px){
+  .explore-page main>.recommendations-block{width:100%;margin-left:0}
+  .explore-page .rec-row{gap:10px}
+  .explore-page .rec-card{min-height:73px;padding:10px;gap:10px;border-radius:24px;font-size:1rem}
+  .explore-page .rec-react{width:144px}.explore-page .rec-node{width:108px}
+  .explore-page .rec-ts{width:102px}.explore-page .rec-next{width:73px}
+  .explore-page .rec-card img{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){
+  .explore-page .rec-card{transition:none}
+  .explore-page .rec-card:hover{transform:none}}

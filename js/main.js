@@ -277,7 +277,7 @@
     function announce(count) {
       if (!statusEl) return;
       var scope = activeCat === "All" ? "all categories" : "the " + activeCat + " category";
-      statusEl.textContent = count + (count === 1 ? " roadmap" : " roadmaps") + " found in " + scope +
+      statusEl.textContent = count + (count === 1 ? " recommendation" : " recommendations") + " found in " + scope +
         (keyword ? ' matching "' + keyword + '"' : "") + ".";
     }
     var projBox = $("#explore-projects");
@@ -298,21 +298,42 @@
       }).join("")
         : '<p class="project-empty">No projects match your search.</p>';
     }
+    var RECOMMENDATIONS = [
+      { label: "React Advanced", icon: "recommendation-react", category: "Frontend", cls: "rec-react" },
+      { label: "Node.js API", icon: "recommendation-nodejs", category: "Backend", cls: "rec-node" },
+      { label: "TypeScript", icon: "recommendation-typescript", category: "Frontend", cls: "rec-ts" },
+      { label: "Next.js", icon: "recommendation-nextjs", category: "Frontend", cls: "rec-next" }
+    ];
+    var selectedRec = "";
     function renderExplore() {
-      var list = DATA.roadmaps.filter(function (r) {
+      var list = RECOMMENDATIONS.filter(function (r) {
         var inCat = activeCat === "All" || r.category === activeCat;
-        var hay = (r.title + " " + r.desc + " " + r.category + " " + r.skills.join(" ")).toLowerCase();
+        var hay = (r.label + " " + r.category).toLowerCase();
         return inCat && hay.indexOf(keyword) !== -1;
       });
-      exploreGrid.innerHTML = list.length ? list.map(function (r) { return roadmapCard(r, "explore"); }).join("")
-        : '<div class="empty-state" style="grid-column:1/-1"><h3>No results found</h3>' +
-          "<p>Try another keyword or category, for example \u201CReact\u201D or \u201CDesign\u201D.</p>" +
-          '<button type="button" class="btn btn-outline btn-sm mt-2" id="explore-reset">Reset filters</button></div>';
+      exploreGrid.innerHTML = list.length ? list.map(function (r) {
+        var on = selectedRec === r.label;
+        return '<button type="button" class="rec-card ' + r.cls + (on ? " selected" : "") +
+          '" data-rec="' + esc(r.label) + '" aria-pressed="' + on + '">' +
+          '<img src="../assets/figma/explore/' + r.icon + '.svg" alt="" aria-hidden="true" width="24" height="24">' +
+          "<span>" + esc(r.label) + "</span></button>";
+      }).join("")
+        : '<p class="rec-empty">No recommendations match your search. ' +
+          '<button type="button" class="rec-reset" id="explore-reset">Reset filters</button></p>';
       var reset = $("#explore-reset");
       if (reset) reset.addEventListener("click", function () { setCategory("All"); setKeyword(""); });
       announce(list.length);
       renderProjects();
     }
+    exploreGrid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-rec]"); if (!btn) return;
+      selectedRec = selectedRec === btn.dataset.rec ? "" : btn.dataset.rec;
+      $$("[data-rec]", exploreGrid).forEach(function (b) {
+        var on = b.dataset.rec === selectedRec;
+        b.classList.toggle("selected", on);
+        b.setAttribute("aria-pressed", on);
+      });
+    });
     function setCategory(cat) {
       activeCat = cat;
       $$(".chip", chipsBox).forEach(function (c) {
