@@ -2375,3 +2375,24 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
    font 13px, padding ringkas; status Connected/hover/fokus tetap. */
 .explore-page .trend-connect{min-height:37px;height:37px;
   padding:6px 12px;font-size:.8125rem}
+
+/* ===== Explore v30: Popular Projects lebar penuh container =====
+   Section Figma hanya 795px di kiri sehingga kanan kosong. Sekarang
+   memenuhi container 1252px: grid 3 kolom sama lebar gap 28px,
+   kartu padding 20, subjudul konteks di bawah judul. Isi, hover
+   bingkai biru 300ms, filter search, dan empty state tetap. */
+.explore-page main>.projects-block{width:100%;gap:8px}
+.explore-page .projects-subtitle{margin:0;font-family:Inter,sans-serif;
+  font-size:.875rem;line-height:1.5;color:#64748B}
+.explore-page .projects-grid{width:100%;gap:28px;margin-top:16px}
+.explore-page #explore-projects .project-card:nth-child(n){
+  padding:20px;min-height:0;gap:10px}
+.explore-page .project-card h3{font-size:1.25rem}
+.explore-page .project-meta{font-size:1rem}
+.explore-page .project-join{width:100%}
+@media(max-width:900px){
+  .explore-page .projects-grid{grid-template-columns:repeat(2,1fr);gap:24px}}
+@media(max-width:560px){
+  .explore-page .projects-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .explore-page #explore-projects .project-card{transition:none}}
