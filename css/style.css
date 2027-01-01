@@ -2036,3 +2036,76 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 @media(max-width:900px){
   .explore-hero{padding-top:16px}
   .explore-tools{margin-top:32px}}
+
+/* ===== Explore v19: improve chip kategori + search bar =====
+   Search: permukaan putih/kaca (bukan pill biru solid) agar terbaca
+   sebagai input; placeholder gelap kontras cukup; fokus border biru +
+   ring lembut; label "Search" 300ms dari prototype (v16) dipertahankan.
+   Chip: inaktif putih/kaca, aktif gradien + centang (tidak hanya warna),
+   hover biru muda 200ms dari prototype dipertahankan; layar sempit
+   baris chip digeser horizontal dengan fade tepi kanan. */ 
+.explore-page .search-form{max-width:min(720px,100%)}
+.explore-page .search-bar{height:52px;min-height:52px;gap:8px;
+  padding:3px 4px 3px 18px;background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1.5px solid #BFDBFE;border-radius:999px;
+  box-shadow:0 8px 24px rgba(37,99,235,.08);
+  transition:border-color .2s ease-out,box-shadow .2s ease-out,
+    background-color .2s ease-out}
+.explore-page .search-bar:hover{background:#fff;border-color:#93C5FD}
+.explore-page .search-bar:focus-within{background:#fff;border-color:#2563EB;
+  outline:none;
+  box-shadow:0 0 0 3px rgba(37,99,235,.22),0 8px 24px rgba(37,99,235,.10)}
+.explore-page .search-icon{color:#64748B;flex:none}
+.explore-page .search-icon svg{width:20px;height:20px}
+.explore-page .search-bar input{color:#0F172A;font-size:1rem;font-weight:500;
+  padding:0;height:44px}
+.explore-page .search-bar input::placeholder{color:#64748B;opacity:1}
+.explore-page .search-bar input::-webkit-search-cancel-button{
+  -webkit-appearance:none;appearance:none}
+.explore-page .search-clear{flex:none;width:44px;height:44px;min-height:44px;
+  padding:0;border:0;border-radius:50%;background:transparent;color:#64748B;
+  font-size:1.375rem;line-height:1;display:grid;place-items:center;
+  cursor:pointer;transition:background-color .2s ease-out,color .2s ease-out}
+.explore-page .search-clear[hidden]{display:none}
+.explore-page .search-clear:hover{background:#EFF6FF;color:#1D4ED8}
+.explore-page .search-submit{flex:none;width:44px;height:44px;border:0;
+  border-radius:50%;background:#2563EB;color:#fff;display:grid;
+  place-items:center;cursor:pointer;
+  transition:background-color .2s ease-out}
+.explore-page .search-submit:hover{background:#1D4ED8;transform:none}
+.explore-page .search-submit:active{transform:none}
+.explore-page .search-clear:focus-visible,
+.explore-page .search-submit:focus-visible{
+  outline:3px solid #1D4ED8;outline-offset:2px}
+/* Chip kategori */
+.explore-page .chips{gap:10px}
+.explore-page .chip{height:44px;min-height:44px;padding:0 18px;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.85);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1.5px solid #E2E8F0;color:#334155;font-weight:600;
+  box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.explore-page .chip::before{content:"✓";width:14px;flex:none;
+  text-align:center;font-size:.8125rem;font-weight:800;line-height:1;
+  opacity:0;transform:scale(.6);
+  transition:opacity .2s ease-out,transform .2s ease-out}
+.explore-page .chip.selected{background:linear-gradient(135deg,#2563EB,#7C3AED);
+  border-color:transparent;color:#fff;
+  box-shadow:0 10px 22px rgba(37,99,235,.35)}
+.explore-page .chip.selected::before{opacity:1;transform:none}
+.explore-page .chip.selected:hover{
+  background:linear-gradient(135deg,#2563EB,#7C3AED);color:#fff}
+.explore-page .chip:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+@media(max-width:900px){
+  .explore-page .chips{flex-wrap:nowrap;overflow-x:auto;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:4px 44px 8px 2px;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .explore-page .chips::-webkit-scrollbar{display:none}
+  .explore-page .chip{flex:none;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){
+  .explore-page .search-bar,.explore-page .search-clear,
+  .explore-page .search-submit,.explore-page .chip::before{
+    transition:none}}
