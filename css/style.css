@@ -1982,3 +1982,57 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
    tint/gradien ber-ID untuk .rec-card, hover v16 sudah menang. */
 .explore-page #explore-challenges .challenge-card:nth-child(n):hover{
   background:#2563EB;background-image:none;border-color:#2563EB}
+
+/* ===== Explore v18: improve hero UI/UX profesional =====
+   Bar gamifikasi di atas navbar dihapus (dua header bertumpuk, NODE
+   STATUS tidak actionable, makan ruang vertikal). Gamifikasi halus:
+   pill LV/XP di navbar. Breadcrumb sederhana Home / Explore.
+   Ritme vertikal skala 8pt dirapatkan agar chip + search terlihat
+   tanpa scroll di layar ±768px. Mini card glass kontras dinaikkan. */
+.explore-page .nav-xp-pill{display:inline-flex;align-items:center;gap:4px;
+  min-height:36px;padding:6px 12px;border-radius:999px;white-space:nowrap;
+  background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;
+  font-family:Inter,sans-serif;font-weight:600;font-size:.8125rem;line-height:1}
+.explore-page .nav-xp-pill b{font-weight:700}
+/* Breadcrumb: kecil abu, tanpa label PATH:, tanpa bar full-width */
+.explore-page .crumb{display:block;width:auto;margin:8px 0 0;padding:0;
+  background:none;border:0;font-family:Inter,sans-serif;font-weight:500;
+  font-size:.8125rem;letter-spacing:0;text-transform:none;color:#475569}
+.explore-page .crumb ol{display:flex;align-items:center;gap:8px;
+  list-style:none;margin:0;padding:0}
+.explore-page .crumb li{display:inline-flex;align-items:center;min-height:44px}
+.explore-page .crumb li+li::before{content:"/";margin-right:8px;color:#94A3B8}
+.explore-page .crumb a{color:#475569;text-decoration:none;
+  display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.explore-page .crumb a:hover{color:#1D4ED8;text-decoration:underline}
+.explore-page .crumb [aria-current]{color:#0F172A;font-weight:600}
+/* Ritme vertikal hero: 24 / 16 / 16 / 32 / 24 (skala 8pt) */
+.explore-hero{padding:24px 0 0}
+.explore-page .hero-badge{min-height:28px;padding:4px 14px}
+.explore-page .page-title{font-size:clamp(2rem,3.2cqw,2.75rem);
+  line-height:1.15;margin-top:16px}
+.explore-page .page-lead{color:#475569;line-height:1.5;margin-top:16px}
+.tech-cloud{top:24px}
+.explore-node-tree{opacity:.55}
+.explore-tools{margin-top:32px}
+.search-form{margin-top:24px}
+/* Mini card teknologi: glass lebih pekat, border jelas, shadow lembut;
+   logo + label tetap satu frame, tanpa hover (sesuai prototype) */
+.explore-page .tech-chip{background:rgba(255,255,255,.72);
+  border:1px solid #C7D7F5;box-shadow:0 10px 30px rgba(37,99,235,.14)}
+.explore-page .tech-flutter,.explore-page .tech-ai{
+  background:rgba(243,232,255,.72);border-color:#DDD6FE}
+.explore-page .tech-chip:hover{background:rgba(255,255,255,.72);
+  border-color:#C7D7F5;box-shadow:0 10px 30px rgba(37,99,235,.14)}
+.explore-page .tech-flutter:hover,.explore-page .tech-ai:hover{
+  background:rgba(243,232,255,.72);border-color:#DDD6FE}
+.explore-page .tech-chip.selected{background:rgba(239,246,255,.92);
+  border-color:#2563EB;
+  box-shadow:0 0 0 3px rgba(37,99,235,.28),0 10px 30px rgba(37,99,235,.14)}
+.explore-page .tech-chip.selected:hover{background:rgba(239,246,255,.92);
+  border-color:#2563EB;
+  box-shadow:0 0 0 3px rgba(37,99,235,.28),0 10px 30px rgba(37,99,235,.14)}
+.explore-page .tech-chip:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+@media(max-width:900px){
+  .explore-hero{padding-top:16px}
+  .explore-tools{margin-top:32px}}
