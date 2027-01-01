@@ -2369,3 +2369,9 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .featured-path{margin-top:0}}
 @media(prefers-reduced-motion:reduce){
   .explore-page .featured-progress span{transition:none}}
+
+/* ===== Explore v29: tombol Connect Trending lebih ringkas =====
+   Kartu kecil, tombol 44px lebar penuh terlalu dominan. Tinggi 37px,
+   font 13px, padding ringkas; status Connected/hover/fokus tetap. */
+.explore-page .trend-connect{min-height:37px;height:37px;
+  padding:6px 12px;font-size:.8125rem}
