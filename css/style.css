@@ -1971,3 +1971,14 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .rec-card,.explore-page .challenge-card,
   .explore-page .challenge-card h3,.explore-page .challenge-meta,
   .explore-page .challenge-join{transition:none}}
+
+/* ===== Explore v17: perbaiki hover Learning Challenge =====
+   Tint gradien lama (.explore-page #explore-challenges
+   .challenge-card:nth-child(...), ber-ID) mengalahkan hover biru v16
+   sehingga teks jadi putih di atas kartu tetap putih. Override ini
+   ber-spesifisitas lebih tinggi (ID + :nth-child + :hover) dan
+   menghapus background-image gradien saat hover. Popular
+   Recommendations tidak punya masalah serupa: tidak ada aturan
+   tint/gradien ber-ID untuk .rec-card, hover v16 sudah menang. */
+.explore-page #explore-challenges .challenge-card:nth-child(n):hover{
+  background:#2563EB;background-image:none;border-color:#2563EB}
