@@ -1768,3 +1768,39 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
 .explore-page .tech-chip span:nth-child(even){
   background:none;border:0;border-radius:0;padding:0;
   box-shadow:none;transform:none}
+
+/* ===== Explore v13: Popular Projects persis Figma web =====
+   Frame 1440: section X94 Y1195 795x453, vertikal gap 10, judul
+   Orbitron Bold 24, grid 3x2 gap 64, kartu putih 206x165 radius 24
+   padding 16 gap 8. Tanpa badge/subjudul/ikon/deskripsi/tint.
+   Ukuran cqw dari container 1252px agar proporsional di ±1024. */
+.explore-page main>.projects-block{padding:0;width:63.5cqw;max-width:100%;
+  margin-top:clamp(40px,7.11cqw,89px);display:flex;flex-direction:column;gap:10px}
+.explore-page .projects-title{font-family:var(--font-display,Orbitron,sans-serif);
+  font-weight:700;font-size:clamp(1.125rem,1.917cqw,1.5rem);color:#000;margin:0}
+.explore-page .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:5.112cqw;width:59.58cqw;max-width:100%}
+.explore-page #explore-projects .project-card:nth-child(n){box-sizing:border-box;
+  display:flex;flex-direction:column;gap:8px;min-height:13.18cqw;
+  padding:16px;border-radius:24px;background:#fff;
+  border:1px solid #E7ECF6;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.explore-page .project-card h3{font-family:var(--font-display,Orbitron,sans-serif);
+  font-weight:700;font-size:clamp(.875rem,1.597cqw,1.25rem);line-height:1.2;
+  color:#000;margin:0}
+.explore-page .project-meta{list-style:none;margin:0;padding:0;display:flex;
+  flex-direction:column;gap:9px;font-family:Inter,sans-serif;
+  font-size:clamp(.8125rem,1.278cqw,1rem);line-height:1.45;color:#000}
+.explore-page .project-join{margin-top:auto;min-height:44px;border:0;cursor:pointer;
+  border-radius:999px;background:#2563EB;color:#fff;padding:10px 12px;
+  font-family:var(--font-display,Orbitron,sans-serif);font-size:.875rem;font-weight:700;
+  transition:background .2s,transform .2s}
+.explore-page .project-join:hover{background:#1D4ED8}
+.explore-page .project-join:active{transform:scale(.97)}
+.explore-page .project-join:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.explore-page .project-empty{grid-column:1/-1;margin:0;font-family:Inter,sans-serif;
+  font-size:1rem;color:#475569}
+@media(max-width:900px){
+  .explore-page main>.projects-block{width:100%}
+  .explore-page .projects-grid{width:100%;grid-template-columns:repeat(2,1fr);gap:24px}}
+@media(max-width:560px){.explore-page .projects-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.explore-page .project-join{transition:none}}

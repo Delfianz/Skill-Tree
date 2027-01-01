@@ -83,7 +83,7 @@ window.SKILLTREE_DATA = {
     { title:"Task Manager", desc:"Create a to-do app with filters, local storage, and keyboard-friendly controls.", category:"HTML, CSS, Javascript", level:"Intermediate", duration:"14 days", icon:"chart", tone:"tone-purple" },
     { title:"AI Chatbot", desc:"Connect a chat interface to an AI API with streaming replies and history.", category:"HTML, CSS, Javascript", level:"Intermediate", duration:"14 days", icon:"database", tone:"tone-cyan" },
     { title:"Movie App", desc:"Browse and search movies from a public API with detail pages and favorites.", category:"HTML, CSS, Javascript", level:"Advanced", duration:"30 days", icon:"play", tone:"tone-pink" },
-    { title:"E-commerce", desc:"Build a storefront with cart, checkout flow, and product management.", category:"React, Node.js, MySQL", level:"Advanced", duration:"30 days", icon:"database", tone:"tone-green" }
+    { title:"E-commerce", desc:"Build a storefront with cart, checkout flow, and product management.", category:"React.js, Node.js, MySQL", level:"Advanced", duration:"30 days", icon:"database", tone:"tone-green" }
   ],
   challenges: [
     { title:"Weekly Challenge", desc:"Build a Responsive Landing Page", reward:"7 Days", participants:"30 Participants", icon:"fire", tone:"tone-orange" },

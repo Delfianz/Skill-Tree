@@ -280,6 +280,24 @@
       statusEl.textContent = count + (count === 1 ? " roadmap" : " roadmaps") + " found in " + scope +
         (keyword ? ' matching "' + keyword + '"' : "") + ".";
     }
+    var projBox = $("#explore-projects");
+    function renderProjects() {
+      if (!projBox) return;
+      var list = DATA.projects.filter(function (p) {
+        var hay = (p.title + " " + p.level + " " + p.duration + " " + p.category).toLowerCase();
+        return hay.indexOf(keyword) !== -1;
+      });
+      projBox.innerHTML = list.length ? list.map(function (p) {
+        return '<article class="project-card">' +
+          "<h3>" + esc(p.title) + "</h3>" +
+          '<ul class="project-meta"><li>' + esc(p.level) + "</li>" +
+          "<li>" + esc(p.duration) + "</li>" +
+          "<li>" + esc(p.category) + "</li></ul>" +
+          '<button type="button" class="project-join" data-project="' + esc(p.title) +
+          '" aria-label="Join the ' + esc(p.title) + ' project">Join Project</button></article>';
+      }).join("")
+        : '<p class="project-empty">No projects match your search.</p>';
+    }
     function renderExplore() {
       var list = DATA.roadmaps.filter(function (r) {
         var inCat = activeCat === "All" || r.category === activeCat;
@@ -293,6 +311,7 @@
       var reset = $("#explore-reset");
       if (reset) reset.addEventListener("click", function () { setCategory("All"); setKeyword(""); });
       announce(list.length);
+      renderProjects();
     }
     function setCategory(cat) {
       activeCat = cat;
@@ -346,18 +365,6 @@
           "</article></li>";
       }).join("");
 
-    var projBox = $("#explore-projects");
-    if (projBox) projBox.innerHTML = DATA.projects.map(function (p) {
-      return '<article class="card hoverable project-card"><div class="card-top">' +
-        '<div class="card-icon ' + p.tone + '" aria-hidden="true">' + icon(p.icon) + '</div>' +
-        '<span class="badge badge-' + p.level.toLowerCase() + '">' + esc(p.level) + "</span></div>" +
-        "<h3>" + esc(p.title) + "</h3>" +
-        '<p class="card-desc">' + esc(p.desc || "") + "</p>" +
-        '<ul class="meta-row"><li>' + icon("code") + esc(p.category) + "</li>" +
-        "<li>" + icon("clock") + esc(p.duration) + "</li></ul>" +
-        '<button type="button" class="btn btn-primary btn-sm card-btn" data-project="' + esc(p.title) +
-        '" aria-label="Start the ' + esc(p.title) + ' project">Start Project</button></article>';
-    }).join("");
     var chalBox = $("#explore-challenges");
     if (chalBox) chalBox.innerHTML = DATA.challenges.map(function (c) {
       return '<article class="card hoverable challenge-card"><div class="card-icon ' + c.tone +
