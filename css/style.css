@@ -1756,3 +1756,15 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   box-shadow:0 0 0 3px rgba(37,99,235,.28),0 12px 40px rgba(0,0,0,.12)}
 @media(max-width:900px){
   .explore-page .tech-chip{border-radius:24px}}
+
+/* ===== Explore v12: label mini card bukan kartu sendiri =====
+   Aturan lama .tech-cloud span (baris ~1094) memberi label <span> di dalam
+   mini card latar putih, border, radius, padding, shadow, dan rotasi
+   nth-child, sehingga label terlihat sebagai kartu putih miring terpisah
+   dari logo. Override: label hanya teks Orbitron di dalam satu frame
+   kaca bersama logo, seperti Frame Profil Figma. */
+.explore-page .tech-chip span,
+.explore-page .tech-chip span:nth-child(odd),
+.explore-page .tech-chip span:nth-child(even){
+  background:none;border:0;border-radius:0;padding:0;
+  box-shadow:none;transform:none}
