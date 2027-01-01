@@ -1884,3 +1884,90 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
   .explore-page .challenge-row{grid-template-columns:repeat(2,1fr);gap:24px}}
 @media(max-width:560px){.explore-page .challenge-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.explore-page .challenge-join{transition:none}}
+
+/* ===== Explore v16: animasi prototype Figma (While hovering + Smart animate) =====
+   Chip kategori 200ms ease-out; search focus, Featured, Popular Projects,
+   Popular Recommendations, Learning Challenge 300ms ease-out. Trending dan
+   mini card teknologi hero tidak punya hover di prototype, jadi hover lama
+   dinetralkan. Tanpa animasi masuk/after-delay. Layout/isi tidak berubah. */
+/* 1. Chip kategori: hover biru muda, bingkai + teks biru (chip aktif tetap
+   gradien agar status terpilih tidak hilang saat di-hover) */
+.explore-page .chip{transition:background-color .2s ease-out,border-color .2s ease-out,
+  color .2s ease-out,box-shadow .2s ease-out}
+.explore-page .chip:hover:not(.selected){background:#EFF6FF;border-color:#2563EB;
+  color:#1D4ED8;transform:none;box-shadow:none}
+.explore-page .chip:active{transform:none}
+/* 2. Search: label "Search" muncul di atas bar saat fokus/klik, hilang saat
+   blur. Label visual aria-hidden; label terhubung untuk screen reader tetap
+   ada (.visually-hidden di HTML). Posisi absolut, layout tidak bergeser. */
+.explore-page .search-form{position:relative}
+.explore-page .search-focus-label{position:absolute;left:20px;top:-24px;
+  font-family:Inter,sans-serif;font-weight:600;font-size:.875rem;line-height:1.2;
+  color:#1D4ED8;opacity:0;transform:translateY(4px);pointer-events:none;
+  transition:opacity .3s ease-out,transform .3s ease-out}
+.explore-page .search-form:focus-within .search-focus-label{opacity:1;transform:none}
+.explore-page .search-submit{transition:none}
+.explore-page .search-submit:hover{background:#E8EDF5;transform:none}
+.explore-page .search-clear{transition:none}
+.explore-page .search-clear:hover{background:rgba(255,255,255,.18)}
+/* 3. Featured card: hover shadow menguat halus */
+.explore-page .featured-path{transition:box-shadow .3s ease-out,border-color .3s ease-out}
+.explore-page .featured-path:hover{border-color:#BFDBFE;
+  box-shadow:0 20px 44px rgba(37,99,235,.20)}
+.explore-page .featured-btn{transition:background-color .3s ease-out}
+.explore-page .featured-btn:active{transform:none}
+/* 4. Popular Projects: hover per kartu berbingkai biru (di Figma satu
+   instance sehingga semua kartu sekaligus; di web per kartu yang di-hover) */
+.explore-page #explore-projects .project-card{transition:border-color .3s ease-out,
+  box-shadow .3s ease-out}
+.explore-page #explore-projects .project-card:hover{border-color:#2563EB;
+  box-shadow:inset 0 0 0 1px #2563EB,0 12px 30px rgba(0,0,0,.08)}
+.explore-page .project-join{transition:background-color .3s ease-out}
+.explore-page .project-join:active{transform:none}
+/* 5. Popular Recommendations: hover kartu biru, teks putih, ikon tetap */
+.explore-page .rec-card{transition:background-color .3s ease-out,color .3s ease-out,
+  border-color .3s ease-out,box-shadow .3s ease-out}
+.explore-page .rec-card:hover{background:#2563EB;color:#fff;border-color:#2563EB;
+  transform:none;box-shadow:0 12px 40px rgba(37,99,235,.28)}
+.explore-page .rec-card.selected:hover{
+  box-shadow:0 0 0 3px rgba(37,99,235,.35),0 12px 40px rgba(37,99,235,.28)}
+/* 6. Learning Challenge: hover kartu membalik biru, teks putih, tombol
+   putih berteks biru */
+.explore-page .challenge-card{transition:background-color .3s ease-out,
+  border-color .3s ease-out,box-shadow .3s ease-out}
+.explore-page .challenge-card h3,.explore-page .challenge-meta{
+  transition:color .3s ease-out}
+.explore-page .challenge-join{transition:background-color .3s ease-out,color .3s ease-out}
+.explore-page .challenge-card:hover{background:#2563EB;border-color:#2563EB;
+  box-shadow:0 16px 38px rgba(37,99,235,.30)}
+.explore-page .challenge-card:hover h3,.explore-page .challenge-card:hover .challenge-meta{
+  color:#fff}
+.explore-page .challenge-card:hover .challenge-join{background:#fff;color:#2563EB}
+.explore-page .challenge-card .challenge-join:hover{background:#EFF6FF;color:#1D4ED8}
+.explore-page .challenge-join:active{transform:none}
+/* 7. Trending card + Connect dan mini card teknologi hero: tanpa hover di
+   prototype — netralkan lift/shadow/warna hover lama khusus Explore.
+   Fokus keyboard dan status selected/connected tetap terlihat. */
+.explore-page .trend-card{transition:none}
+.explore-page .trend-card:hover{transform:none;border-color:#E7ECF6;
+  box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.explore-page .trend-connect{transition:none}
+.explore-page .trend-connect:hover{background:#2563EB;transform:none}
+.explore-page .trend-connect.is-connected:hover{background:#15803D}
+.explore-page .trend-connect:active{transform:none}
+.explore-page .tech-chip{transition:none}
+.explore-page .tech-chip:hover{background:rgba(255,255,255,.45);
+  border-color:#E7ECF6;transform:none;box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.explore-page .tech-flutter:hover,.explore-page .tech-ai:hover{
+  background:rgba(243,232,255,.45)}
+.explore-page .tech-chip.selected:hover{background:rgba(239,246,255,.72);
+  border-color:#2563EB;
+  box-shadow:0 0 0 3px rgba(37,99,235,.28),0 12px 40px rgba(0,0,0,.12)}
+.explore-page .tech-chip:active{transform:none}
+@media(prefers-reduced-motion:reduce){
+  .explore-page .chip,.explore-page .search-focus-label,
+  .explore-page .featured-path,.explore-page .featured-btn,
+  .explore-page #explore-projects .project-card,.explore-page .project-join,
+  .explore-page .rec-card,.explore-page .challenge-card,
+  .explore-page .challenge-card h3,.explore-page .challenge-meta,
+  .explore-page .challenge-join{transition:none}}
